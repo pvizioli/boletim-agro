@@ -107,3 +107,8 @@ MT,medio_norte,Médio-Norte,NOVA UBIRATÃ,5106240,soja,2026/2027,2026-11-05,2026
 MT,nordeste,Nordeste,QUERÊNCIA,5107065,soja,2026/2027,2026-10-26,2026-10-26,0.4332,0.0853,,,coleta_bruta,cdse_sentinel2_statapi,2026-11-15T18:40:14.983790+00:00
 MT,nordeste,Nordeste,QUERÊNCIA,5107065,soja,2026/2027,2026-10-31,2026-10-31,0.3305,0.0763,,,coleta_bruta,cdse_sentinel2_statapi,2026-11-15T18:40:14.983790+00:00
 MT,nordeste,Nordeste,QUERÊNCIA,5107065,soja,2026/2027,2026-11-10,2026-11-10,0.4471,0.0412,,,coleta_bruta,cdse_sentinel2_statapi,2026-11-15T18:40:14.983790+00:00
+MT,medio_norte,Médio-Norte,SORRISO,5107925,soja,2026/2027,2026-11-27,2026-11-27,0.7485,-0.216,,,coleta_bruta,cdse_sentinel2_statapi,2026-12-02T10:30:54.933885+00:00
+MT,medio_norte,Médio-Norte,NOVA UBIRATÃ,5106240,soja,2026/2027,2026-11-27,2026-11-27,0.7592,-0.257,,,coleta_bruta,cdse_sentinel2_statapi,2026-12-02T10:30:54.933885+00:00
+MT,nordeste,Nordeste,QUERÊNCIA,5107065,soja,2026/2027,2026-11-12,2026-11-12,0.5285,-0.0475,,,coleta_bruta,cdse_sentinel2_statapi,2026-12-02T10:30:54.933885+00:00
+MT,nordeste,Nordeste,QUERÊNCIA,5107065,soja,2026/2027,2026-11-17,2026-11-17,0.6467,-0.0888,,,coleta_bruta,cdse_sentinel2_statapi,2026-12-02T10:30:54.933885+00:00
+MT,nordeste,Nordeste,QUERÊNCIA,5107065,soja,2026/2027,2026-11-27,2026-11-27,0.7707,-0.1937,,,coleta_bruta,cdse_sentinel2_statapi,2026-12-02T10:30:54.933885+00:00
