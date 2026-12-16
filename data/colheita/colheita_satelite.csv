@@ -112,3 +112,12 @@ MT,medio_norte,Médio-Norte,NOVA UBIRATÃ,5106240,soja,2026/2027,2026-11-27,2026
 MT,nordeste,Nordeste,QUERÊNCIA,5107065,soja,2026/2027,2026-11-12,2026-11-12,0.5285,-0.0475,,,coleta_bruta,cdse_sentinel2_statapi,2026-12-02T10:30:54.933885+00:00
 MT,nordeste,Nordeste,QUERÊNCIA,5107065,soja,2026/2027,2026-11-17,2026-11-17,0.6467,-0.0888,,,coleta_bruta,cdse_sentinel2_statapi,2026-12-02T10:30:54.933885+00:00
 MT,nordeste,Nordeste,QUERÊNCIA,5107065,soja,2026/2027,2026-11-27,2026-11-27,0.7707,-0.1937,,,coleta_bruta,cdse_sentinel2_statapi,2026-12-02T10:30:54.933885+00:00
+MT,medio_norte,Médio-Norte,SORRISO,5107925,soja,2026/2027,2026-11-26,2026-11-26,0.6533,-0.1861,,,coleta_bruta,cdse_sentinel2_statapi,2026-12-16T05:45:50.148564+00:00
+MT,medio_norte,Médio-Norte,SORRISO,5107925,soja,2026/2027,2026-12-01,2026-12-01,0.7485,-0.216,,,coleta_bruta,cdse_sentinel2_statapi,2026-12-16T05:45:50.148564+00:00
+MT,medio_norte,Médio-Norte,SORRISO,5107925,soja,2026/2027,2026-12-06,2026-12-06,0.5438,-0.1811,,,coleta_bruta,cdse_sentinel2_statapi,2026-12-16T05:45:50.148564+00:00
+MT,medio_norte,Médio-Norte,NOVA UBIRATÃ,5106240,soja,2026/2027,2026-11-26,2026-11-26,0.6685,-0.206,,,coleta_bruta,cdse_sentinel2_statapi,2026-12-16T05:45:50.148564+00:00
+MT,medio_norte,Médio-Norte,NOVA UBIRATÃ,5106240,soja,2026/2027,2026-12-01,2026-12-01,0.7592,-0.257,,,coleta_bruta,cdse_sentinel2_statapi,2026-12-16T05:45:50.148564+00:00
+MT,nordeste,Nordeste,QUERÊNCIA,5107065,soja,2026/2027,2026-11-26,2026-11-26,0.7707,-0.1937,,,coleta_bruta,cdse_sentinel2_statapi,2026-12-16T05:45:50.148564+00:00
+MT,nordeste,Nordeste,QUERÊNCIA,5107065,soja,2026/2027,2026-12-01,2026-12-01,0.7788,-0.194,,,coleta_bruta,cdse_sentinel2_statapi,2026-12-16T05:45:50.148564+00:00
+MT,nordeste,Nordeste,QUERÊNCIA,5107065,soja,2026/2027,2026-12-06,2026-12-06,0.8006,-0.2393,,,coleta_bruta,cdse_sentinel2_statapi,2026-12-16T05:45:50.148564+00:00
+MT,nordeste,Nordeste,QUERÊNCIA,5107065,soja,2026/2027,2026-12-11,2026-12-11,0.7254,-0.2556,,,coleta_bruta,cdse_sentinel2_statapi,2026-12-16T05:45:50.148564+00:00
