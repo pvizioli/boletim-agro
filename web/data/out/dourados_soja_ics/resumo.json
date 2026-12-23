@@ -1,0 +1,17 @@
+{
+ "distrito_id": "dourados_soja_ics",
+ "nome": "DOURADOS-SOJA/ICS",
+ "gerado_em": "2026-07-10T20:00:57+00:00",
+ "modelo": "claude-sonnet-4-6",
+ "texto": "SITUAÇÃO ATUAL: Hoje, 10 de julho, o dia está quente (máx. 31°C) com pouca chuva e vento forte chegando a 45 km/h. O campo está em entressafra, safra anterior encerrada e nova ainda não começou. PRÓXIMOS DIAS: Amanhã, sábado dia 11, chega chuva forte — até 51 mm com vento de quase 50 km/h e probabilidade de 100%. Uma massa de ar frio passa no domingo, dia 12, derrubando a temperatura para mínima de 12°C com ainda alguma chuva. Na segunda, dia 13, o tempo muda: seco, frio de manhã (mínima 8,6°C) e sem chuva. De terça, dia 14, até quinta, dia 16, abre uma janela seca firme com quatro dias seguidos sem chuva, mas frio intenso nas madrugadas — mínima chegando a 8°C — e ventos fortes de até 57 km/h.",
+ "pontos": [
+  "Chuva forte amanhã, dia 11: até 51 mm com vento de 50 km/h — evite qualquer operação de campo no sábado",
+  "Massa de ar frio chega no domingo, dia 12: mínimas caem para 8–9°C de segunda a terça — atenção com pastagens e culturas sensíveis ao frio",
+  "Janela seca abre na segunda, dia 13, e segura até pelo menos quinta, dia 16 — aproveite para manutenção de máquinas e preparo de área"
+ ],
+ "insumos_ref": {
+  "clima": "2026-07-10T12:15:57+00:00",
+  "colheita": "2026-05-26",
+  "preco": null
+ }
+}

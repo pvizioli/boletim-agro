@@ -1,0 +1,14 @@
+{
+ "escopo_id": "sul",
+ "nome": "Sul",
+ "tipo": "regional",
+ "gerado_em": "2026-07-07T00:36:03+00:00",
+ "modelo": "claude-sonnet-4-6",
+ "texto": "A região Sul encontra-se em plena entressafra da soja: a safra anterior foi encerrada e a nova temporada ainda não teve início. Os dados climáticos da semana estão indisponíveis para os 7 municípios monitorados, sem registro de chuvas relevantes no período e sem alertas ativos do INMET. A ausência de informações de temperatura e precipitação limita a avaliação das condições de solo e umidade para o planejamento do próximo ciclo. No campo de preços, não há cotações registradas para os estados da região neste momento. O produtor deve acompanhar a evolução das condições climáticas nas próximas semanas, especialmente a recarga hídrica do solo antes da janela de plantio.",
+ "pontos": [
+  "Região Sul em entressafra: safra anterior encerrada, nova safra ainda sem início",
+  "Dados climáticos indisponíveis para a semana; nenhuma chuva relevante registrada nos 7 municípios monitorados",
+  "Sem alertas meteorológicos ativos do INMET na região no período",
+  "Ausência de cotações de preço registradas para os estados do Sul neste momento"
+ ]
+}

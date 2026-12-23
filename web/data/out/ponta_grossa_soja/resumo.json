@@ -1,0 +1,17 @@
+{
+ "distrito_id": "ponta_grossa_soja",
+ "nome": "PONTA GROSSA-SOJA",
+ "gerado_em": "2026-07-10T20:05:10+00:00",
+ "modelo": "claude-sonnet-4-6",
+ "texto": "Hoje, 10 de julho, o tempo está seco e aberto em Ponta Grossa, com máxima de 24°C e vento forte chegando a 41 km/h. Aproveite o dia. Amanhã, sexta-feira dia 11, chega uma frente fria com chuva forte — até 24,6 mm previstos e rajadas de 60 km/h: fique fora do campo. A partir de sábado o tempo abre, mas o frio aperta: mínimas caindo a 3,8°C na segunda-feira, dia 13, e 4,1°C na terça. De sábado até quinta da semana que vem a sequência é seca, com até 5 dias sem chuva relevante. Atenção especial para pastagens e culturas sensíveis ao frio nesse período. A soja está em entressafra — safra anterior encerrada, nova ainda não começou. Saca a R$ 128,50 em Paranaguá (referência de 17 de junho).",
+ "pontos": [
+  "Janela de trabalho fecha amanhã, sexta dia 11, com chegada de frente fria e chuva forte de até 24,6 mm — evite qualquer operação no campo",
+  "Frio intenso de domingo a terça: mínimas entre 3,8°C e 4,1°C — risco para pastagens e culturas sensíveis ao frio na região",
+  "Janela seca longa abre no sábado dia 12 e se estende até pelo menos quinta dia 16 — bom período para manutenção de máquinas e preparo de área"
+ ],
+ "insumos_ref": {
+  "clima": "2026-07-10T12:19:29+00:00",
+  "colheita": "2026-05-25",
+  "preco": "2026-06-17"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "escopo_id": "prsc_soja",
+ "nome": "PRSC SOJA",
+ "tipo": "regional",
+ "gerado_em": "2026-07-10T20:09:17+00:00",
+ "modelo": "claude-sonnet-4-6",
+ "texto": "PR e SC estão em entressafra da soja, com a safra anterior encerrada e a nova ainda sem início. O tempo domina a atenção nos próximos dias: chuvas intensas chegam hoje e amanhã, com acumulados que podem superar 67 mm e rajadas de vento acima de 60 km/h em partes da região. A partir de 13 e 14 de julho, a temperatura cai com mínimas próximas a 1°C, elevando o risco de geada em áreas mais frias de ambos os estados. A segunda metade da semana traz alívio, com chuva escassa e sol mais presente. No mercado, a soja em Paranaguá foi cotada a R$ 128,50/sc, referência para o produtor paranaense neste período de entressafra.",
+ "pontos": [
+  "Chuvas fortes de 53 a 67 mm com rajadas acima de 60 km/h marcam os dias 10 e 11 de julho em PR e SC",
+  "Risco de geada nos dias 13 e 14 de julho, com mínimas chegando a 1,2°C em pontos da região",
+  "Janela seca se abre a partir de 14 de julho, com até 3 dias consecutivos sem chuva relevante",
+  "Soja em Paranaguá cotada a R$ 128,50/sc, único referencial de preço disponível para o período de entressafra"
+ ]
+}

@@ -1,0 +1,54 @@
+name: Atualizar dados
+
+on:
+  workflow_dispatch:
+    inputs:
+      alvo:
+        description: "vazio = TODOS os distritos | distrito_id | k/n (lote manual)"
+        required: false
+        default: ""
+  schedule:
+    # 3x/dia (02:00, 10:00, 18:00 UTC = 23h, 07h, 15h BRT).
+    # Cada run processa TODOS os distritos. O conector NASA GEOS FP baixa uma vez
+    # o recorte do Brasil e interpola para todos os municipios (~3 min, sem chave).
+    - cron: "0 2,10,18 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atualizar-dados
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: pip install -r pipeline/requirements.txt
+
+      - name: Executar pipeline
+        env:
+          # runs manuais regravam o snapshot do dia; agendados gravam na primeira rodada do dia
+          FORCA_HISTORICO: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+        run: python pipeline/main.py "${{ github.event.inputs.alvo }}"
+
+      - name: Commit dos dados atualizados
+        # always(): mesmo que um distrito falhe (exit 1), os demais ja gravados
+        # sao commitados — uma fonte com problema nao trava o boletim inteiro.
+        if: always()
+        run: |
+          git config user.name "boletim-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add web/data/out
+          git diff --cached --quiet && { echo "nada a commitar"; exit 0; }
+          git commit -m "dados: $(date -u +'%Y-%m-%d %H:%M UTC')"
+          # se outra rodada gravou no meio do caminho, vale o dado desta, que e mais novo
+          git pull --rebase -X theirs --autostash origin "$GITHUB_REF_NAME" || true
+          git push

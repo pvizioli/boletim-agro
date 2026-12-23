@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/data/satelite/:f*", "destination": "/api/colheita?f=:f*" }
+  ]
+}

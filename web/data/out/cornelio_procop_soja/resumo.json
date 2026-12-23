@@ -1,0 +1,17 @@
+{
+ "distrito_id": "cornelio_procop_soja",
+ "nome": "CORNELIO PROCOP-SOJA",
+ "gerado_em": "2026-07-10T20:00:34+00:00",
+ "modelo": "claude-sonnet-4-6",
+ "texto": "Hoje, sexta-feira (10/07), o tempo está aberto e seco em Cornélio Procópio, com máxima de 27°C e vento moderado. Aproveite o dia. Amanhã, sábado (11/07), chega uma massa de ar úmido com chuva forte e rajadas de até 60 km/h — atenção redobrada. A chuva continua no domingo (12/07), com mais 12 mm previstos e solo encharcado ao final do fim de semana. A partir de segunda (13/07), o tempo vira: massa de ar frio entra, temperaturas caem forte — mínima de 3,9°C na segunda e terça — e o céu abre. De quarta (15/07) em diante, janela seca e firme até o fim da semana, com sol e solo drenando. Estamos em entressafra: soja nova ainda não começou. Saca da soja em Paranaguá cotada a R$ 128,50 (referência 17/06).",
+ "pontos": [
+  "Hoje é o último dia seco antes da chuva: resolva o que puder no campo ainda nesta sexta",
+  "Sábado e domingo com chuva e rajadas de até 60 km/h — evite trabalho externo e recolha equipamentos",
+  "Massa de ar frio entra na segunda (13/07): mínimas perto de 4°C na segunda e terça — atenção com pastagens e culturas sensíveis"
+ ],
+ "insumos_ref": {
+  "clima": "2026-07-10T12:15:55+00:00",
+  "colheita": "2026-05-25",
+  "preco": "2026-06-17"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "distrito_id": "lagoa_vermelha_soja",
+ "nome": "LAGOA VERMELHA-SOJA",
+ "gerado_em": "2026-07-10T20:03:12+00:00",
+ "modelo": "claude-sonnet-4-6",
+ "texto": "Hoje e amanha o tempo está fechado em Lagoa Vermelha, com chuva forte e solo encharcado — já caíram quase 50 mm hoje e mais 54 mm são esperados amanhã. No sábado ainda chove, mas menos, e uma massa de ar frio chega trazendo temperaturas baixas: na segunda e terça a mínima bate em 2°C, com risco real de geada. A partir de segunda o tempo abre, o solo começa a drenar e a semana termina seca e quente, chegando a 27°C na quinta. Atenção para as pastagens e qualquer cultura sensível ao frio que esteja no campo. A soja está em entressafra. A saca de 60 kg está sendo negociada a R$ 129,00 no RS.",
+ "pontos": [
+  "Solo encharcado hoje e amanhã: evite tráfego de máquinas pesadas para não compactar",
+  "Massa de ar frio chega no sábado: risco de geada na segunda (13/07) e terça (14/07), mínimas em torno de 2°C — atenção às pastagens",
+  "Janela seca abre a partir de segunda-feira (13/07) e se estende até o fim da semana"
+ ],
+ "insumos_ref": {
+  "clima": "2026-07-10T12:18:16+00:00",
+  "colheita": "2026-06-11",
+  "preco": "2026-07-03"
+ }
+}

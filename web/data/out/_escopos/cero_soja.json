@@ -1,0 +1,14 @@
+{
+ "escopo_id": "cero_soja",
+ "nome": "CERO SOJA",
+ "tipo": "regional",
+ "gerado_em": "2026-07-10T20:09:06+00:00",
+ "modelo": "claude-sonnet-4-6",
+ "texto": "A regional CERO SOJA (AM, MS, MT, PA e RO) está em entressafra, com a safra anterior encerrada e a nova ainda sem início. O tempo na semana é marcado por chuvas frequentes e intensas: amanhã, 11/07, a precipitação prevista chega a 51,2 mm com probabilidade de 100%, configurando o episódio mais expressivo do período. Ao longo dos 7 dias monitorados, 4 apresentam chuva relevante, sem nenhum dia seco consecutivo registrado. As temperaturas oscilam bastante, com máximas próximas a 36 °C e mínimas que caem até 8,2 °C, indicando variação térmica acentuada entre sub-áreas da regional. Ventos com rajadas de até 57 km/h reforçam a instabilidade. No mercado, a soja em MT é cotada a R$ 108,63/sc (referência de 03/07).",
+ "pontos": [
+  "Chuva intensa amanhã (51,2 mm, 100% de probabilidade) é o principal evento climático da semana na regional",
+  "Quatro dos sete dias têm chuva relevante, sem sequência de dias secos — tempo instável e persistente em toda a regional",
+  "Amplitude térmica elevada: máximas de até 35,9 °C e mínimas de 8,2 °C sinalizam diferenças marcantes entre sub-áreas de AM/PA e MS/MT",
+  "Preço de referência em MT: R$ 108,63/sc — único dado de mercado disponível na regional para orientar decisões de comercialização na entressafra"
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "distrito_id": "querencia_soja_ics",
+ "nome": "QUERENCIA SOJA & ICS",
+ "gerado_em": "2026-07-10T20:05:45+00:00",
+ "modelo": "claude-sonnet-4-6",
+ "texto": "SITUAÇÃO ATUAL: Hoje, 10 de julho, o tempo em Querência está quente e com chuva fraca (1,6 mm), sem alertas ativos. Solo seco, típico de entressafra no Cerrado mato-grossense. PRÓXIMOS DIAS: Amanhã, sábado, chega a chuva mais expressiva da semana, até 3,8 mm, com vento mudando de direção — sinal de massa de ar diferente passando pela região. De domingo a terça o tempo abre, chuvas abaixo de 1 mm por dia e calor subindo até 35,9 °C na quarta. Na quinta, dia 16, volta a chuva (2,4 mm) com rajadas mais fortes, chegando a 43,6 km/h. A semana toda fica seca na prática, com apenas um dia de chuva relevante. COLHEITA: Distrito em entressafra — safra anterior encerrada, nova ainda não começou. Soja em MT cotada a R$ 108,63/sc (referência 03/07).",
+ "pontos": [
+  "Semana praticamente seca: boa janela para manutenção de máquinas, estradas e infraestrutura de armazém",
+  "Rajada de vento forte na quinta (43,6 km/h): atenção a estruturas leves, silos e coberturas",
+  "Chuva mais intensa prevista para sábado (3,8 mm): sem impacto operacional relevante, mas monitore"
+ ],
+ "insumos_ref": {
+  "clima": "2026-07-10T12:19:31+00:00",
+  "colheita": "2026-06-11",
+  "preco": "2026-07-03"
+ }
+}

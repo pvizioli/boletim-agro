@@ -1,0 +1,17 @@
+{
+ "distrito_id": "rondonopolis_soja_ics",
+ "nome": "RONDONOPOLIS-SOJA/ICS",
+ "gerado_em": "2026-07-10T20:06:20+00:00",
+ "modelo": "claude-sonnet-4-6",
+ "texto": "SITUAÇÃO ATUAL: Hoje, 10 de julho, o tempo está seco e quente em Rondonópolis, com sol forte e vento moderado. O solo está secando bem, sem chuva nos últimos dias. PRÓXIMOS DIAS: A janela seca segue firme hoje e amanhã, sexta-feira. No domingo, dia 12, chega umidade com chance real de chuva leve (até 1,9 mm) e vento mudando de direção, sinal de massa de ar diferente passando pela região. Na segunda, dia 13, ainda há chance de garoa. A partir de terça, dia 14, o tempo abre novamente e a semana fecha seca e quente, com temperaturas chegando a 34°C na quinta. Mínimas baixas, chegando a 13,8°C na quarta. PREÇO: Soja em MT cotada a R$ 108,63 a saca, referência de 3 de julho.",
+ "pontos": [
+  "Janela seca aberta hoje e amanhã, sexta: bom momento para qualquer operação de campo",
+  "Domingo e segunda com chance de chuva fraca: atenção para operações sensíveis à umidade nesses dias",
+  "Mínima de 13,8°C prevista para quarta, dia 15: monitorar pastagens e culturas sensíveis ao frio"
+ ],
+ "insumos_ref": {
+  "clima": "2026-07-10T12:20:37+00:00",
+  "colheita": "2026-06-11",
+  "preco": "2026-07-03"
+ }
+}

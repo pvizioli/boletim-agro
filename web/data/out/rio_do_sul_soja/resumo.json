@@ -1,0 +1,17 @@
+{
+ "distrito_id": "rio_do_sul_soja",
+ "nome": "RIO DO SUL-SOJA",
+ "gerado_em": "2026-07-10T20:05:57+00:00",
+ "modelo": "claude-sonnet-4-6",
+ "texto": "HOJE o distrito está sob chuva forte, com 42 mm previstos e solo encharcado em boa parte das lavouras. AMANHÃ, sábado, mais 47 mm chegam com vento em rajadas de até 45 km/h, mantendo o solo saturado. No domingo a chuva cessa, mas o solo ainda estará drenando. A partir de segunda-feira abre uma janela seca que deve durar até o fim da semana, com sol e temperaturas subindo até 28°C na quinta. Atenção: na segunda e terça a mínima cai para 1,2°C e 1,9°C, com risco real de geada nas madrugadas. Pastagens e qualquer cultura sensível no campo ficam expostas. Como o distrito está em entressafra, o foco agora é proteger o que está plantado e aguardar o solo firmar antes de qualquer operação de preparo.",
+ "pontos": [
+  "Solo encharcado hoje e amanhã: evite tráfego de máquinas pesadas para não compactar",
+  "Geada provável na madrugada de segunda (13/07) e terça (14/07): mínimas de 1,2°C e 1,9°C, risco para pastagens e culturas sensíveis",
+  "Janela seca abre na segunda à tarde e se estende até o fim da semana: momento para preparo de solo assim que o terreno firmar"
+ ],
+ "insumos_ref": {
+  "clima": "2026-07-10T12:20:35+00:00",
+  "colheita": "2026-05-01",
+  "preco": null
+ }
+}

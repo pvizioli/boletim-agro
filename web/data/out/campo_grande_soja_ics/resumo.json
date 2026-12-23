@@ -1,0 +1,17 @@
+{
+ "distrito_id": "campo_grande_soja_ics",
+ "nome": "CAMPO GRANDE-SOJA/ICS",
+ "gerado_em": "2026-07-10T19:59:12+00:00",
+ "modelo": "claude-sonnet-4-6",
+ "texto": "Hoje, sexta-feira (10/07), o tempo em Campo Grande está seco com chuva insignificante e calor de quase 32°C. O solo está em condições normais para o inverno, sem encharcamento. Amanhã, sábado (11/07), a probabilidade de chuva sobe para 78% com vento forte, e no domingo (12/07) chega o pico de chuva da semana, cerca de 7 mm, com temperatura caindo para 29°C de máxima — sinal de massa de ar frio passando pela região. A partir de segunda (13/07) o tempo melhora rápido: segunda ainda tem leve chuvisco, mas de terça (14/07) em diante abre janela seca e firme até pelo menos quinta (16/07), com calor voltando a 33°C. Como a soja está em entressafra, o foco agora é acompanhar o tempo para planejamento da próxima safra. Fique de olho na mínima de 10°C prevista para segunda.",
+ "pontos": [
+  "Massa de ar frio chega no domingo (12/07): temperatura cai e chuva de até 7 mm esperada",
+  "Mínima de 10°C na segunda (14/07): atenção a pastagens e culturas sensíveis ao frio na região",
+  "Janela seca e firme abre a partir de terça (14/07) e segura até pelo menos quinta (16/07)"
+ ],
+ "insumos_ref": {
+  "clima": "2026-07-10T12:14:41+00:00",
+  "colheita": "2026-05-26",
+  "preco": null
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "distrito_id": "sorriso_soja_ics",
+ "nome": "SORRISO-SOJA/ICS",
+ "gerado_em": "2026-07-10T20:07:49+00:00",
+ "modelo": "claude-sonnet-4-6",
+ "texto": "Hoje, sexta-feira (10/07), o tempo em Sorriso está seco e quente, com máxima de 33°C e chuva insignificante. O solo está em condições normais para julho, sem excesso de umidade. A janela seca segue aberta até o fim de semana. A partir de sábado (12/07) a nebulosidade aumenta e a chuva aparece com mais força na segunda (13/07), quando a probabilidade chega a 65% e a estimativa é de até 7 mm. Na terça (14/07) o tempo melhora rapidamente, e de quarta (15/07) em diante volta o sol firme e sem chuva relevante até o fim da semana. Estamos em entressafra da soja: o foco agora é gestão de chuva para manutenção de estradas e estrutura de fazenda. Saca da soja em MT está cotada a R$ 108,63 (referência 03/07).",
+ "pontos": [
+  "Janela seca aberta hoje e sábado: aproveite para manutenção de estradas e terraços antes da chuva de domingo e segunda",
+  "Chuva mais expressiva esperada na segunda (13/07), até 7 mm: programe logística e evite tráfego pesado nesse dia",
+  "De terça (14/07) em diante o tempo abre novamente, com sol e calor até o fim da semana"
+ ],
+ "insumos_ref": {
+  "clima": "2026-07-10T12:21:49+00:00",
+  "colheita": "2026-06-11",
+  "preco": "2026-07-03"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "distrito_id": "goiatuba_soja_ics",
+ "nome": "GOIATUBA-SOJA/ICS",
+ "gerado_em": "2026-07-10T20:01:41+00:00",
+ "modelo": "claude-sonnet-4-6",
+ "texto": "SITUAÇÃO ATUAL: Goiatuba está em plena seca de inverno. Hoje, 10 de julho, sem chuva e solo seco, com temperatura máxima de 32°C e mínima de 15°C. Vento moderado ao longo do dia. PRÓXIMOS DIAS: A semana segue sem chuva relevante até quarta. Na segunda e terça o vento aumenta, com rajadas fortes. Na segunda-feira uma leve possibilidade de chuva aparece no domingo, dia 13, mas é pouca coisa, menos de 1 mm, sem molhar o solo de verdade. De segunda, dia 14, em diante, volta o tempo seco e quente até o fim da semana, com máximas chegando a 34°C no dia 16. A sequência seca já dura 7 dias e deve continuar. PREÇO: Soja em Goiás cotada a R$ 108,50 a saca.",
+ "pontos": [
+  "Seca prolongada: solo sem recarga há pelo menos 7 dias, evaporação alta, atenção ao estresse em pastagens e culturas de inverno irrigadas",
+  "Rajadas de vento fortes de segunda a quarta, acima de 35 km/h: cuidado com operações de pulverização nesse período",
+  "Domingo, dia 13, tem chance de chuva fraca (menos de 1 mm): não conta como recarga, solo continua seco"
+ ],
+ "insumos_ref": {
+  "clima": "2026-07-10T12:17:05+00:00",
+  "colheita": "2026-06-11",
+  "preco": "2026-06-17"
+ }
+}

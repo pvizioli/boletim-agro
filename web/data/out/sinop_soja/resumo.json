@@ -1,0 +1,17 @@
+{
+ "distrito_id": "sinop_soja",
+ "nome": "SINOP-SOJA",
+ "gerado_em": "2026-07-10T20:07:38+00:00",
+ "modelo": "claude-sonnet-4-6",
+ "texto": "SITUAÇÃO ATUAL: Hoje, 10 de julho, o tempo está instável em Sinop e região, com chuva de 3,5 mm já registrada e probabilidade de 92% de mais chuva ao longo do dia. O solo está úmido e sem janela de trabalho aberta no momento. PRÓXIMOS DIAS: A semana inteira segue com chuva todos os dias — sábado, domingo, segunda, terça, quarta e quinta — com volumes entre 2,8 mm e 6,1 mm por dia e probabilidade de chuva acima de 60% em todos os dias. Não há janela seca prevista para os próximos 7 dias. As temperaturas ficam entre 18 e 34 graus, sem risco de frio intenso. ENTRESSAFRA: Distrito em entressafra. Soja da safra anterior encerrada e nova safra ainda não iniciada. Preço de referência em MT: R$ 108,63 por saca de 60 kg (Nordeste MT, Grão Direto, 03/07).",
+ "pontos": [
+  "Semana toda chuvosa: nenhuma janela seca prevista de hoje até 16 de julho",
+  "Solo encharcado nos próximos dias — evite tráfego pesado nas áreas para preservar estrutura do solo",
+  "Rajadas de vento chegam a 45 km/h na quinta-feira: atenção a estruturas e instalações no campo"
+ ],
+ "insumos_ref": {
+  "clima": "2026-07-10T12:21:48+00:00",
+  "colheita": "2026-06-11",
+  "preco": "2026-07-03"
+ }
+}

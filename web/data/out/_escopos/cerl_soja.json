@@ -1,0 +1,14 @@
+{
+ "escopo_id": "cerl_soja",
+ "nome": "CERL SOJA",
+ "tipo": "regional",
+ "gerado_em": "2026-07-10T20:08:55+00:00",
+ "modelo": "claude-sonnet-4-6",
+ "texto": "A regional CERL Soja atravessa a entressafra com tempo instável e quente ao longo dos próximos sete dias. As temperaturas máximas chegam a 37 °C, enquanto as mínimas caem a quase 13 °C, indicando amplitude térmica elevada. Chuvas estão previstas em praticamente toda a semana, com destaque para 15 de julho, quando os volumes podem superar 33 mm e as rajadas de vento ultrapassam 58 km/h — condição que merece atenção em áreas com solo exposto. A evapotranspiração média de 6,4 mm/dia reforça o estresse hídrico potencial nos intervalos sem precipitação. No mercado, a soja é cotada em R$ 112/sc no DF e R$ 108,50/sc em Goiás (Jataí), refletindo diferencial regional relevante para o produtor planejar a próxima safra.",
+ "pontos": [
+  "Semana com chuvas frequentes em toda a regional, sem sequência de dias secos, mas volumes irregulares entre sub-áreas",
+  "Pico de precipitação e ventos fortes esperados em 15/jul, exigindo atenção ao manejo de solo exposto na entressafra",
+  "Amplitude térmica acentuada (até 24 °C de diferença entre máxima e mínima) pode influenciar o planejamento de insumos e preparo de área",
+  "Diferencial de preço entre DF (R$ 112/sc) e Goiás/Jataí (R$ 108,50/sc) sinaliza oportunidade de arbitragem regional para o produtor"
+ ]
+}

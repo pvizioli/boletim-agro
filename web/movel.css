@@ -1,0 +1,79 @@
+/* Boletim Clima & Colheita — celular: menu inferior, folhas e exportação PNG */
+.mnav{display:none}
+.mpedida{display:none}
+.mpng svg{flex:none}
+@media (max-width:900px){
+  :root{--mnav-h:64px;--mnav-fundo:rgba(11,20,16,.82)}
+  [data-theme="light"]{--mnav-fundo:rgba(255,255,255,.86)}
+  body{padding-bottom:calc(var(--mnav-h) + 28px + env(safe-area-inset-bottom))}
+  /* topo mais enxuto: o menu de baixo assume a navegação */
+  header{padding-top:env(safe-area-inset-top)}
+  .head-in{padding:8px 0;gap:8px}
+  h1{font-size:21px}
+  .eyebrow span{font-size:9.5px;letter-spacing:.24em}
+  .head-right{flex-direction:row;align-items:center;gap:8px}
+  .head-meta{display:none}
+  .head-btns a.back,.head-right a.theme-btn{display:none}
+  #themeTxt{display:none}
+  .theme-btn{padding:8px 9px}
+  .nav-toggle{display:none !important}
+  .head-in{padding-top:12px}
+  .cbread{row-gap:10px}
+  .cbread .btn-print{margin-left:0;flex-basis:auto}
+  .cbread .btn-print:first-of-type{margin-left:0}
+  .cbread .sep+.cur{flex:1 1 100%;margin-top:-2px}
+  footer{padding-bottom:calc(var(--mnav-h) + 24px)}
+  /* distritos como folha que sobe de baixo */
+  .sidebar{display:block !important;position:fixed;left:0;right:0;bottom:0;z-index:80;max-height:82vh;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--panel);border:1px solid var(--border);border-bottom:none;border-radius:22px 22px 0 0;padding:10px 12px calc(var(--mnav-h) + 30px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);box-shadow:0 -12px 40px var(--shadow)}
+  .sidebar.aberta{transform:none}
+  .sidebar::before{content:"";display:block;width:40px;height:5px;border-radius:3px;background:var(--border2);margin:2px auto 14px}
+  .side-busca input{font-size:16px}
+  .mpedida:not([hidden]){display:block;margin:0 0 14px;font-size:15px;line-height:1.35;color:var(--brandL)}
+  .side-item{min-height:44px}
+  html,body{overflow-x:clip}
+  .tabs{position:sticky;top:calc(52px + env(safe-area-inset-top));z-index:20;background:var(--bg)}
+
+  .mnav{display:block;position:fixed;z-index:90;left:0;right:0;bottom:0;pointer-events:none}
+  .mnav button{pointer-events:auto;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .mnav-bar{display:flex;align-items:stretch;justify-content:space-around;pointer-events:auto}
+  .mnav-it{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:none;border:none;color:var(--mut);min-height:48px;position:relative}
+  .mnav-it span{font-size:10.5px;font-weight:500;letter-spacing:.01em}
+  .mnav-it.on{color:var(--tx)}
+  .mnav-it:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:12px}
+
+  /* pílula flutuante com rótulos */
+  .mnav{padding:0 12px calc(10px + env(safe-area-inset-bottom))}
+  .mnav .mnav-bar{height:var(--mnav-h);border-radius:24px;padding:0 6px;background:var(--mnav-fundo);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);border:1px solid var(--border2);box-shadow:0 10px 30px var(--shadow)}
+  .mnav .mnav-it{margin:6px 2px;border-radius:18px}
+  .mnav .mnav-it.on{background:var(--panelHover);color:var(--brandL)}
+
+}
+
+/* fundo escuro e folhas (servem também no computador) */
+.mfundo{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .2s}
+.mfundo.on{opacity:1;pointer-events:auto}
+.mfolha{position:fixed;left:0;right:0;bottom:0;z-index:85;max-height:88vh;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--panel);color:var(--tx);border:1px solid var(--border);border-bottom:none;border-radius:22px 22px 0 0;padding:8px 18px calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);box-shadow:0 -12px 40px var(--shadow);max-width:640px;margin:0 auto}
+.mfolha.on{transform:none}
+.mfolha-pega{width:40px;height:5px;border-radius:3px;background:var(--border2);margin:2px auto 10px}
+.mfolha-cab{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.mfolha-cab b{font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:22px}
+.mx{width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--panel2);color:var(--mut);display:grid;place-items:center;cursor:pointer}
+.mlista{display:flex;flex-direction:column;gap:4px}
+.mlista button{display:flex;align-items:center;gap:14px;min-height:52px;padding:0 12px;border-radius:12px;border:none;background:none;color:var(--tx);font:500 15px 'IBM Plex Sans',sans-serif;text-align:left;cursor:pointer}
+.mlista button:hover{background:var(--panelHover)}
+.mlista svg{color:var(--brand)}
+.mnota{font-size:12.5px;color:var(--dim);margin:10px 4px 0}
+.mexp-sel{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.mexp-sel span{font-size:12px;color:var(--mut)}
+.mexp-sel select{font:500 16px 'IBM Plex Sans',sans-serif;color:var(--tx);background:var(--panel2);border:1px solid var(--border2);border-radius:12px;padding:12px;min-height:48px}
+.mexp-img{background:var(--panel2);border:1px solid var(--border);border-radius:16px;padding:10px;display:grid;place-items:center;min-height:200px}
+.mexp-img img{display:block;max-width:100%;max-height:52vh;width:auto;height:auto;border-radius:10px;-webkit-touch-callout:default}
+.mexp-vazio{font-size:13px;color:var(--dim);padding:30px 10px;text-align:center}
+.mexp-acoes{display:flex;gap:10px;margin-top:12px}
+.mprim,.msec{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:14px;font:600 15px 'IBM Plex Sans',sans-serif;cursor:pointer;text-decoration:none}
+.mprim{border:none;background:var(--brand);color:var(--on-accent)}
+.mprim:disabled{opacity:.45;cursor:default}
+.msec{border:1px solid var(--border2);background:none;color:var(--tx)}
+.msec[aria-disabled="true"]{opacity:.45;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.sidebar,.mfolha,.mfundo{transition:none !important}}
+@media print{.mpng,.mnav,.mfolha,.mfundo{display:none !important}}

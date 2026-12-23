@@ -1,0 +1,17 @@
+{
+ "distrito_id": "sarandi_soja",
+ "nome": "SARANDI-SOJA",
+ "gerado_em": "2026-07-10T20:07:27+00:00",
+ "modelo": "claude-sonnet-4-6",
+ "texto": "Hoje e amanha o tempo fecha com chuva forte e vento: hoje já caíram 55 mm e amanhã vêm mais 74 mm previstos, com praticamente 100% de chance de chuva. O solo está encharcado e não há janela de trabalho aberta. A partir de domingo o tempo vira: a chuva para, o frio chega com mínimas perto de 3 a 4 graus na segunda e terça, e o sol aparece. De domingo até quinta a semana fica seca, com máximas subindo até 28 graus na quinta. Atenção para as mínimas baixas de segunda e terça, que podem causar geada nas áreas mais frias da região, colocando pastagens em risco. O distrito está em entressafra. Soja em RS está cotada a R$ 129,00 a saca, conforme referência de 03 de julho.",
+ "pontos": [
+  "Solo encharcado hoje e amanhã: evite qualquer tráfego de máquinas na lavoura até domingo",
+  "Chuva encerra no sábado: janela seca se abre a partir de domingo e vai até pelo menos quinta",
+  "Mínimas de 3 a 4 graus na segunda e terça: risco de geada nas baixadas, atenção às pastagens"
+ ],
+ "insumos_ref": {
+  "clima": "2026-07-10T12:21:47+00:00",
+  "colheita": "2026-06-11",
+  "preco": "2026-07-03"
+ }
+}

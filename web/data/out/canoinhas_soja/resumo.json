@@ -1,0 +1,17 @@
+{
+ "distrito_id": "canoinhas_soja",
+ "nome": "CANOINHAS-SOJA",
+ "gerado_em": "2026-07-10T19:59:35+00:00",
+ "modelo": "claude-sonnet-4-6",
+ "texto": "Hoje, sexta-feira (10/07), já chove com rajadas fortes na região. O solo está encharcado e não há janela de trabalho aberta. Amanhã, sábado (11/07), a chuva se intensifica — são esperados até 37,5 mm com ventos de até 53 km/h, o dia mais pesado da semana. No domingo (12/07) ainda chove pouco e o solo segue saturado. A virada vem na segunda (13/07), com chuva fraca e chance de 59%, e a partir de terça (14/07) o tempo abre de vez: chuva praticamente zero, sol e temperaturas subindo até 25°C na quinta (16/07). O solo começa a drenar a partir de terça, mas exige atenção: na madrugada de segunda para terça a mínima cai a 1,8°C, com risco real de geada. Soja em entressafra. Preço da saca em R$ 128,50 (Paranaguá, PR).",
+ "pontos": [
+  "Chuva intensa hoje e amanhã (até 37,5 mm no sábado): campo fechado, solo encharcado",
+  "Tempo abre a partir de terça (14/07): solo começa a drenar, mas aguarde antes de entrar com máquinas",
+  "Geada na madrugada de segunda para terça (14/07): mínima de 1,8°C — atenção a pastagens e culturas sensíveis na região"
+ ],
+ "insumos_ref": {
+  "clima": "2026-07-10T12:14:45+00:00",
+  "colheita": "2026-05-25",
+  "preco": "2026-06-17"
+ }
+}

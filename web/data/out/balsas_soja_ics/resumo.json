@@ -1,0 +1,17 @@
+{
+ "distrito_id": "balsas_soja_ics",
+ "nome": "BALSAS-SOJA/ICS",
+ "gerado_em": "2026-07-10T19:59:01+00:00",
+ "modelo": "claude-sonnet-4-6",
+ "texto": "SITUAÇÃO ATUAL: Hoje, 10 de julho, o distrito de Balsas está com chuva fraca (2,2 mm) e vento forte, chegando a 45 km/h. Estamos em entressafra, com a safra anterior encerrada e a nova ainda sem início. PRÓXIMOS DIAS: A semana toda vem com chuva. Sexta (11) e sábado (12) chegam com mais 3 a 4 mm por dia e probabilidade altíssima de chuva. Domingo (13) e segunda (14) mantêm o padrão úmido. O pico vem na terça (15), com quase 15 mm previstos e rajadas de vento acima de 58 km/h — o dia mais crítico da semana. Quarta (16) ainda fecha com mais 3 mm. Não há janela seca prevista para os próximos sete dias. Temperaturas altas ao longo da semana, com máximas chegando a 37°C.",
+ "pontos": [
+  "Semana inteira com chuva: nenhuma janela seca prevista até 16 de julho",
+  "Terça-feira (15) é o dia mais crítico: quase 15 mm e rajadas acima de 58 km/h — evite trabalhos de campo",
+  "Ventos fortes ao longo de toda a semana podem causar danos em estruturas e equipamentos expostos"
+ ],
+ "insumos_ref": {
+  "clima": "2026-07-10T12:14:39+00:00",
+  "colheita": "2026-06-11",
+  "preco": null
+ }
+}

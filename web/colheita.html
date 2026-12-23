@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0b1410">
+<title>Colheita por satélite · Boletim de Clima &amp; Colheita</title>
+<link rel="stylesheet" href="movel.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ===== TEMA ESCURO (verde profundo) ===== */
+  [data-theme="dark"]{
+    --bg:#0b1410; --panel:#12211a; --panel2:#0e1b15; --panelHover:#16291f;
+    --border:#1f3a2c; --border2:#2e5240;
+    --tx:#e6efe8; --mut:#9bb3a5; --dim:#6f8a7c; --vdim:#4d6457;
+    --brand:#46b27a; --brandL:#7dd1a4; --chartMax:#cf9b8f; --chartMin:#8fbcae;
+    --amber:#f59e0b; --amberL:#fcd34d; --sky:#38bdf8; --skyL:#7dd3fc;
+    --emerald:#34d399; --emeraldL:#6ee7b7; --red:#f87171; --redL:#fca5a5;
+    --violet:#a78bfa; --violetL:#c4b5fd; --cyan:#67e8f9;
+    --grid:rgba(155,179,165,.12); --shadow:rgba(0,0,0,.45); --on-accent:#0b1410;
+    --headGrad:linear-gradient(to bottom,rgba(34,80,55,.28),transparent);
+  }
+  /* ===== TEMA CLARO (verde suave, texto de alto contraste) ===== */
+  [data-theme="light"]{
+    --bg:#e9eee2; --panel:#ffffff; --panel2:#eef2e8; --panelHover:#f3f7ef;
+    --border:#d4ddc9; --border2:#b9c7aa;
+    --tx:#13201a; --mut:#39483f; --dim:#53645a; --vdim:#7c8a81;
+    --brand:#2f7d54; --brandL:#236343; --chartMax:#b06b62; --chartMin:#4f897a;
+    --amber:#b3690a; --amberL:#8f5208; --sky:#0b6ea8; --skyL:#075f93;
+    --emerald:#0f8a5f; --emeraldL:#0a6b49; --red:#c0392b; --redL:#962d22;
+    --violet:#6b4fc0; --violetL:#553aa6; --cyan:#0e7490;
+    --grid:rgba(40,70,50,.08); --shadow:rgba(31,58,42,.10); --on-accent:#ffffff;
+  }
+  [data-theme="light"] header{box-shadow:0 1px 10px rgba(31,58,42,.06);background:var(--panel2)}
+  [data-theme="light"] .panel,[data-theme="light"] .kpi{box-shadow:0 1px 2px rgba(31,58,42,.04),0 7px 20px rgba(31,58,42,.08)}
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  body{background:var(--bg);color:var(--tx);font-family:'IBM Plex Sans',system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s;overflow-x:clip}
+  .mono{font-family:'IBM Plex Mono',monospace}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+  header{position:sticky;top:0;z-index:50;border-bottom:1px solid var(--border);background:var(--bg)}
+  .head-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:10px 0}
+  .eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:3px}
+  .eyebrow .bar{width:4px;height:20px;background:var(--brand)}
+  .eyebrow span{font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.3em;color:var(--brand)}
+  h1{font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(18px,3vw,27px);line-height:1.05}
+  h1 em{font-style:italic;color:var(--brandL)}
+  .head-right{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+  .head-meta{text-align:right;font-size:12px;color:var(--dim)}
+  .head-meta .big{font-family:'IBM Plex Mono',monospace;font-size:15px;color:var(--brandL)}
+  .head-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  .theme-btn,.back{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border:1px solid var(--border2);background:var(--panel);color:var(--mut);border-radius:20px;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.05em;transition:.15s;text-decoration:none;min-height:34px}
+  .theme-btn:hover,.back:hover{border-color:var(--brand);color:var(--brand)}
+  main{padding:24px 0 60px}
+  .lead{font-size:14px;color:var(--mut);max-width:78ch;margin:2px 0 18px}
+  .lt{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .chip{border:1px solid var(--border2);background:var(--panel);color:var(--tx);font:inherit;font-size:13px;padding:8px 13px;border-radius:20px;cursor:pointer;min-height:38px;transition:.12s}
+  .chip:hover{border-color:var(--brand)}
+  .chip.grp{font-weight:500}
+  .chips .brk{flex-basis:100%;height:0}
+  .chip.on{border-color:var(--brand);background:var(--panelHover);color:var(--brand);font-weight:500}
+  .chip small{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--dim);margin-left:6px}
+  .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+  .dl{display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--brandL);background:var(--panel2);border:1px solid var(--border2);border-radius:7px;padding:9px 13px;cursor:pointer;text-decoration:none;min-height:38px}
+  .dl:hover{border-color:var(--brand);color:var(--brand)}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:22px}
+  .kpi{border:1px solid var(--border);background:var(--panel);border-radius:8px;padding:18px;position:relative;overflow:hidden;box-shadow:0 1px 3px var(--shadow)}
+  .kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent,var(--brand))}
+  .kpi .k{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--mut)}
+  .kpi .v{font-family:'Fraunces',Georgia,serif;font-size:32px;line-height:1.1;margin-top:6px}
+  .kpi .s{font-size:12.5px;color:var(--dim);margin-top:4px}
+  .kpi.amber{--accent:var(--amber)} .kpi.sky{--accent:var(--sky)} .kpi.emerald{--accent:var(--emerald)}
+  .panel{border:1px solid var(--border);background:var(--panel);border-radius:8px;padding:22px;margin-bottom:22px;box-shadow:0 1px 3px var(--shadow)}
+  .ptitle{font-family:'Fraunces',Georgia,serif;font-weight:300;font-size:24px;margin-bottom:4px}
+  .psub{font-size:13px;color:var(--mut);margin-bottom:16px;max-width:80ch}
+  .maprow{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;align-items:start}
+  .seg{display:inline-flex;border:1px solid var(--border2);border-radius:20px;overflow:hidden;margin-bottom:12px}
+  .seg button{background:none;border:0;color:var(--mut);font:inherit;font-size:13px;padding:8px 14px;cursor:pointer;min-height:36px}
+  .seg button.on{background:var(--brand);color:var(--on-accent);font-weight:500}
+  #mapa svg{width:100%;height:auto;max-height:68vh;display:block}
+  #mapa path.m{stroke:var(--bg);stroke-width:.8;cursor:pointer;transition:fill .2s}
+  #mapa path.m:hover,#mapa path.m.sel{stroke:var(--tx);stroke-width:2}
+  #mapa path.dist{fill:none;stroke:var(--tx);stroke-width:1.6;opacity:.55;pointer-events:none}
+  #mapa text{font-family:'IBM Plex Mono',monospace;font-size:11px;fill:var(--tx);paint-order:stroke;stroke:var(--panel);stroke-width:3px;pointer-events:none;text-anchor:middle}
+  .n0{fill:var(--panel2)} .nx{fill:var(--vdim);opacity:.35}
+  [data-theme="dark"] .n1{fill:#3d3818}[data-theme="dark"] .n2{fill:#5f4f12}[data-theme="dark"] .n3{fill:#8c6b0e}[data-theme="dark"] .n4{fill:#bb8a0c}[data-theme="dark"] .n5{fill:#e0a516}[data-theme="dark"] .n6{fill:#fcd34d}
+  [data-theme="light"] .n1{fill:#f6ebc4}[data-theme="light"] .n2{fill:#f3d98a}[data-theme="light"] .n3{fill:#ecbd4a}[data-theme="light"] .n4{fill:#d99a17}[data-theme="light"] .n5{fill:#b0740a}[data-theme="light"] .n6{fill:#7d4f05}
+  .leg{display:flex;flex-direction:column;gap:6px;font-size:13px;margin-bottom:14px}
+  .leg span{display:flex;align-items:center;gap:8px}
+  .leg i{display:inline-block;width:16px;height:12px;border-radius:3px;border:1px solid var(--border)}
+  .leg svg{width:16px;height:12px}
+  .det{border:1px solid var(--border);background:var(--panel2);border-radius:8px;padding:14px;font-size:13px;min-height:120px}
+  .det b{font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:18px;display:block;margin-bottom:6px}
+  .det .row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--border);padding:4px 0}
+  .det .row:last-child{border:0}
+  .det .row span:first-child{color:var(--mut)}
+  .cf{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.05em;padding:2px 8px;border-radius:20px;border:1px solid var(--border2);color:var(--mut);white-space:nowrap}
+  .cf.alta{color:var(--emerald);border-color:var(--emerald)} .cf.media{color:var(--amber);border-color:var(--amber)}
+  #curva svg{width:100%;height:220px;display:block}
+  #curva .ax{font-family:'IBM Plex Mono',monospace;font-size:10px;fill:var(--dim)}
+  #curva .grid{stroke:var(--grid);stroke-width:1}
+  .scroll{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;font-size:13px}
+  th,td{padding:8px 9px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+  th{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:400;cursor:pointer;white-space:nowrap}
+  td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  tr.d td{background:var(--panel2);font-weight:500}
+  tbody tr:hover td{background:var(--panelHover)}
+  .bar{display:inline-block;width:70px;height:7px;background:var(--grid);border-radius:4px;vertical-align:middle;margin-right:6px;overflow:hidden;position:relative}
+  .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--amber)}
+  .bar i.p{background:var(--amber);opacity:.4}
+  .nota{font-size:12.5px;color:var(--dim)}
+  .caixa{border:1px solid var(--border);border-left:3px solid var(--amber);background:var(--panel2);border-radius:8px;padding:14px 16px;font-size:13px;color:var(--mut)}
+  .caixa ul{padding-left:18px}.caixa li{margin:3px 0}
+  #tip{position:fixed;pointer-events:none;background:var(--tx);color:var(--bg);font-size:12.5px;padding:6px 9px;border-radius:6px;max-width:260px;display:none;z-index:60}
+  .loading{text-align:center;color:var(--dim);padding:80px 0;font-family:'IBM Plex Mono',monospace;font-size:13px}
+  @media(max-width:860px){.maprow{grid-template-columns:minmax(0,1fr)}.wrap{padding:0 14px}}
+  @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--border)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;color:var(--mut);font-size:11px}.stack td:empty{display:none}tr.d td{padding-inline-start:0}tr.d td::before{content:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap head-in">
+    <div>
+      <div class="eyebrow"><div class="bar"></div><span>Clima &amp; Colheita</span></div>
+      <h1>Colheita por <em>satélite</em></h1>
+    </div>
+    <div class="head-right">
+      <div class="head-btns"><a class="back" href="/">&larr; Boletim</a><a class="back" href="reporte.html">Reporte para gerentes</a><button class="theme-btn" id="themeBtn" type="button"><span id="themeIco"></span><span id="themeTxt">Tema escuro</span></button></div>
+      <div class="head-meta">
+        <div class="mono" style="font-size:10px;text-transform:uppercase;letter-spacing:.15em">Imagens Sentinel-2 até</div>
+        <div class="big" id="upd">-</div>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <p class="lead">Soja de 2026/27 nos distritos do CERO e de Goiás (CERL Goiás e Catalão): quanto já foi colhido e quanto deve ser colhido nos próximos 7 dias, por município. Estimativa por imagem de satélite, sem substituir o dado oficial do boletim.</p>
+  <div class="lt">Distrito</div>
+  <div class="chips" id="chips"></div>
+  <div class="tools">
+    <a class="dl" id="xlsx" href="data/satelite/colheita_distritos.xlsx" download>&#8595; Planilha dos distritos (.xlsx)</a>
+    <button class="dl" id="csv" type="button">&#8595; CSV do filtro</button>
+  </div>
+  <div id="app"><div class="loading">Carregando imagens de satélite…</div></div>
+</main>
+<div id="tip"></div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MES = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const dia = s => { if (!s) return '–'; const [y, m, d] = s.split('-').map(Number); return d + ' ' + MES[m - 1]; };
+const nf = (x, d = 0) => x == null ? '–' : Number(x).toLocaleString('pt-BR', {minimumFractionDigits: d, maximumFractionDigits: d});
+const pct = x => x == null ? '–' : (x > 0 && x < 0.1 ? '<0,1' : nf(x, x < 10 ? 1 : 0)) + '%';
+const cap = s => String(s || '').toLowerCase().replace(/(^|[\s\/(-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase()).replace(/ (De|Do|Da|Dos|Das|E) /g, m => m.toLowerCase());
+const ACENTO = { Querencia: 'Querência', Cuiaba: 'Cuiabá', Rondonopolis: 'Rondonópolis', Goiania: 'Goiânia', Jatai: 'Jataí', Catalao: 'Catalão' };
+const dnome = s => { const n = cap(String(s).replace(/[-\s]*SOJA.*$/i, '').replace(/\s*&.*$/, '')); return ACENTO[n] || n; };
+const CONF = {alta: 'Alta', media: 'Média', baixa: 'Baixa', sem: 'Sem leitura'};
+const BINS = [[0, 'n0', '0%'], [1, 'n1', 'até 1%'], [5, 'n2', '1 a 5%'], [15, 'n3', '5 a 15%'], [30, 'n4', '15 a 30%'], [60, 'n5', '30 a 60%'], [101, 'n6', 'mais de 60%']];
+const classe = v => v == null ? 'nx' : v <= 0 ? 'n0' : BINS.find(b => v <= b[0])[1];
+
+// ===== tema (mesmo do boletim) =====
+function svgWrap(inner, size){ return '<svg viewBox="0 0 48 48" width="'+size+'" height="'+size+'" fill="none" xmlns="http://www.w3.org/2000/svg">'+inner+'</svg>'; }
+function iconeSol(size, cor){ cor = cor || '#f59e0b'; let r = '<circle cx="24" cy="24" r="9" fill="'+cor+'"/>';
+  for (let i = 0; i < 8; i++){ const a = i*Math.PI/4, x1 = 24+Math.cos(a)*14, y1 = 24+Math.sin(a)*14, x2 = 24+Math.cos(a)*19, y2 = 24+Math.sin(a)*19;
+    r += '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+cor+'" stroke-width="2.5" stroke-linecap="round"/>'; }
+  return svgWrap(r, size); }
+function iconeLua(size, cor){ return svgWrap('<path d="M30 8a16 16 0 1 0 10 28A13 13 0 0 1 30 8z" fill="'+(cor||'#c4b5fd')+'"/>', size); }
+let tema = 'dark';
+function aplicaTema(t){ tema = t; document.documentElement.setAttribute('data-theme', t);
+  if (t === 'dark'){ $('themeIco').innerHTML = iconeLua(16, '#7dd1a4'); $('themeTxt').textContent = 'Usar tema claro'; }
+  else { $('themeIco').innerHTML = iconeSol(16, '#2f7d54'); $('themeTxt').textContent = 'Usar tema escuro'; }
+  try { localStorage.setItem('tema_obs', t); } catch(e) {} }
+try { const t = localStorage.getItem('tema_obs'); if (t) tema = t; } catch(e) {}
+aplicaTema(tema);
+$('themeBtn').addEventListener('click', () => aplicaTema(tema === 'dark' ? 'light' : 'dark'));
+
+let D = null, GEO = {}, sel = 'todos', modo = 'hoje', selMun = null;
+
+function lerHash(){ const m = location.hash.match(/^#\/d\/([a-z0-9_]+)(?:\/(7d|hoje))?/); if (m){ sel = m[1]; if (m[2]) modo = m[2]; } }
+function gravarHash(){ const h = sel === 'todos' ? '' : '#/d/' + sel + (modo === '7d' ? '/7d' : ''); if (location.hash !== h) history.replaceState(null, '', h || location.pathname); }
+
+const GRUPOS = {todos: {nome: 'Todos os distritos', f: () => true}, cero: {nome: 'CERO', f: d => d.regional === 'CERO SOJA'}, goias: {nome: 'Goiás e Catalão', f: d => d.regional !== 'CERO SOJA'}};
+const grupo = () => GRUPOS[sel]; const dsGrupo = () => D.distritos.filter(grupo().f);
+function muns(){ if (grupo()){ const ids = new Set(dsGrupo().map(d => d.id)); return D.municipios.filter(m => ids.has(m.distrito_id)); } return D.municipios.filter(m => m.distrito_id === sel); }
+function distSel(){ return D.distritos.find(d => d.id === sel); }
+function agregado(){
+  if (!grupo()) return distSel();
+  const dg = dsGrupo(), ds = dg.filter(d => d.pct_colhido != null); const A = ds.reduce((s, d) => s + d.area_ha, 0);
+  const w = (k) => ds.reduce((s, d) => s + d[k] * d.area_ha, 0) / A;
+  const seca = w('pct_seca'), curva = D.datas_curva.map((_, i) => ds.reduce((s, d) => s + d.curva[i] * d.area_ha, 0) / A);
+  const quando = q => { const i = curva.findIndex(v => v >= q); return i < 0 ? null : D.datas_curva[i]; };
+  return {nome: grupo().nome, area_ha: dg.reduce((s, d) => s + d.area_ha, 0), pct_colhido: w('pct_colhido'), pct_7d: w('pct_7d'), pct_seca: seca,
+    ha_colhido: ds.reduce((s, d) => s + d.ha_colhido, 0), ha_7d: ds.reduce((s, d) => s + d.ha_7d, 0), inicio: ds.map(d => d.inicio).sort()[0],
+    metade: quando(50), curva, todos: true};
+}
+
+function chips(){
+  const c = Object.entries(GRUPOS).map(([id, g]) => `<button class="chip grp${sel === id ? ' on' : ''}" data-d="${id}" type="button">${esc(g.nome)}<small>${D.distritos.filter(g.f).length}</small></button>`).concat(['<span class="brk"></span>'])
+    .concat(D.distritos.map(d => `<button class="chip${sel === d.id ? ' on' : ''}" data-d="${esc(d.id)}" type="button">${esc(dnome(d.nome))}<small>${esc(dia(d.inicio))}</small></button>`));
+  $('chips').innerHTML = c.join('');
+}
+
+function kpis(a){
+  const aColher = a.ha_7d - a.ha_colhido;
+  return `<div class="kpis">
+  <div class="kpi amber"><div class="k">Colhido até ${esc(dia(D.data_imagens))}</div><div class="v">${pct(a.pct_colhido)}</div><div class="s">${nf(a.ha_colhido)} ha de ${nf(a.area_ha)} ha de soja</div></div>
+  <div class="kpi"><div class="k">A colher em 7 dias</div><div class="v">${nf(aColher)} ha</div><div class="s">${pct(a.pct_7d)} da área colhida até ${esc(dia(D.datas_curva[1]))}</div></div>
+  <div class="kpi emerald"><div class="k">Início (5% colhido)</div><div class="v">${esc(dia(a.inicio))}</div><div class="s">${a.todos ? 'primeiro distrito a chegar a 5%' : 'erro médio de ' + nf(a.teste?.mae_inicio, 0) + ' dias contra o Imea no MT'}</div></div>
+  <div class="kpi sky"><div class="k">Metade colhida</div><div class="v">${esc(dia(a.metade))}</div><div class="s">${a.todos ? 'área do grupo, pesada por distrito' : 'erro médio de ' + nf(a.teste?.mae_metade, 0) + ' dias contra o Imea no MT'}</div></div>
+  </div>`;
+}
+
+// ===== mapa =====
+function proj(feats){
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  const each = (g, f) => (g.type === 'Polygon' ? [g.coordinates] : g.coordinates).forEach(p => p.forEach(r => r.forEach(f)));
+  feats.forEach(f => each(f.geometry, ([x, y]) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }));
+  const k = Math.cos((y0 + y1) / 2 * Math.PI / 180), W = 1000, s = W / ((x1 - x0) * k), H = (y1 - y0) * s;
+  const P = ([x, y]) => [((x - x0) * k * s).toFixed(1), ((y1 - y) * s).toFixed(1)];
+  const path = g => (g.type === 'Polygon' ? [g.coordinates] : g.coordinates).map(p => p.map(r => 'M' + r.map(P).join('L') + 'Z').join('')).join('');
+  return {W, H, P, path};
+}
+function mapa(){
+  const ms = muns(), feats = ms.map(m => GEO[m.ibge]).filter(Boolean);
+  if (!feats.length) return '<div class="loading">Sem limites municipais para este distrito.</div>';
+  const pr = proj(feats), k = modo === 'hoje' ? 'pct_colhido' : 'pct_7d';
+  let s = `<svg viewBox="-6 -6 ${pr.W + 12} ${(pr.H + 12).toFixed(0)}" role="img" aria-label="Mapa dos municípios coloridos pela porcentagem colhida">`;
+  for (const m of ms){ const f = GEO[m.ibge]; if (!f) continue;
+    s += `<path class="m ${classe(m[k])}${selMun === m.ibge ? ' sel' : ''}" d="${pr.path(f.geometry)}" data-i="${esc(m.ibge)}"><title>${esc(cap(m.nome))}: ${esc(m[k] == null ? 'sem leitura' : pct(m[k]))}</title></path>`; }
+  if (grupo()){ // nome do distrito no centro dos seus municípios
+    for (const d of dsGrupo()){ const fs = D.municipios.filter(m => m.distrito_id === d.id && GEO[m.ibge]); if (!fs.length) continue;
+      let cx = 0, cy = 0, n = 0; fs.forEach(m => { const g = GEO[m.ibge].properties; cx += g.cx; cy += g.cy; n++; });
+      const [x, y] = pr.P([cx / n, cy / n]); s += `<text x="${x}" y="${y}">${esc(dnome(d.nome))}</text>`; } }
+  return s + '</svg>';
+}
+function legenda(){
+  return '<div class="leg">' + BINS.map(b => `<span><svg aria-hidden="true"><rect class="${b[1]}" width="16" height="12" rx="3"/></svg>${esc(b[2])}</span>`).join('') +
+    '<span><svg aria-hidden="true"><rect class="nx" width="16" height="12" rx="3"/></svg>sem leitura (nuvem ou pouca soja visível)</span></div>';
+}
+function detalhe(){
+  const m = D.municipios.find(x => x.ibge === selMun);
+  if (!m) return '<div class="det"><span class="nota">Toque num município para ver os números.</span></div>';
+  const d = D.distritos.find(x => x.id === m.distrito_id);
+  const linha = (a, b) => `<div class="row"><span>${a}</span><span class="mono">${b}</span></div>`;
+  return `<div class="det"><b>${esc(cap(m.nome))} <span class="nota">${esc(m.uf)} · ${esc(dnome(d.nome))}</span></b>` +
+    linha('Colhido hoje', pct(m.pct_colhido) + (m.ha_colhido != null ? ' · ' + nf(m.ha_colhido) + ' ha' : '')) +
+    linha('Colhido em 7 dias', pct(m.pct_7d) + (m.ha_7d != null ? ' · ' + nf(m.ha_7d) + ' ha' : '')) +
+    linha('Início (5%)', esc(dia(m.inicio))) + linha('Metade', esc(dia(m.metade))) + linha('Última imagem limpa', esc(dia(m.ultima_imagem))) +
+    linha('Área de soja', nf(m.area_ha) + ' ha') +
+    `<div class="row"><span>Confiança</span><span><span class="cf ${esc(m.confianca)}">${esc(CONF[m.confianca])}</span></span></div><div class="nota" style="margin-top:6px">${esc(m.confianca_nota)}</div></div>`;
+}
+
+// ===== curva =====
+function curva(a){
+  const W = 640, H = 220, L = 34, R = 10, T = 10, B = 24, n = D.datas_curva.length;
+  const x = i => L + i * (W - L - R) / (n - 1), y = v => T + (100 - v) * (H - T - B) / 100;
+  let s = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Curva prevista da colheita">`;
+  [0, 25, 50, 75, 100].forEach(v => { s += `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="ax" x="${L - 6}" y="${y(v) + 3}" text-anchor="end">${v}%</text>`; });
+  D.datas_curva.forEach((d, i) => { if (i % 2 === 0) s += `<text class="ax" x="${x(i)}" y="${H - 6}" text-anchor="middle">${esc(dia(d))}</text>`; });
+  for (const d of (grupo() ? dsGrupo() : D.distritos)){ if (!d.curva || (!a.todos && d.id === sel)) continue;
+    s += `<polyline fill="none" stroke="var(--vdim)" stroke-width="1.2" opacity=".6" points="${d.curva.map((v, i) => x(i) + ',' + y(v)).join(' ')}"/>`; }
+  if (a.curva) s += `<polyline fill="none" stroke="var(--amber)" stroke-width="2.5" stroke-linejoin="round" points="${a.curva.map((v, i) => x(i) + ',' + y(v)).join(' ')}"/>` +
+    `<circle cx="${x(1)}" cy="${y(a.curva[1])}" r="4.5" fill="var(--amber)" stroke="var(--panel)" stroke-width="2"/>`;
+  return s + '</svg>';
+}
+
+// ===== tabela =====
+function barra(a, b){ return `<span class="bar"><i class="p" style="width:${Math.min(100, b || 0)}%"></i><i style="width:${Math.min(100, a || 0)}%"></i></span>`; }
+function tabela(){
+  const grupos = grupo() ? dsGrupo() : [distSel()];
+  let h = '<div class="scroll"><table class="stack"><thead><tr><th>Município</th><th class="n">Área de soja (ha)</th><th>Colhido hoje</th><th class="n">Em 7 dias</th><th class="n">A colher 7 dias (ha)</th><th class="n">Início</th><th class="n">Metade</th><th class="n">Última imagem</th><th>Confiança</th></tr></thead><tbody>';
+  for (const d of grupos){
+    if (grupo()) h += `<tr class="d"><td colspan="9">${esc(dnome(d.nome))} · ${nf(d.area_ha)} ha · colhido ${pct(d.pct_colhido)} · em 7 dias ${pct(d.pct_7d)} · início ${esc(dia(d.inicio))}</td></tr>`;
+    const ms = D.municipios.filter(m => m.distrito_id === d.id).sort((a, b) => (a.inicio || '9') < (b.inicio || '9') ? -1 : 1);
+    for (const m of ms){
+      const ac = m.ha_7d != null ? m.ha_7d - m.ha_colhido : null;
+      h += `<tr><td>${esc(cap(m.nome))} <span class="nota">${esc(m.uf)}</span></td><td class="n">${nf(m.area_ha)}</td><td>${barra(m.pct_colhido, m.pct_7d)}<span class="mono">${pct(m.pct_colhido)}</span></td>` +
+        `<td class="n">${pct(m.pct_7d)}</td><td class="n">${nf(ac)}</td><td class="n">${esc(dia(m.inicio))}</td><td class="n">${esc(dia(m.metade))}</td><td class="n">${esc(dia(m.ultima_imagem))}</td>` +
+        `<td><span class="cf ${esc(m.confianca)}">${esc(CONF[m.confianca])}</span></td></tr>`;
+    }
+  }
+  return h + '</tbody></table></div><p class="nota" style="margin-top:8px">Barra cheia: colhido hoje. Barra clara: colhido em 7 dias.</p>';
+}
+
+function render(){
+  gravarHash(); chips();
+  const a = agregado();
+  $('app').innerHTML = kpis(a) +
+    `<div class="panel"><div class="ptitle">Municípios ${grupo() ? (sel === 'todos' ? 'de todos os distritos' : 'de ' + esc(a.nome)) : 'de ' + esc(dnome(a.nome))}</div>
+     <div class="psub">Cor = parte da soja do município já colhida ${modo === 'hoje' ? 'até ' + esc(dia(D.data_imagens)) : 'até ' + esc(dia(D.datas_curva[1])) + ' (previsto)'}.</div>
+     <div class="seg" role="group" aria-label="Momento"><button type="button" data-m="hoje" class="${modo === 'hoje' ? 'on' : ''}">Colhido hoje</button><button type="button" data-m="7d" class="${modo === '7d' ? 'on' : ''}">Em 7 dias</button></div>
+     <div class="maprow"><div id="mapa">${mapa()}</div><div>${legenda()}<div id="det">${detalhe()}</div></div></div></div>` +
+    `<div class="panel"><div class="ptitle">Ritmo previsto da colheita</div><div class="psub">Parte da soja colhida semana a semana. Linha laranja: ${grupo() ? esc(a.nome) : esc(dnome(a.nome))}; linhas cinza: ${grupo() ? 'cada distrito do grupo' : 'os outros distritos'}.</div><div id="curva">${curva(a)}</div></div>` +
+    `<div class="panel"><div class="ptitle">Por município</div><div class="psub">Hectares = porcentagem medida no satélite aplicada sobre a área de soja do boletim.</div>${tabela()}</div>` +
+    `<div class="caixa"><ul>
+      <li><b>Como:</b> ${esc(D.metodo.resumo)}</li>
+      <li><b>Colhido:</b> o que a imagem já mostrou, mais a estimativa para as lavouras escondidas pela nuvem. Só o que a imagem mostrou: ${pct(a.pct_seca)}.</li>
+      <li><b>Teste:</b> ${esc(D.metodo.teste)}</li>
+      <li><b>Limites:</b> dessecada e colhida ficam iguais na imagem. Fora do MT ainda há só uma safra de comparação com dado oficial, e a do MS foi usada no ajuste.</li>
+      <li><b>Fonte:</b> ${esc(D.fonte)}. Atualizado em ${esc(dia(D.gerado_em.slice(0, 10)))}.</li></ul></div>`;
+  bind();
+}
+
+function bind(){
+  document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => { modo = b.dataset.m; render(); }));
+  const tip = $('tip');
+  document.querySelectorAll('#mapa path.m').forEach(p => {
+    p.addEventListener('click', () => { selMun = p.dataset.i; document.querySelectorAll('#mapa path.sel').forEach(x => x.classList.remove('sel')); p.classList.add('sel'); $('det').innerHTML = detalhe(); });
+    p.addEventListener('pointermove', ev => { tip.textContent = p.querySelector('title').textContent; tip.style.display = 'block'; tip.style.left = Math.min(ev.clientX + 12, innerWidth - 270) + 'px'; tip.style.top = (ev.clientY + 12) + 'px'; });
+    p.addEventListener('pointerleave', () => { tip.style.display = 'none'; });
+  });
+}
+
+$('chips').addEventListener('click', ev => { const b = ev.target.closest('.chip'); if (!b) return; sel = b.dataset.d; selMun = null; render(); });
+$('csv').addEventListener('click', () => {
+  const cols = [['Distrito', m => dnome(D.distritos.find(d => d.id === m.distrito_id).nome)], ['Município', m => cap(m.nome)], ['UF', m => m.uf], ['Área de soja (ha)', m => m.area_ha],
+    ['% colhido', m => m.pct_colhido], ['Colhido (ha)', m => m.ha_colhido], ['% colhido em 7 dias', m => m.pct_7d], ['Colhido em 7 dias (ha)', m => m.ha_7d],
+    ['Início (5%)', m => m.inicio], ['Metade', m => m.metade], ['Última imagem', m => m.ultima_imagem], ['Confiança', m => CONF[m.confianca]]];
+  const cel = v => v == null ? '' : typeof v === 'number' ? String(v).replace('.', ',') : '"' + String(v).replace(/"/g, '""') + '"';
+  const txt = '\ufeff' + [cols.map(c => c[0]).join(';')].concat(muns().map(m => cols.map(c => cel(c[1](m))).join(';'))).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], {type: 'text/csv;charset=utf-8'}));
+  a.download = 'colheita_satelite_' + sel + '_' + D.data_imagens + '.csv'; document.body.appendChild(a); a.click(); a.remove();
+});
+addEventListener('hashchange', () => { lerHash(); render(); });
+
+Promise.all([fetch('data/satelite/colheita.json', {cache: 'no-cache'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+             fetch('data/satelite/municipios.geojson').then(r => r.json())])
+  .then(([d, g]) => {
+    D = d; for (const f of g.features){ let cx = 0, cy = 0, n = 0; const ring = (f.geometry.type === 'Polygon' ? f.geometry.coordinates : f.geometry.coordinates[0])[0];
+      ring.forEach(([x, y]) => { cx += x; cy += y; n++; }); f.properties.cx = cx / n; f.properties.cy = cy / n; GEO[f.properties.ibge] = f; }
+    $('upd').textContent = dia(D.ultima_cena || D.data_imagens) + ' ' + D.data_imagens.slice(0, 4);
+    lerHash(); if (!GRUPOS[sel] && !D.distritos.some(x => x.id === sel)) sel = 'todos';
+    render();
+  })
+  .catch(e => { $('app').innerHTML = '<div class="loading">Não foi possível carregar os dados de satélite (' + esc(e.message) + ').</div>'; });
+}
+</script>
+<script src="movel.js"></script>
+<script>Movel.init({pagina:"satelite"});</script>
+</body>
+</html>

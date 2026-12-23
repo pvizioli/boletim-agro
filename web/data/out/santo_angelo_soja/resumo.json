@@ -1,0 +1,17 @@
+{
+ "distrito_id": "santo_angelo_soja",
+ "nome": "SANTO ANGELO-SOJA",
+ "gerado_em": "2026-07-10T20:06:54+00:00",
+ "modelo": "claude-sonnet-4-6",
+ "texto": "Hoje, 10 de julho, Santo Ângelo está com chuva forte — quase 35 mm previstos e probabilidade de 99%. O solo está encharcado e não há janela de trabalho aberta. Amanhã, sexta, ainda chove com chance de 86% e rajadas de até 40 km/h, então o campo segue parado. No sábado a chuva some e uma massa de ar frio chega, derrubando a máxima para 16°C e a mínima para 8°C. De domingo em diante o tempo abre de vez: cinco dias seguidos sem chuva, sol e temperaturas subindo até 28°C na quarta-feira. O vento forte no fim de semana pode atrasar a secagem do solo, mas a janela seca de domingo a quarta é real e longa. Soja está em entressafra. A saca está cotada a R$ 129,00 em 03/07.",
+ "pontos": [
+  "Solo encharcado hoje e amanhã: evite tráfego de máquinas pesadas no campo",
+  "Janela seca abre no sábado à tarde e se estende até quarta: aproveite para manutenção de equipamentos e preparo de solo",
+  "Massa de ar frio chega no sábado com mínima de 4°C na segunda: atenção a pastagens e culturas sensíveis ao frio"
+ ],
+ "insumos_ref": {
+  "clima": "2026-07-10T12:20:39+00:00",
+  "colheita": "2026-06-11",
+  "preco": "2026-07-03"
+ }
+}

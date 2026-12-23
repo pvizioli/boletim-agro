@@ -1,0 +1,17 @@
+{
+ "distrito_id": "palmas_soja_ics",
+ "nome": "PALMAS-SOJA/ICS",
+ "gerado_em": "2026-07-10T20:03:59+00:00",
+ "modelo": "claude-sonnet-4-6",
+ "texto": "SITUAÇÃO ATUAL: Palmas e região estão em plena entressafra da soja. Hoje, sexta-feira (10/07), o calor segue firme com máxima de 34,6°C e vento forte de até 41 km/h. Chuva fraca de 1 mm não muda o quadro seco. PRÓXIMOS DIAS: O calor continua forte até sexta (17/07), com máximas entre 35 e 37°C. A semana toda fica seca, com chuvas insignificantes até sexta-feira (15/07), quando chega uma pancada mais expressiva de até 11,4 mm com rajadas de vento de quase 59 km/h — atenção para estruturas e equipamentos. O vento forte e o calor intenso estão secando o solo rapidamente, com evaporação média de quase 6 mm por dia. Sem alertas ativos do INMET para a região.",
+ "pontos": [
+  "Entressafra em curso: sem operações de colheita ou plantio de soja no momento",
+  "Calor intenso e vento forte até sexta (15/07): evaporação alta, solo perdendo umidade rápido",
+  "Pancada prevista na quarta-feira (15/07) com rajadas de até 59 km/h: recolha equipamentos e proteja estruturas"
+ ],
+ "insumos_ref": {
+  "clima": "2026-07-10T12:18:21+00:00",
+  "colheita": "2026-06-11",
+  "preco": null
+ }
+}

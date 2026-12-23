@@ -1,0 +1,17 @@
+{
+ "distrito_id": "jatai_soja",
+ "nome": "JATAI-SOJA",
+ "gerado_em": "2026-07-10T20:02:50+00:00",
+ "modelo": "claude-sonnet-4-6",
+ "texto": "Hoje, 10 de julho, o tempo está seco e com vento moderado na região de Jataí. O solo está em condição adequada para trabalhos de campo, com janela aberta. Amanhã, sábado, segue seco. No domingo, dia 12, chega umidade com chance de chuva fraca (até 2,5 mm), e na segunda, dia 13, a probabilidade sobe para 71% com mais 3 mm previstos — sinal de frente fria passando pela região. A partir de terça, dia 14, o tempo abre novamente e segue seco até o fim da semana, com temperaturas mínimas caindo para perto de 13°C na terça e quarta. A soja está em entressafra, safra nova ainda não começou. A saca de soja em GO está cotada a R$ 108,50.",
+ "pontos": [
+  "Janela seca aberta hoje e amanhã: bom momento para manutenção de máquinas e preparo de área",
+  "Domingo e segunda com chuva fraca e frente passando: evite operações de campo nesses dois dias",
+  "Terça e quarta com mínimas em torno de 13°C após a frente: atenção para pastagens e culturas sensíveis ao frio"
+ ],
+ "insumos_ref": {
+  "clima": "2026-07-10T12:18:15+00:00",
+  "colheita": "2026-06-11",
+  "preco": "2026-06-17"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "distrito_id": "erechim_soja",
+ "nome": "ERECHIM-SOJA",
+ "gerado_em": "2026-07-10T20:01:08+00:00",
+ "modelo": "claude-sonnet-4-6",
+ "texto": "Hoje, 10 de julho, Erechim e região estão debaixo de chuva forte: 70,5 mm registrados com 100% de probabilidade, solo encharcado e sem janela de trabalho. Amanhã, dia 11, a chuva continua intensa, outros 53,7 mm previstos, ainda sem condição de campo. No sábado, dia 12, a chuva cede bastante, e a partir do domingo, dia 13, o tempo abre de vez: sequência de cinco dias secos até quarta, dia 16, com sol e temperatura subindo até 28°C. Atenção: domingo e segunda, dias 13 e 14, a mínima cai perto de 3°C, risco real de geada nas madrugadas. O solo vai precisar de pelo menos um dia para drenar após a chuva acumulada destes dois dias. Soja em entressafra. Preço da saca em RS: R$ 129,00 (referência 03/07).",
+ "pontos": [
+  "Solo encharcado hoje e amanhã: mais de 124 mm acumulados em dois dias, sem condição de campo até sábado",
+  "Janela seca abre no domingo, dia 12, e se estende até quarta, dia 16: aproveite para manutenção de máquinas e preparo de área",
+  "Risco de geada nas madrugadas de domingo, dia 13, e segunda, dia 14: mínimas próximas de 3°C, atenção a pastagens e culturas sensíveis"
+ ],
+ "insumos_ref": {
+  "clima": "2026-07-10T12:15:58+00:00",
+  "colheita": "2026-06-11",
+  "preco": "2026-07-03"
+ }
+}

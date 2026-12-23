@@ -1,0 +1,17 @@
+{
+ "distrito_id": "patos_de_minas_soja",
+ "nome": "PATOS DE MINAS-SOJA",
+ "gerado_em": "2026-07-10T20:04:46+00:00",
+ "modelo": "claude-sonnet-4-6",
+ "texto": "SITUAÇÃO ATUAL: Hoje, 10 de julho, o tempo em Patos de Minas está seco e com vento moderado. O solo está secando bem após o inverno, sem chuva nos últimos dias. Janela de trabalho aberta para qualquer operação de campo. PRÓXIMOS DIAS: Sexta (10) e sábado (11) seguem secos e quentes, até 30-32°C. No domingo (12) o vento gira e aumenta, sinalizando mudança. Na segunda (13) chega chuva com 90% de chance e até 5,3 mm — passagem rápida de frente. A partir de terça (14) o tempo abre de novo, mas as mínimas caem para 9-10°C até quinta (16). Fique atento às madrugadas frias. ENTRESSAFRA: Safra anterior encerrada. Soja nova ainda não começou. Preço de referência em MG: R$ 113,00 a saca.",
+ "pontos": [
+  "Janela seca aberta hoje até domingo: aproveite para manutenção de máquinas e preparo de solo",
+  "Chuva chega na segunda (13) com 90% de chance — evite aplicações de defensivos no domingo à tarde e na segunda",
+  "Mínimas caem para 9°C entre terça e quinta: atenção a pastagens e mudas sensíveis em viveiro"
+ ],
+ "insumos_ref": {
+  "clima": "2026-07-10T12:19:27+00:00",
+  "colheita": "2026-06-11",
+  "preco": "2026-05-06"
+ }
+}

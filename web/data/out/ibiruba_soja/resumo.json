@@ -1,0 +1,17 @@
+{
+ "distrito_id": "ibiruba_soja",
+ "nome": "IBIRUBA-SOJA",
+ "gerado_em": "2026-07-10T20:02:04+00:00",
+ "modelo": "claude-sonnet-4-6",
+ "texto": "Hoje, 10 de julho, a região de Ibirubá está com chuva forte — 33,5 mm registrados e probabilidade de 100%. O solo está encharcado e não há janela de trabalho aberta. Amanhã, dia 11, a chuva continua com mais 10 mm esperados. No domingo, dia 12, uma massa de ar frio chega com vento forte e temperatura caindo para 5°C, ainda com possibilidade de chuva fraca. A partir de segunda-feira, dia 13, o tempo abre: os dias 13, 14 e 15 ficam secos, com o solo começando a drenar. Atenção: na segunda-feira, dia 14, a mínima cai para 2,7°C — risco real de geada para pastagens e culturas sensíveis. A janela seca se estende até quarta, dia 15. A soja está em entressafra. A saca está cotada a R$ 129,00 no RS.",
+ "pontos": [
+  "Solo encharcado hoje e amanhã: evite qualquer tráfego de máquinas na lavoura até domingo",
+  "Massa de ar frio chega no domingo, dia 12, com vento forte e queda brusca de temperatura",
+  "Geada na segunda-feira, dia 14: mínima de 2,7°C — risco para pastagens e culturas sensíveis expostas"
+ ],
+ "insumos_ref": {
+  "clima": "2026-07-10T12:17:07+00:00",
+  "colheita": "2026-06-11",
+  "preco": "2026-07-03"
+ }
+}

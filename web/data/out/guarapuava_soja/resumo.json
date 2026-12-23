@@ -1,0 +1,17 @@
+{
+ "distrito_id": "guarapuava_soja",
+ "nome": "GUARAPUAVA-SOJA",
+ "gerado_em": "2026-07-10T20:01:54+00:00",
+ "modelo": "claude-sonnet-4-6",
+ "texto": "SITUAÇÃO ATUAL: Hoje, 10/07, o tempo está nublado com chuva fraca (1 mm) e vento forte, chegando a 48 km/h. Estamos em entressafra da soja em Guarapuava.\n\nPRÓXIMOS DIAS: Amanhã, sábado (11/07), chega uma frente fria com chuva pesada — quase 46 mm previstos e probabilidade de 100%. A partir de domingo (12/07) a chuva recua, e de segunda (13/07) a quinta (16/07) o tempo abre com sequência de cinco dias secos. Atenção: segunda e terça (13 e 14/07) as mínimas despencam para 2,6–2,7 °C, com risco real de geada.\n\nCOLHEITA: Distrito em entressafra — safra anterior encerrada e nova safra ainda não começou. Soja fora de campo. Preço de referência no porto de Paranaguá: R$ 128,50/sc (60 kg), dado de 17/06.",
+ "pontos": [
+  "Frente fria chega sábado (11/07) com chuva de até 46 mm: evite movimentação de máquinas e transporte no dia",
+  "Geada possível na segunda e terça (13 e 14/07): mínimas abaixo de 3 °C — atenção a pastagens e culturas de inverno sensíveis ao frio",
+  "Janela seca de cinco dias abre a partir de domingo (12/07): boa oportunidade para manutenção de estradas, terraços e equipamentos"
+ ],
+ "insumos_ref": {
+  "clima": "2026-07-10T12:17:06+00:00",
+  "colheita": "2026-05-25",
+  "preco": "2026-06-17"
+ }
+}

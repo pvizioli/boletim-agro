@@ -1,0 +1,14 @@
+{
+ "escopo_id": "rs_soja",
+ "nome": "RS SOJA",
+ "tipo": "regional",
+ "gerado_em": "2026-07-07T00:35:55+00:00",
+ "modelo": "claude-sonnet-4-6",
+ "texto": "O Rio Grande do Sul atravessa a entressafra da soja em pleno inverno. A semana começa com frio intenso: mínimas abaixo de zero são esperadas entre 7 e 9 de julho, com risco real de geada em diversas regiões. Após chuvas de quase 30 mm no dia 6, os próximos dois dias ficam secos e frios, mas uma nova rodada de chuvas chega entre 10 e 11 de julho, com volumes que podem superar 36 mm e ventos em rajadas acima de 44 km/h. O inverno rigoroso mantém a evapotranspiração baixa, em torno de 2,2 mm/dia. No mercado, a soja é negociada a R$ 129,00 por saca de 60 kg na região Centro Ocidental do estado, referente a 3 de julho.",
+ "pontos": [
+  "Risco de geada nos dias 7, 8 e 9 de julho, com mínimas chegando a -1,1 °C em partes do estado",
+  "Nova frente de chuva prevista para 10 e 11 de julho, com até 36,5 mm e rajadas de vento fortes",
+  "Soja negociada a R$ 129,00/sc no Centro Ocidental do RS, referência de 3 de julho",
+  "Inverno com alternância rápida entre frio seco e episódios chuvosos marca o clima da entressafra gaúcha"
+ ]
+}

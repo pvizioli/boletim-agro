@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reporte de colheita · Boletim Clima &amp; Colheita</title>
+<meta name="description" content="Colheita de soja por satélite para gerentes regionais e operações comerciais: mapa 3D por regional, curva prevista e confirmada semana a semana.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="reporte/estilo.css">
+</head><body>
+<div id="carga">Carregando…</div>
+<div id="app"></div>
+<template id="tpl">
+<div class="head"><div><h1 id="mt"></h1><p id="ms"></p></div><div class="acoes noprint"><a class="btn so-portal" href="colheita.html">Colheita por satélite</a><button class="btn so-portal" id="baixar" type="button">Baixar HTML</button><button class="btn" id="imp" type="button">Imprimir ou salvar PDF</button></div></div>
+<div class="ctl noprint" id="ctl"><div class="chips" data-chips></div><select data-dist aria-label="Distrito"></select></div>
+<div class="palco">
+ <div id="mapa" aria-label="Mapa 3D dos municípios"></div>
+ <div class="hud"><div class="t" id="hw"></div><div class="big" id="hp"></div><div class="s" id="hs"></div></div>
+ <div class="leg" id="leg"></div>
+ <div class="tl"><button class="play" id="play" type="button" aria-label="Animar as semanas">▶</button>
+  <div class="trilha"><div class="ticks" id="ticks"></div></div></div>
+</div>
+<div id="print4"></div>
+<main>
+ <div class="box"><h2>Previsto e confirmado</h2><svg class="cv" id="curva" role="img" aria-label="Curva de colheita"></svg>
+  <p class="nota" style="margin:4px 0 0">Ponto cheio: visto no satélite. Vazado: previsto. Linhas finas: distritos. A cada quarta o satélite confirma mais uma semana.</p></div>
+ <div class="box"><h2>Semana a semana</h2><div class="scroll"><table id="ss"></table></div></div>
+ <div class="box rs" id="rsbox" hidden></div>
+ <div class="box multi"><h2>Distritos</h2><div class="mini" id="mini"></div></div>
+</main>
+<footer class="nota" style="padding:0 clamp(16px,3vw,36px) 30px" id="rod"></footer>
+</template>
+<script src="reporte/carregar.js"></script>
+</body></html>

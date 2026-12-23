@@ -1,0 +1,17 @@
+{
+ "distrito_id": "cascavel_soja",
+ "nome": "CASCAVEL-SOJA",
+ "gerado_em": "2026-07-10T19:59:56+00:00",
+ "modelo": "claude-sonnet-4-6",
+ "texto": "Hoje em Cascavel o tempo está instável, com chuva fraca já registrada e alta chance de chuva ao longo do dia. Amanhã, sábado, chega uma massa de ar frio com chuva forte prevista — até 25,8 mm — e vento em rajadas próximas de 49 km/h: dia para ficar fora do campo. No domingo o tempo melhora rápido, com chuva residual fraca, e a partir de segunda-feira abre uma janela seca que se estende até pelo menos quinta-feira, com mínimas caindo a 4,8°C na segunda e 5,8°C na terça — atenção para pastagens e culturas sensíveis nessas madrugadas. O calor volta gradualmente até quinta, com máxima de 26,7°C. Soja em entressafra. A saca está cotada a R$ 128,50 em Paranaguá.",
+ "pontos": [
+  "Massa de ar frio chega sábado com chuva forte (até 25,8 mm) e rajadas de vento: evite operações de campo no sábado",
+  "Janela seca abre no domingo e se firma de segunda a quinta — aproveite para manutenção de máquinas e infraestrutura",
+  "Mínimas de 4,8°C na segunda e 5,8°C na terça: risco de geada leve nas madrugadas, fique atento a pastagens e culturas sensíveis ao frio"
+ ],
+ "insumos_ref": {
+  "clima": "2026-07-10T12:15:51+00:00",
+  "colheita": "2026-05-25",
+  "preco": "2026-06-17"
+ }
+}

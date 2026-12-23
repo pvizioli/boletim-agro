@@ -1,0 +1,25 @@
+.prev{border:1px solid var(--border);background:var(--panel);border-radius:8px;padding:18px 20px;margin:0 0 22px;box-shadow:0 1px 3px var(--shadow)}
+.prev-t{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline;margin-bottom:12px}
+.prev-t h3{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:19px;color:var(--tx)}
+.prev-t span{font-size:12px;color:var(--mut)}
+.prev-n{display:flex;flex-wrap:wrap;gap:10px 34px;margin-bottom:14px}
+.prev-n div{font-size:12px;color:var(--mut)}
+.prev-n b{display:block;font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:27px;line-height:1.15;color:var(--tx);font-variant-numeric:tabular-nums}
+.prev-n .f b{color:var(--brandL)}
+.prev table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+.prev th{font-weight:500;font-size:12px;color:var(--mut);text-align:right;padding:6px 8px;border-bottom:1px solid var(--border2)}
+.prev td{padding:8px;text-align:right;border-bottom:1px solid var(--border);color:var(--tx)}
+.prev th:first-child,.prev td:first-child{text-align:left;padding-left:0}
+.prev td b{font-weight:600}
+.prev tr:last-child td{border-bottom:0}
+.prev button{font:inherit;background:none;border:0;padding:0;color:var(--tx);text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--border2);text-underline-offset:3px}
+.prev button:hover{color:var(--brandL)}
+.prev .bx{width:34%;min-width:150px}
+.prev svg{display:block;width:100%;height:18px}
+.prev svg .fx{fill:var(--brand);opacity:.32} .prev svg .pt{fill:var(--brandL)} .prev svg .md{stroke:var(--amber);stroke-width:2}
+.prev .h .pt,.prev .h .fx{fill:var(--dim)}
+.prev-l{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:12px;color:var(--mut);margin-top:10px}
+.prev-l i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--brandL)}
+.prev-l i.a{width:3px;height:12px;border-radius:0;background:var(--amber)} .prev-l i.h{background:var(--dim)} .prev-l i.x{width:18px;height:8px;border-radius:4px;background:var(--brand);opacity:.4}
+.prev p{font-size:12.5px;color:var(--mut);margin-top:10px;max-width:86ch}
+@media(max-width:640px){.prev{padding:14px}.prev .bx,.prev .op{display:none}.prev-l .so{display:none}}
