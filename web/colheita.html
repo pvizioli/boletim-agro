@@ -198,7 +198,8 @@ function agregado(){
   const dg = dsGrupo(), ds = dg.filter(d => d.pct_colhido != null); const A = ds.reduce((s, d) => s + d.area_ha, 0);
   const w = (k) => ds.reduce((s, d) => s + d[k] * d.area_ha, 0) / A;
   const seca = w('pct_seca'), curva = D.datas_curva.map((_, i) => ds.reduce((s, d) => s + d.curva[i] * d.area_ha, 0) / A);
-  const quando = q => { const i = curva.findIndex(v => v >= q); return i < 0 ? null : D.datas_curva[i]; };
+  const quando = q => { const i = curva.findIndex(v => v >= q); if (i <= 0) return i ? null : D.datas_curva[0]; const t0 = Date.parse(D.datas_curva[i - 1]), t1 = Date.parse(D.datas_curva[i]);   // data entre duas semanas, como no reporte e no resumo do Brasil
+    return new Date(Math.ceil((t0 + (t1 - t0) * (q - curva[i - 1]) / (curva[i] - curva[i - 1])) / 864e5) * 864e5).toISOString().slice(0, 10); };
   return {nome: grupo().nome, area_ha: dg.reduce((s, d) => s + d.area_ha, 0), pct_colhido: w('pct_colhido'), pct_7d: w('pct_7d'), pct_seca: seca,
     ha_colhido: ds.reduce((s, d) => s + d.ha_colhido, 0), ha_7d: ds.reduce((s, d) => s + d.ha_7d, 0), inicio: ds.map(d => d.inicio).sort()[0],
     metade: quando(50), curva, todos: true};
@@ -297,7 +298,7 @@ function render(){
   gravarHash(); chips();
   const a = agregado();
   $('app').innerHTML = kpis(a) +
-    `<div class="panel"><div class="ptitle">Municípios ${grupo() ? (sel === 'todos' ? 'de todos os distritos' : 'de ' + esc(a.nome)) : 'de ' + esc(dnome(a.nome))}</div>
+    `<div class="panel"><div class="ptitle">Municípios ${grupo() ? (sel === 'todos' ? 'de todos os distritos' : (sel === 'goias' ? 'de ' : 'do ') + esc(a.nome)) : 'de ' + esc(dnome(a.nome))}</div>
      <div class="psub">Cor = parte da soja do município já colhida ${modo === 'hoje' ? 'até ' + esc(dia(D.data_imagens)) : 'até ' + esc(dia(D.datas_curva[1])) + ' (previsto)'}.</div>
      <div class="seg" role="group" aria-label="Momento"><button type="button" data-m="hoje" class="${modo === 'hoje' ? 'on' : ''}">Colhido hoje</button><button type="button" data-m="7d" class="${modo === '7d' ? 'on' : ''}">Em 7 dias</button></div>
      <div class="maprow"><div id="mapa">${mapa()}</div><div>${legenda()}<div id="det">${detalhe()}</div></div></div></div>` +
