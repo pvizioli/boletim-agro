@@ -8,13 +8,17 @@ const mm = v => v == null ? "–" : nf(v, v >= .05 && v < 9.95 ? 1 : 0), graus =
 const hojeTxt = () => B.temHoje ? "hoje" : X().diaN(B.hj), hojeLongo = () => { const [a, m, d] = hojeISO().split("-").map(Number); return `${d} ${MES[m - 1]} ${a}`; };
 
 // ---- recortes ----
+// O PNG leva só estes distritos: CERO sem Sinop, Primavera e Rondonópolis, CERL-GO sem Formosa e o RSSO inteiro. O PDF segue com todos.
+const SEM_PNG = new Set(["sinop_soja", "primavera_soja_ics", "rondonopolis_soja_ics", "formosa_soja_ics"]), GO = new Set(["goiania_soja_ics", "goiatuba_soja_ics", "rio_verde_soja_ics", "jatai_soja", "catalao_soja_ics"]);
+const noPNG = d => !SEM_PNG.has(d.id) && (d.gc === 0 || d.gc === 4 || GO.has(d.id)), temPNG = k => k === "br" || (k[0] === "d" ? noPNG(B.dist[+k.slice(1)]) : GR.some(g => g.n === regs().find(x => x[0] === k)[1]));
+const CORTE = { br: "CERO sem Sinop, Primavera e Rondonópolis; CERL-GO sem Formosa.", CERO: "CERO sem Sinop, Primavera e Rondonópolis.", "CERL-GO": "CERL-GO sem Formosa." };
 // No Brasil cada distrito entra num grupo só: as três regionais do satélite e, à parte, o que ainda é só calendário.
 const grupos = () => SAT() ? [["CERO", d => d.s && d.g === 0], ["CERL-GO", d => d.s && d.g === 1], ["RSSO", d => d.s && d.g === 2], ["CERL, fora de Goiás", d => !d.s && d.gc === 1], ["Centro, sem Catalão", d => !d.s && d.gc === 2], ["PR e SC", d => !d.s && d.gc === 3]].map(([n, f]) => ({ n, ds: B.dist.filter(f) })).filter(g => g.ds.length) : GC.map((g, i) => ({ n: g[1], ds: B.dist.filter(d => d.gc === i) }));
 const regs = () => [...(SAT() ? GR.map((g, i) => ["s" + i, g.n, B.dist.filter(d => d.s && d.g === i)]) : []), ...GC.map((g, i) => ["c" + i, g[1], B.dist.filter(d => d.gc === i)]).filter(r => !SAT() || !GR.some(g => g.n === r[1]))];
-function recorte(k) {
-  const d = k[0] === "d" ? B.dist[+k.slice(1)] : null, r = d || k === "br" ? null : regs().find(x => x[0] === k), ds = d ? [d] : r ? r[2] : B.dist.slice(), sat = ds.filter(x => x.s), ufs = [...new Set(ds.flatMap(x => x.mun.filter(m => m.a > 0).map(m => m.uf)))].sort();
+function recorte(k, img = false) {
+  const d = k[0] === "d" ? B.dist[+k.slice(1)] : null, r = d || k === "br" ? null : regs().find(x => x[0] === k), ds = (d ? [d] : r ? r[2] : B.dist.slice()).filter(x => !img || noPNG(x)), sat = ds.filter(x => x.s), ufs = [...new Set(ds.flatMap(x => x.mun.filter(m => m.a > 0).map(m => m.uf)))].sort();
   const col = sat.length ? sat : ds.filter(x => x.c), prova = sat.filter(x => !x.p), nm = d ? d.mun.filter(m => m.a > 0).length : 0;
-  return { k, d, ds, nome: d ? d.n : r ? r[1] : "Brasil", sub: (d ? `${d.uf}, ${nm} ${nm === 1 ? "município" : "municípios"}` : r ? `${ds.length} distritos, ${ufs.join(", ")}` : `${ds.length} distritos`) + `, ${ha(ds.reduce((s, x) => s + x.a, 0))} de soja`, sat, cal: !sat.length, col, K: col.length ? conta(col) : null, prova, v: dias7(ds), ch7: media(ds, x => x.ch7) };
+  return { k, d, ds, corte: img && !d ? CORTE[r ? r[1] : k] ?? "" : "", nome: d ? d.n : r ? r[1] : "Brasil", sub: (d ? `${d.uf}, ${nm} ${nm === 1 ? "município" : "municípios"}` : r ? `${ds.length} distritos, ${ufs.join(", ")}` : `${ds.length} distritos${img ? " de CERO, CERL-GO e RSSO" : ""}`) + `, ${ha(ds.reduce((s, x) => s + x.a, 0))} de soja`, sat, cal: !sat.length, col, K: col.length ? conta(col) : null, prova, v: dias7(ds), ch7: media(ds, x => x.ch7) };
 }
 const atual = () => { const { S } = X(); if (S.dis != null) return "d" + S.dis; if (S.reg < 0) return "br"; if (S.cam === "colheita") return "s" + S.reg; const n = GC[S.reg][1], i = SAT() ? GR.findIndex(g => g.n === n) : -1; return i >= 0 ? "s" + i : "c" + S.reg; };
 const origem = r => r.cal ? "pelo calendário oficial, sem satélite" : `por satélite, até ${dm(B.img)}${r.sat.length < r.ds.length ? `, em ${r.sat.length} de ${r.ds.length} distritos` : ""}`;
@@ -35,12 +39,12 @@ const LG = 400, Z = 2.7, FT = '"Barlow",system-ui,sans-serif';
 const fontes = () => Promise.all([400, 500, 600, 700].map(p => document.fonts.load(`${p} 16px Barlow`))).catch(() => 0);
 const imgs = {}, icone = t => imgs[t] ??= new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = "data:image/svg+xml," + encodeURIComponent((X().TEMPO[t] ?? X().TEMPO.nuvem).replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ').replace(/width="26" height="26"/, 'width="104" height="104"').replace("currentColor", "#93a5ad")); });
 async function png(k) {
-  const r = recorte(k), css = getComputedStyle(RAIZ), c = Object.fromEntries("bg ink mut sup li ac foi barra chu max min mar reg lk".split(" ").map(n => [n, css.getPropertyValue("--" + n).trim()])), C = { ...X().cores(), mar: c.mar };
+  const r = recorte(k, true), css = getComputedStyle(RAIZ), c = Object.fromEntries("bg ink mut sup li ac foi barra chu max min mar reg lk".split(" ").map(n => [n, css.getPropertyValue("--" + n).trim()])), C = { ...X().cores(), mar: c.mar };
   const ic = {}; await Promise.all([fontes(), ...B.tempos.map(async t => ic[t] = await icone(t))]);
-  const linhas = r.d ? [] : k === "br" ? grupos().map(g => linha(g.n, g.ds)) : r.ds.slice().sort((a, b) => a.s !== b.s ? b.s - a.s : ordem(a, b)).map(d => linha(d.n, [d]));
+  const linhas = r.d ? [] : k === "br" ? grupos().map(g => ({ n: g.n, ds: g.ds.filter(noPNG) })).filter(g => g.ds.length).map(g => linha(g.n, g.ds)) : r.ds.slice().sort((a, b) => a.s !== b.s ? b.s - a.s : ordem(a, b)).map(d => linha(d.n, [d]));
   const hM = k === "br" ? 330 : r.d ? 250 : 280, temp = r.v[0][1] != null, topoLst = 84 + hM + 22 + (temp ? 176 : 0) + (r.K ? 172 : 0), cv = document.createElement("canvas"), g = cv.getContext("2d");
   const quebra = (s, w) => { const o = [""]; for (const p of s.split(" ")) { const t = o.at(-1) + (o.at(-1) ? " " : "") + p; if (g.measureText(t).width > w && o.at(-1)) o.push(p); else o[o.length - 1] = t; } return o; };
-  g.font = `400 12px ${FT}`; const pv = avisoProva(r), pvL = pv ? quebra(pv, LG - 32) : [], ft = quebra(FONTES(r), LG - 32);
+  g.font = `400 12px ${FT}`; const pv = avisoProva(r), pvL = pv ? quebra(pv, LG - 32) : [], ft = quebra((r.corte && "Neste PNG: " + r.corte + " ") + FONTES(r), LG - 32);
   const H = topoLst + (linhas.length ? 52 + 25 * linhas.length : 0) + (pvL.length ? 14 + 16 * pvL.length : 0) + 16 * ft.length + 70;
   cv.width = LG * Z; cv.height = Math.round(H * Z); g.scale(Z, Z); g.fillStyle = c.bg; g.fillRect(0, 0, LG, H); g.textBaseline = "alphabetic";
   const tx = (s, x, y, f, cor, al = "left") => { g.font = `${f}px ${FT}`; g.fillStyle = cor; g.textAlign = al; g.fillText(s, x, y); return g.measureText(s).width; }, risco = y => { g.fillStyle = c.li; g.fillRect(16, y, LG - 32, 1); };
@@ -116,8 +120,9 @@ function abre2() {
   E.showModal(); monta();
 }
 async function monta() {
-  const k = $("#expk").value, v = ++vez, d = k[0] === "d" ? B.dist[+k.slice(1)] : null, bs = $$("[data-png-env],[data-png-baixa],[data-pdf-sai]", E); bs.forEach(b => b.disabled = true); $("#expimg").innerHTML = '<p class="pe">Gerando…</p>'; muns(d);
+  const k = $("#expk").value, v = ++vez, d = k[0] === "d" ? B.dist[+k.slice(1)] : null, bs = $$("[data-png-env],[data-png-baixa],[data-pdf-sai]", E); bs.forEach(b => b.disabled = true); $("#expimg").innerHTML = '<p class="pe">Gerando…</p>'; muns(d); $("#expc").textContent = temPNG(k) ? (c => c && `O PNG sai com ${c} Por isso os números diferem dos da tela e do PDF.`)(recorte(k, true).corte) : "";
   try {
+    if (!temPNG(k)) { $("#expimg").innerHTML = '<p class="pe">O PNG sai para Brasil, CERO, CERL-GO e RSSO e para os distritos que entram neles. Este recorte sai só em PDF.</p>'; $("[data-png-env]", E).hidden = true; arq = { nome: nomeArq(recorte(k)) }; await folhaPronta(k, v); return; }
     const o = await png(k); if (v !== vez) return; const nm = nomeArq(recorte(k)); URL.revokeObjectURL(url); url = URL.createObjectURL(o.blob); arq = new File([o.blob], nm + ".png", { type: "image/png" }); arq.nome = nm;
     $("#expimg").innerHTML = `<img src="${url}" width="${o.w}" height="${o.h}" alt="${esc(o.alt)}">`; $("[data-png-env]", E).hidden = !navigator.canShare?.({ files: [arq] }); bs[0].disabled = bs[1].disabled = false; await folhaPronta(k, v);
   } catch (e) { console.error(e); if (v === vez) $("#expimg").innerHTML = '<p class="pe">Não consegui gerar agora. Feche e tente de novo.</p>'; }
@@ -133,5 +138,5 @@ function imprime() {
 }
 $("#expk").addEventListener("change", monta); E.addEventListener("close", () => { vez++; });
 E.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const d = b.dataset; if (d.xm) troca(d.xm); else if ("pdfSai" in d) imprime(); else if ("pngEnv" in d) navigator.share({ files: [arq] }).catch(() => 0); else if ("pngBaixa" in d) { const a = document.createElement("a"); a.href = url; a.download = arq.name; document.body.append(a); a.click(); a.remove(); } });
-window.Exporta = { abre: abre2, png, folhaPDF, regs, recorte };
+window.Exporta = { abre: abre2, png, folhaPDF, regs, recorte, temPNG };
 }
