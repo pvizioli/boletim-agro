@@ -31,7 +31,7 @@ function mapaImg(r, clima, cor, w, h, dpr, mg = [14, 14, 14, 14], temp = false) 
   const el = document.createElement("div"); el.style.cssText = `position:fixed;left:-9999px;top:0;width:${w}px;height:${h}px`; document.body.append(el);
   const ids = new Set(r.ds.map(d => d.i)), m = new Mapa(el, { cor, dpr, margem: () => mg, estado: () => ({ clima, temp, reg: r.k === "br" ? -1 : 0, dis: r.d?.i ?? null, mun: null, t: B.H, dia: -1, hj: B.hj, perto: r.k !== "br", corChuva: (v, s) => X().cChuva(v, s, cor), dentro: x => ids.has(x.d) }) });
   const f = r.ds.flatMap(d => d.mun).filter(x => x.b && x.a > (r.d ? 0 : r.k === "br" ? 3000 : 1500)); m.enquadra(f.length ? f : r.ds.flatMap(d => d.mun).filter(x => x.b));
-  const cv = document.createElement("canvas"); cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); const g = cv.getContext("2d"); g.fillStyle = cor.mar; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(m.fundo, 0, 0); g.drawImage(m.cv, 0, 0); m.fim(); el.remove(); return cv;
+  const cv = document.createElement("canvas"); cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); const g = cv.getContext("2d"); g.fillStyle = cor.mar; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(m.fundo, 0, 0); g.drawImage(m.cv, 0, 0); cv.falta = !clima && m.graos.some(x => B.dist[x.m.d].s && !x.m.c); m.fim(); el.remove(); return cv;
 }
 
 // ---- PNG: 400 pontos de largura, a mesma medida da tela do celular, em 1080 px ----
@@ -42,7 +42,7 @@ async function png(k) {
   const r = recorte(k, true), css = getComputedStyle(RAIZ), c = Object.fromEntries("bg ink mut sup li ac foi barra chu max min mar reg lk".split(" ").map(n => [n, css.getPropertyValue("--" + n).trim()])), C = { ...X().cores(), mar: c.mar };
   const ic = {}; await Promise.all([fontes(), ...B.tempos.map(async t => ic[t] = await icone(t))]);
   const linhas = r.d ? [] : k === "br" ? grupos().map(g => ({ n: g.n, ds: g.ds.filter(noPNG) })).filter(g => g.ds.length).map(g => linha(g.n, g.ds)) : r.ds.slice().sort((a, b) => a.s !== b.s ? b.s - a.s : ordem(a, b)).map(d => linha(d.n, [d]));
-  const hM = k === "br" ? 330 : r.d ? 250 : 280, temp = r.v[0][1] != null, topoLst = 84 + hM + 22 + (temp ? 176 : 0) + (r.K ? 172 : 0), cv = document.createElement("canvas"), g = cv.getContext("2d");
+  const hM = k === "br" ? 330 : r.d ? 250 : 280, temp = r.v[0][1] != null, so = r.cal, m = mapaImg(r, so, C, LG, hM, Z, [16, 14, 18, 14], temp), falta = m.falta, hL = falta ? 39 : 22, topoLst = 84 + hM + hL + (temp ? 176 : 0) + (r.K ? 172 : 0), cv = document.createElement("canvas"), g = cv.getContext("2d");
   const quebra = (s, w) => { const o = [""]; for (const p of s.split(" ")) { const t = o.at(-1) + (o.at(-1) ? " " : "") + p; if (g.measureText(t).width > w && o.at(-1)) o.push(p); else o[o.length - 1] = t; } return o; };
   g.font = `400 12px ${FT}`; const pv = avisoProva(r), pvL = pv ? quebra(pv, LG - 32) : [], ft = quebra((r.corte && "Neste PNG: " + r.corte + " ") + FONTES(r), LG - 32);
   const H = topoLst + (linhas.length ? 52 + 25 * linhas.length : 0) + (pvL.length ? 14 + 16 * pvL.length : 0) + 16 * ft.length + 70;
@@ -50,10 +50,11 @@ async function png(k) {
   const tx = (s, x, y, f, cor, al = "left") => { g.font = `${f}px ${FT}`; g.fillStyle = cor; g.textAlign = al; g.fillText(s, x, y); return g.measureText(s).width; }, risco = y => { g.fillStyle = c.li; g.fillRect(16, y, LG - 32, 1); };
   tx("Boletim agro", 16, 24, "600 14", c.lk); tx(hojeLongo(), LG - 16, 24, "500 14", c.mut, "right"); tx(r.nome, 15, 55, "700 30", c.ink); tx(r.sub, 16, 74, "400 14", c.mut);
   // mapa: cor da colheita quando há satélite; sem satélite, a chuva
-  const so = r.cal, m = mapaImg(r, so, C, LG, hM, Z, [16, 14, 18, 14], temp); g.drawImage(m, 0, 84, LG, hM); m.width = m.height = 0;
+  g.drawImage(m, 0, 84, LG, hM); m.width = m.height = 0;
   let x = 16, y = 84 + hM + 17; const L = so ? X().FX7.map((v, i) => [C.chuva[i], "até " + v]).concat([[C.chuva[4], "mais, em mm"]]) : [[C.pe, "em pé"], [C.perto, "em 4 semanas"], [C.sai, "sai na semana"], [C.col, "colhido"]];
   for (const [cor, n] of L) { g.fillStyle = cor; g.beginPath(); g.arc(x + 5, y - 4, 5, 0, 7); g.fill(); x += 15 + tx(n, x + 14, y, "500 12.5", c.ink) + 11; }
-  y = 84 + hM + 22;
+  if (falta) { g.fillStyle = C.sem; g.beginPath(); g.arc(21, y + 13, 5, 0, 7); g.fill(); tx("sem leitura de satélite no município", 30, y + 17, "500 12.5", c.ink); }   // só quando há ponto cinza no mapa
+  y = 84 + hM + hL;
   if (temp) {
     risco(y + 8); tx("Clima em 7 dias", 16, y + 31, "700 17", c.ink); let e = LG - 16; e -= tx(`${mm(r.ch7)} mm`, e, y + 31, "700 17", c.chu, "right") + 6; tx("chuva", e, y + 31, "400 13", c.mut, "right");
     const cw = (LG - 24) / 7, topo = Math.max(8, ...r.v.map(z => z[0])); r.v.forEach((z, i) => { const cx = 12 + cw * (i + .5), h = Math.max(2, 26 * z[0] / topo), im = ic[B.tempos[z[3]]]; tx(X().diaN(i), cx, y + 55, "500 13.5", i === B.hj && B.temHoje ? c.ink : c.mut, "center"); if (im) g.drawImage(im, cx - 13, y + 59, 26, 26); tx(graus(z[1]), cx, y + 102, "700 17", c.max, "center"); tx(graus(z[2]), cx, y + 120, "500 15.5", c.min, "center"); g.fillStyle = X().cChuva(z[0], false, C); g.fillRect(cx - cw * .32, y + 152 - h, cw * .64, h); tx(mm(z[0]) + " mm", cx, y + 167, "600 12.5", c.chu, "center"); });
