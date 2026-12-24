@@ -141,7 +141,7 @@
   </div>
 </header>
 <main class="wrap">
-  <p class="lead">Soja de 2026/27 nos distritos do CERO e de Goiás (CERL Goiás e Catalão): quanto já foi colhido e quanto deve ser colhido nos próximos 7 dias, por município. Estimativa por imagem de satélite, sem substituir o dado oficial do boletim.</p>
+  <p class="lead">Soja de 2026/27 nos distritos do CERO, de Goiás (CERL Goiás e Catalão) e do Rio Grande do Sul: quanto já foi colhido e quanto deve ser colhido nos próximos 7 dias, por município. Estimativa por imagem de satélite, sem substituir o dado oficial do boletim.</p>
   <div class="lt">Distrito</div>
   <div class="chips" id="chips"></div>
   <div class="tools">
@@ -160,7 +160,9 @@ const dia = s => { if (!s) return '–'; const [y, m, d] = s.split('-').map(Numb
 const nf = (x, d = 0) => x == null ? '–' : Number(x).toLocaleString('pt-BR', {minimumFractionDigits: d, maximumFractionDigits: d});
 const pct = x => x == null ? '–' : (x > 0 && x < 0.1 ? '<0,1' : nf(x, x < 10 ? 1 : 0)) + '%';
 const cap = s => String(s || '').toLowerCase().replace(/(^|[\s\/(-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase()).replace(/ (De|Do|Da|Dos|Das|E) /g, m => m.toLowerCase());
-const ACENTO = { Querencia: 'Querência', Cuiaba: 'Cuiabá', Rondonopolis: 'Rondonópolis', Goiania: 'Goiânia', Jatai: 'Jataí', Catalao: 'Catalão' };
+const ACENTO = { Querencia: 'Querência', Cuiaba: 'Cuiabá', Rondonopolis: 'Rondonópolis', Goiania: 'Goiânia', Jatai: 'Jataí', Catalao: 'Catalão', Ijui: 'Ijuí', Ibiruba: 'Ibirubá', 'Santo Angelo': 'Santo Ângelo', 'Sao Gabriel': 'São Gabriel', 'Julio de Castilhos': 'Júlio de Castilhos' };
+const PROVA = d => d.teste?.provado === false ? 'neste distrito a leitura ainda não venceu o calendário da Emater' : null;
+const ERRO = (d, k) => PROVA(d) || 'erro médio de ' + nf(d.teste?.[k], 0) + ' dias contra ' + (d.regional === 'RS SOJA' ? 'a Emater/RS' : 'o Imea no MT');
 const dnome = s => { const n = cap(String(s).replace(/[-\s]*SOJA.*$/i, '').replace(/\s*&.*$/, '')); return ACENTO[n] || n; };
 const CONF = {alta: 'Alta', media: 'Média', baixa: 'Baixa', sem: 'Sem leitura'};
 const BINS = [[0, 'n0', '0%'], [1, 'n1', 'até 1%'], [5, 'n2', '1 a 5%'], [15, 'n3', '5 a 15%'], [30, 'n4', '15 a 30%'], [60, 'n5', '30 a 60%'], [101, 'n6', 'mais de 60%']];
@@ -187,7 +189,7 @@ let D = null, GEO = {}, sel = 'todos', modo = 'hoje', selMun = null;
 function lerHash(){ const m = location.hash.match(/^#\/d\/([a-z0-9_]+)(?:\/(7d|hoje))?/); if (m){ sel = m[1]; if (m[2]) modo = m[2]; } }
 function gravarHash(){ const h = sel === 'todos' ? '' : '#/d/' + sel + (modo === '7d' ? '/7d' : ''); if (location.hash !== h) history.replaceState(null, '', h || location.pathname); }
 
-const GRUPOS = {todos: {nome: 'Todos os distritos', f: () => true}, cero: {nome: 'CERO', f: d => d.regional === 'CERO SOJA'}, goias: {nome: 'Goiás e Catalão', f: d => d.regional !== 'CERO SOJA'}};
+const GRUPOS = {todos: {nome: 'Todos os distritos', f: () => true}, cero: {nome: 'CERO', f: d => d.regional === 'CERO SOJA'}, goias: {nome: 'Goiás e Catalão', f: d => d.regional !== 'CERO SOJA' && d.regional !== 'RS SOJA'}, rs: {nome: 'Rio Grande do Sul', f: d => d.regional === 'RS SOJA'}};
 const grupo = () => GRUPOS[sel]; const dsGrupo = () => D.distritos.filter(grupo().f);
 function muns(){ if (grupo()){ const ids = new Set(dsGrupo().map(d => d.id)); return D.municipios.filter(m => ids.has(m.distrito_id)); } return D.municipios.filter(m => m.distrito_id === sel); }
 function distSel(){ return D.distritos.find(d => d.id === sel); }
@@ -203,7 +205,7 @@ function agregado(){
 }
 
 function chips(){
-  const c = Object.entries(GRUPOS).map(([id, g]) => `<button class="chip grp${sel === id ? ' on' : ''}" data-d="${id}" type="button">${esc(g.nome)}<small>${D.distritos.filter(g.f).length}</small></button>`).concat(['<span class="brk"></span>'])
+  const c = Object.entries(GRUPOS).filter(([, g]) => D.distritos.some(g.f)).map(([id, g]) => `<button class="chip grp${sel === id ? ' on' : ''}" data-d="${id}" type="button">${esc(g.nome)}<small>${D.distritos.filter(g.f).length}</small></button>`).concat(['<span class="brk"></span>'])
     .concat(D.distritos.map(d => `<button class="chip${sel === d.id ? ' on' : ''}" data-d="${esc(d.id)}" type="button">${esc(dnome(d.nome))}<small>${esc(dia(d.inicio))}</small></button>`));
   $('chips').innerHTML = c.join('');
 }
@@ -213,8 +215,8 @@ function kpis(a){
   return `<div class="kpis">
   <div class="kpi amber"><div class="k">Colhido até ${esc(dia(D.data_imagens))}</div><div class="v">${pct(a.pct_colhido)}</div><div class="s">${nf(a.ha_colhido)} ha de ${nf(a.area_ha)} ha de soja</div></div>
   <div class="kpi"><div class="k">A colher em 7 dias</div><div class="v">${nf(aColher)} ha</div><div class="s">${pct(a.pct_7d)} da área colhida até ${esc(dia(D.datas_curva[1]))}</div></div>
-  <div class="kpi emerald"><div class="k">Início (5% colhido)</div><div class="v">${esc(dia(a.inicio))}</div><div class="s">${a.todos ? 'primeiro distrito a chegar a 5%' : 'erro médio de ' + nf(a.teste?.mae_inicio, 0) + ' dias contra o Imea no MT'}</div></div>
-  <div class="kpi sky"><div class="k">Metade colhida</div><div class="v">${esc(dia(a.metade))}</div><div class="s">${a.todos ? 'área do grupo, pesada por distrito' : 'erro médio de ' + nf(a.teste?.mae_metade, 0) + ' dias contra o Imea no MT'}</div></div>
+  <div class="kpi emerald"><div class="k">Início (5% colhido)</div><div class="v">${esc(dia(a.inicio))}</div><div class="s">${a.todos ? 'primeiro distrito a chegar a 5%' : ERRO(a, 'mae_inicio')}</div></div>
+  <div class="kpi sky"><div class="k">Metade colhida</div><div class="v">${esc(dia(a.metade))}</div><div class="s">${a.todos ? 'área do grupo, pesada por distrito' : ERRO(a, 'mae_metade')}</div></div>
   </div>`;
 }
 
@@ -260,14 +262,15 @@ function detalhe(){
 
 // ===== curva =====
 function curva(a){
-  const W = 640, H = 220, L = 34, R = 10, T = 10, B = 24, n = D.datas_curva.length;
+  const mostra = (grupo() ? dsGrupo() : [a]).filter(d => d.curva), fim = Math.max(...mostra.map(d => { const i = d.curva.findIndex(v => v >= 97); return i < 0 ? d.curva.length : i + 1; }));
+  const W = 640, H = 220, L = 34, R = 10, T = 10, B = 24, n = Math.min(D.datas_curva.length, Math.max(13, fim));   // a curva para quando o que está na tela já foi colhido
   const x = i => L + i * (W - L - R) / (n - 1), y = v => T + (100 - v) * (H - T - B) / 100;
   let s = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Curva prevista da colheita">`;
   [0, 25, 50, 75, 100].forEach(v => { s += `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="ax" x="${L - 6}" y="${y(v) + 3}" text-anchor="end">${v}%</text>`; });
-  D.datas_curva.forEach((d, i) => { if (i % 2 === 0) s += `<text class="ax" x="${x(i)}" y="${H - 6}" text-anchor="middle">${esc(dia(d))}</text>`; });
+  D.datas_curva.slice(0, n).forEach((d, i) => { if (i % Math.ceil(n / 7) === 0) s += `<text class="ax" x="${x(i)}" y="${H - 6}" text-anchor="middle">${esc(dia(d))}</text>`; });
   for (const d of (grupo() ? dsGrupo() : D.distritos)){ if (!d.curva || (!a.todos && d.id === sel)) continue;
-    s += `<polyline fill="none" stroke="var(--vdim)" stroke-width="1.2" opacity=".6" points="${d.curva.map((v, i) => x(i) + ',' + y(v)).join(' ')}"/>`; }
-  if (a.curva) s += `<polyline fill="none" stroke="var(--amber)" stroke-width="2.5" stroke-linejoin="round" points="${a.curva.map((v, i) => x(i) + ',' + y(v)).join(' ')}"/>` +
+    s += `<polyline fill="none" stroke="var(--vdim)" stroke-width="1.2" opacity=".6" points="${d.curva.slice(0, n).map((v, i) => x(i) + ',' + y(v)).join(' ')}"/>`; }
+  if (a.curva) s += `<polyline fill="none" stroke="var(--amber)" stroke-width="2.5" stroke-linejoin="round" points="${a.curva.slice(0, n).map((v, i) => x(i) + ',' + y(v)).join(' ')}"/>` +
     `<circle cx="${x(1)}" cy="${y(a.curva[1])}" r="4.5" fill="var(--amber)" stroke="var(--panel)" stroke-width="2"/>`;
   return s + '</svg>';
 }
@@ -304,7 +307,7 @@ function render(){
       <li><b>Como:</b> ${esc(D.metodo.resumo)}</li>
       <li><b>Colhido:</b> o que a imagem já mostrou, mais a estimativa para as lavouras escondidas pela nuvem. Só o que a imagem mostrou: ${pct(a.pct_seca)}.</li>
       <li><b>Teste:</b> ${esc(D.metodo.teste)}</li>
-      <li><b>Limites:</b> dessecada e colhida ficam iguais na imagem. Fora do MT ainda há só uma safra de comparação com dado oficial, e a do MS foi usada no ajuste.</li>
+      <li><b>Limites:</b> dessecada e colhida ficam iguais na imagem. No MS e em Goiás ainda há só uma safra de comparação com dado oficial, e a do MS foi usada no ajuste. No RS, a leitura ainda não venceu o calendário da Emater em Santa Rosa, Santa Maria, Santo Ângelo, São Gabriel e Porto Alegre.</li>
       <li><b>Fonte:</b> ${esc(D.fonte)}. Atualizado em ${esc(dia(D.gerado_em.slice(0, 10)))}.</li></ul></div>`;
   bind();
 }
@@ -332,12 +335,13 @@ $('csv').addEventListener('click', () => {
 addEventListener('hashchange', () => { lerHash(); render(); });
 
 Promise.all([fetch('data/satelite/colheita.json', {cache: 'no-cache'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
-             fetch('data/satelite/municipios.geojson').then(r => r.json())])
-  .then(([d, g]) => {
-    D = d; for (const f of g.features){ let cx = 0, cy = 0, n = 0; const ring = (f.geometry.type === 'Polygon' ? f.geometry.coordinates : f.geometry.coordinates[0])[0];
+             fetch('data/satelite/municipios.geojson').then(r => r.json()),
+             fetch('data/satelite/municipios_rs.geojson').then(r => r.json())])
+  .then(([d, g, rs]) => {
+    D = d; for (const f of g.features.concat(rs.features)){ let cx = 0, cy = 0, n = 0; const ring = (f.geometry.type === 'Polygon' ? f.geometry.coordinates : f.geometry.coordinates[0])[0];
       ring.forEach(([x, y]) => { cx += x; cy += y; n++; }); f.properties.cx = cx / n; f.properties.cy = cy / n; GEO[f.properties.ibge] = f; }
     $('upd').textContent = dia(D.ultima_cena || D.data_imagens) + ' ' + D.data_imagens.slice(0, 4);
-    lerHash(); if (!GRUPOS[sel] && !D.distritos.some(x => x.id === sel)) sel = 'todos';
+    lerHash(); if (GRUPOS[sel] ? !D.distritos.some(GRUPOS[sel].f) : !D.distritos.some(x => x.id === sel)) sel = 'todos';
     render();
   })
   .catch(e => { $('app').innerHTML = '<div class="loading">Não foi possível carregar os dados de satélite (' + esc(e.message) + ').</div>'; });

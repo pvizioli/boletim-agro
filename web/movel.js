@@ -211,7 +211,7 @@
         tx(g, pct(o.pct_plantado) + ' plantado · ' + (o.regiao || ''), x + 44, y + 200, '400 28px ' + F.sans, c.mut);
       } else {
         tx(g, 'Fora da janela de colheita', x + 44, y + 140, '400 50px ' + F.serif, c.tx);
-        tx(g, (o && o.safra ? 'Safra ' + o.safra + ' encerrada' : 'Sem leitura de colheita para este distrito') + '. Satélite só nos distritos do CERO, de Goiás e de Catalão.', x + 44, y + 192, '400 25px ' + F.sans, c.mut);
+        tx(g, (o && o.safra ? 'Safra ' + o.safra + ' encerrada' : 'Sem leitura de colheita para este distrito') + '. Satélite só nos distritos do CERO, de Goiás, de Catalão e do RS.', x + 44, y + 192, '400 25px ' + F.sans, c.mut);
       }
       return;
     }
@@ -225,12 +225,13 @@
       tx(g, k[2], cx, y + 212, '400 23px ' + F.sans, c.dim);
     });
     if (!comCurva || !s.curva) return;
-    var px = x + 44, pw = w - 88, py = y + 262, ph = h - 330, ds = D.satMeta.datas_curva || [], n = s.curva.length;
+    var fim = s.curva.findIndex(function (v) { return v >= 97; }), cv = s.curva.slice(0, Math.max(13, fim < 0 ? s.curva.length : fim + 1));
+    var px = x + 44, pw = w - 88, py = y + 262, ph = h - 330, ds = D.satMeta.datas_curva || [], n = cv.length;
     g.strokeStyle = c.border; g.lineWidth = 2; g.beginPath(); g.moveTo(px, py + ph); g.lineTo(px + pw, py + ph); g.stroke();
     [50, 100].forEach(function (v) { var yy = py + ph - ph * v / 100; g.setLineDash([4, 8]); g.beginPath(); g.moveTo(px, yy); g.lineTo(px + pw, yy); g.stroke(); g.setLineDash([]); tx(g, v + '%', px + pw, yy - 8, '500 19px ' + F.mono, c.dim, 'right'); });
-    g.beginPath(); s.curva.forEach(function (v, i) { var xx = px + pw * i / (n - 1), yy = py + ph - ph * v / 100; if (i) g.lineTo(xx, yy); else g.moveTo(xx, yy); });
+    g.beginPath(); cv.forEach(function (v, i) { var xx = px + pw * i / (n - 1), yy = py + ph - ph * v / 100; if (i) g.lineTo(xx, yy); else g.moveTo(xx, yy); });
     g.lineTo(px + pw, py + ph); g.lineTo(px, py + ph); g.closePath(); g.fillStyle = c.amber + '33'; g.fill();
-    g.beginPath(); s.curva.forEach(function (v, i) { var xx = px + pw * i / (n - 1), yy = py + ph - ph * v / 100; if (i) g.lineTo(xx, yy); else g.moveTo(xx, yy); }); g.strokeStyle = c.amber; g.lineWidth = 4; g.stroke();
+    g.beginPath(); cv.forEach(function (v, i) { var xx = px + pw * i / (n - 1), yy = py + ph - ph * v / 100; if (i) g.lineTo(xx, yy); else g.moveTo(xx, yy); }); g.strokeStyle = c.amber; g.lineWidth = 4; g.stroke();
     var x7 = px + pw / (n - 1); g.fillStyle = c.brand; g.globalAlpha = .18; g.fillRect(px, py, x7 - px, ph); g.globalAlpha = 1;
     tx(g, 'próx. 7 dias', px + 10, py + 26, '500 19px ' + F.mono, c.brandL);
     [0, Math.round((n - 1) / 2), n - 1].forEach(function (i, k) { if (ds[i]) tx(g, diaMes(ds[i]), px + pw * i / (n - 1), py + ph + 32, '500 20px ' + F.mono, c.dim, k === 0 ? 'left' : (k === 2 ? 'right' : 'center')); });

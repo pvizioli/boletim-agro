@@ -57,7 +57,7 @@
       for (var i = 1; i < C.length; i++) if (C[i] >= 50 && C[i - 1] < 50) { var t0 = Date.parse(D[i - 1]), t1 = Date.parse(D[i]); return new Date(Math.ceil((t0 + (t1 - t0) * (50 - C[i - 1]) / (C[i] - C[i - 1])) / 864e5) * 864e5).toISOString(); }
       return '';
     };
-    var h = cab('Colheita da soja ' + escX(String(j.safra || '').replace(/^20/, '')), 'N&atilde;o &eacute; o Brasil todo: o sat&eacute;lite l&ecirc; os distritos do CERO, de Goi&aacute;s e de Catal&atilde;o' + (tot ? ', ' + n(A(L) / 1e6, 1) + ' dos ' + n(tot / 1e6, 1) + ' mi ha de soja do boletim' : '') + '. Toque num distrito para abrir a colheita dele.');
+    var h = cab('Colheita da soja ' + escX(String(j.safra || '').replace(/^20/, '')), 'N&atilde;o &eacute; o Brasil todo: o sat&eacute;lite l&ecirc; os distritos do CERO, de Goi&aacute;s, de Catal&atilde;o e do RS' + (tot ? ', ' + n(A(L) / 1e6, 1) + ' dos ' + n(tot / 1e6, 1) + ' mi ha de soja do boletim' : '') + '. Toque num distrito para abrir a colheita dele.');
     var prox = L.slice().sort(function (a, b) { return a.inicio < b.inicio ? -1 : 1; })[0];
     h += '<div class="kpis">' + kpi('emerald', icoBroto(18, 'currentColor'), 'Colhido at&eacute; ' + dia(j.data_imagens), pct(c(L)), ha(soma(L, function (d) { return d.ha_colhido; })) + ' na &aacute;rea lida')
       + kpi('sky', icoBroto(18, 'currentColor'), 'Pr&oacute;ximos 7 dias', ha(soma(L, function (d) { return d.ha_a_colher_7d; })), 'a colher, previsto')

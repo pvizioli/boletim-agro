@@ -4,7 +4,7 @@
   const SCRIPTS = ['../vendor/three-bundle.min.js', 'core.js', 'comum.js', 'pagina.js'];
   const msg = t => { const e = document.getElementById('carga'); if (e) e.textContent = t; };
   const json = u => fetch(u, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
-  const ACENTO = { Querencia: 'Querência', Cuiaba: 'Cuiabá', Rondonopolis: 'Rondonópolis', Goiania: 'Goiânia', Jatai: 'Jataí', Catalao: 'Catalão', Ijui: 'Ijuí', Ibiruba: 'Ibirubá', 'Santo Angelo': 'Santo Ângelo', 'Sao Gabriel': 'São Gabriel', 'Julio De Castilhos': 'Júlio de Castilhos' };
+  const ACENTO = { Querencia: 'Querência', Cuiaba: 'Cuiabá', Rondonopolis: 'Rondonópolis', Goiania: 'Goiânia', Jatai: 'Jataí', Catalao: 'Catalão', Ijui: 'Ijuí', Ibiruba: 'Ibirubá', 'Santo Angelo': 'Santo Ângelo', 'Sao Gabriel': 'São Gabriel', 'Julio De Castilhos': 'Júlio de Castilhos', 'Julio de Castilhos': 'Júlio de Castilhos' };
   const MIN = ['de', 'do', 'da', 'dos', 'das', 'e', "d'oeste"];
   const cap = s => String(s).split(/\s+/).map((w, i) => i && MIN.includes(w.toLowerCase()) ? w.toLowerCase() : w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ');
   const dnome = s => { const n = cap(String(s).replace(/[-\s]*SOJA.*$/i, '').replace(/\s*&.*$/, '')); return ACENTO[n] || n; };
@@ -25,31 +25,31 @@
     const hd = []; let prox = Date.parse(col.data_imagens);
     for (const d of (hi.datas || []).filter(d => d >= inicioSafra && d < col.data_imagens).sort().reverse()) if (prox - Date.parse(d) >= 5 * 864e5) { hd.unshift(d); prox = Date.parse(d); }
     const hs = (await Promise.all(hd.map(d => json('data/satelite/historico/' + d + '.json').catch(() => null)))).filter(Boolean);
-    const G = Object.fromEntries(geo.features.map(f => [String(f.properties.ibge), f.geometry]));
+    const G = Object.fromEntries(geo.features.concat(rs.features).map(f => [String(f.properties.ibge), f.geometry]));
     const dist = col.distritos.map(d => ({
-      id: d.id, nome: dnome(d.nome), reg: d.regional === 'CERO SOJA' ? 'cero' : 'go', area: d.area_ha,
-      ini: d.inicio, q: d.quarto, m: d.metade, c: hs.map(h => h.distritos[d.id] ?? null).concat(d.curva), cp: previa(hs, d.id, hd.concat(col.datas_curva)), mae: d.teste.mae_inicio, maem: d.teste.mae_metade, nm: d.n_municipios, sat: 1
+      id: d.id, nome: dnome(d.nome), reg: d.regional === 'CERO SOJA' ? 'cero' : d.regional === 'RS SOJA' ? 'rs' : 'go', area: d.area_ha,
+      ini: d.inicio, q: d.quarto, m: d.metade, c: hs.map(h => h.distritos[d.id] ?? null).concat(d.curva), cp: previa(hs, d.id, hd.concat(col.datas_curva)), mae: d.teste.mae_inicio, maem: d.teste.mae_metade, prova: d.teste.provado !== false, nm: d.n_municipios, sat: 1
     }));
     const mun = [];
     for (const m of col.municipios) {
       const g = G[m.ibge]; if (!g) continue;
       mun.push({ i: m.ibge, n: cap(m.nome), uf: m.uf, d: m.distrito_id, a: m.area_ha, c: m.confianca === 'sem' ? null : hs.map(h => h.municipios[m.ibge] ?? null).concat(m.curva), cf: m.confianca, ini: m.inicio, me: m.metade, p: aneis(g) });
     }
-    const drs = {};
+    const drs = {}, lidos = new Set(dist.map(d => d.id));   // distrito do RS sem leitura nesta rodada aparece só com a área
     for (const f of rs.features) {
-      const p = f.properties, k = p.distrito_id;
+      const p = f.properties, k = p.distrito_id; if (lidos.has(k)) continue;
       const d = drs[k] || (drs[k] = { id: k, nome: dnome(p.distrito), reg: 'rs', area: 0, nm: 0, sat: 0, c: null });
       d.area += p.area_ha; d.nm++;
       mun.push({ i: p.ibge, n: cap(p.nome), uf: 'RS', d: k, a: p.area_ha, c: null, cf: 'rs', p: aneis(f.geometry) });
     }
     const S = {
-      meta: { imagens: col.data_imagens, gerado: col.gerado_em, safra: col.safra, datas: hd.concat(col.datas_curva), erro_ini: col.metodo.erro_inicio_dias, erro_me: col.metodo.erro_metade_dias, semanas_vistas: hs.length + 1, rs_oficial: 'A colheita do RS por satélite entra depois da calibração do Sul.' },
+      meta: { imagens: col.data_imagens, gerado: col.gerado_em, safra: col.safra, datas: hd.concat(col.datas_curva), erro_ini: col.metodo.erro_inicio_dias, erro_me: col.metodo.erro_metade_dias, semanas_vistas: hs.length + 1, rs_oficial: '' },
       reg: [{ id: 'cero', nome: 'CERO' }, { id: 'go', nome: 'Goiás e Catalão' }, { id: 'rs', nome: 'Rio Grande do Sul' }],
       dist: dist.concat(Object.values(drs).sort((a, b) => a.nome.localeCompare(b.nome, 'pt'))), mun
     };
     // dado oficial do RS (Emater) já publicado pelo boletim
     try {
-      const k = Object.keys(drs)[0]; const lt = k && await json('data/out/' + k + '/latest.json'); const c = lt && lt.colheita;
+      const k = (dist.find(d => d.reg === 'rs') || Object.values(drs)[0] || {}).id; const lt = k && await json('data/out/' + k + '/latest.json'); const c = lt && lt.colheita;
       if (c && c.itens && c.itens[0]) { const it = c.itens[0], dr = c.data_referencia || '';
         S.meta.rs_oficial = /^\d{4}-\d\d-\d\d$/.test(dr) && dr >= inicioSafra ? `Emater/RS: ${it.pct_colhido ?? 0}% colhido no estado em ${dr.split('-').reverse().join('/')}.` : `Emater/RS ainda não publicou colheita da safra ${col.safra}${dr ? ' (último dado: ' + dr.split('-').reverse().join('/') + ')' : ''}.`; }
     } catch (e) { }

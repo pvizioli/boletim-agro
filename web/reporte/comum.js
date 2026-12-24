@@ -25,10 +25,12 @@
   R.rotuloSemana = w => `${dia(DATAS[w])} · ${w <= WCONF ? 'visto no satélite' : 'previsto'}`;
   R.manchete = function () {
     const A = R.agg(), n = R.nomeSel();
-    if (!A.curva) return { t: `${n}: o satélite entra no fim de janeiro`, s: `São ${R.nf(A.nMun)} municípios e ${R.ha(A.area)} de soja. A colheita no RS costuma ir de março a maio; até a calibração o mapa mostra só a área.` };
+    if (!A.curva) return { t: `${n}: sem leitura do satélite nesta semana`, s: `São ${R.nf(A.nMun)} municípios e ${R.ha(A.area)} de soja. A colheita no RS costuma ir de março a maio; por enquanto o mapa mostra só a área.` };
     const p = A.curva[WCONF];
-    let s = `Início (5%) previsto em ${dia(A.ini)} e metade em ${dia(A.me)}, com erro de cerca de ${R.nf(A.mae || S.meta.erro_ini, 0)} dias contra o Imea no MT.`;
-    if (A.rs.length) s += ` O RS (${R.ha(A.rs.reduce((a, d) => a + d.area, 0))}) fica fora das contas até a calibração.`;
+    let s = `Início (5%) previsto em ${dia(A.ini)} e metade em ${dia(A.me)}, com erro de cerca de ${R.nf(A.mae || S.meta.erro_ini, 0)} dias contra ${A.sat.every(d => d.reg === 'rs') ? 'a Emater/RS' : A.sat.some(d => d.reg === 'rs') ? 'o Imea no MT e a Emater/RS' : 'o Imea no MT'}.`;
+    const semProva = A.sat.filter(d => !d.prova);
+    if (semProva.length) s += semProva.length === 1 && A.sat.length === 1 ? ' Neste distrito a leitura ainda não venceu o calendário da Emater.' : ` Leitura ainda em prova em ${semProva.map(d => d.nome).join(', ')}.`;
+    if (A.rs.length) s += ` O RS (${R.ha(A.rs.reduce((a, d) => a + d.area, 0))}) sem leitura nesta semana fica fora das contas.`;
     return { t: `${n}: ${R.nf(p, 1)}% colhido até ${dia(S.meta.imagens)}`, s };
   };
 })();

@@ -16,7 +16,7 @@
     pico: { c: '#1c7a3e', t: 'Pico', s: '30 a 80% colhido' },
     colh: { c: '#b3893a', t: 'Colhido', s: '80% ou mais' },
     sem: { c: '#70777a', t: 'Sem leitura do satélite', s: 'nuvem ou pouca soja visível' },
-    rs: { c: '#8796ad', t: 'RS, aguardando satélite', s: 'calibração no fim de janeiro' },
+    rs: { c: '#8796ad', t: 'RS sem leitura nesta semana', s: 'aparece só a área' },
   };
   const classe = (m, w) => m.cf === 'rs' ? 'rs' : !m.c || m.c[w] == null ? 'sem' : m.c[w] < 5 ? 'antes' : m.c[w] < 30 ? 'ini' : m.c[w] < 80 ? 'pico' : 'colh';
 
@@ -160,7 +160,7 @@
       if (!hit) { tip.style.display = 'none'; return; }
       hov = hit.object; hov.material = matHi; const m = hov.userData.m, d = DIST[m.d], k = classe(m, st.w);
       tip.innerHTML = `<b>${esc(m.n)}</b> <span>${esc(m.uf)}</span><br>${esc(d.nome)} · ${esc(ha(m.a))} de soja<br>` +
-        (m.cf === 'rs' ? 'Satélite no RS a partir do fim de janeiro' : !m.c ? 'Sem leitura do satélite' :
+        (m.cf === 'rs' ? 'Sem leitura do satélite nesta semana' : !m.c ? 'Sem leitura do satélite' :
           `<i style="background:${CL[k].c}"></i>${nf(m.c[st.w], 1)}% colhido em ${dia(DATAS[st.w])}${st.w > WCONF ? ' (previsto)' : ''}<br>Início ${dia(m.ini)} · metade ${dia(m.me)}`);
       tip.style.display = 'block';
       const x = e.clientX - host.getBoundingClientRect().left, y = e.clientY - host.getBoundingClientRect().top;
