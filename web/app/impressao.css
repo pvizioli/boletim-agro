@@ -1,0 +1,52 @@
+/* Folhas do PDF (A4). As mesmas do boletim anterior. */
+#print-area{display:none}
+  @page{size:A4;margin:12mm 10mm 14mm}
+@page :first{margin-top:9mm}
+@media print{
+  body > *:not(#print-area){display:none !important}
+  html,body{height:auto !important;overflow:visible !important;position:static !important}
+  :root{color-scheme:light !important}
+  html,body{background:#ffffff !important;min-height:0 !important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print-area{display:block;color:#16211b;font-size:12px;line-height:1.5;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22190mm%22%20height%3D%22277mm%22%20viewBox%3D%220%200%20190%20277%22%3E%3Cg%20transform%3D%22translate%2895%2C138%29%20rotate%28-12%29%20scale%282.6%29%20translate%28-24%2C-24%29%22%3E%3Cpath%20d%3D%22M24%2040V22%22%20stroke%3D%22%232f7d54%22%20stroke-opacity%3D%22.09%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22/%3E%3Cpath%20d%3D%22M24%2026c-6%200-10-4-10-10%206%200%2010%204%2010%2010z%22%20fill%3D%22%232f7d54%22%20fill-opacity%3D%22.09%22/%3E%3Cpath%20d%3D%22M24%2022c5%200%209-3%209-9-5%200-9%203-9%209z%22%20fill%3D%22%232f7d54%22%20fill-opacity%3D%22.065%22/%3E%3C/g%3E%3C/svg%3E");background-repeat:repeat-y;background-position:top center;background-size:190mm 277mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pr-head{display:flex;align-items:flex-end;justify-content:space-between;border-bottom:2.5px solid #2f7d54;padding-bottom:7px;margin-bottom:10px}
+  .pr-eyerow{display:flex;align-items:center;gap:8px}
+  .pr-bar{width:4px;height:26px;background:#2f7d54;border-radius:2px}
+  .pr-eyebrow{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#2f7d54}
+  .pr-title{font-family:'Fraunces',Georgia,serif;font-size:22px;color:#14241a;margin:2px 0 0}
+  .pr-sub{font-family:'IBM Plex Mono',monospace;font-size:10px;color:#5d7466;text-align:right}
+  .pr-sec{display:flex;align-items:center;gap:7px;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#2f7d54;margin:10px 0 5px}
+  .pr-ria{background:#f2f7f0;border-left:4px solid #2f7d54;border-radius:0 8px 8px 0;padding:8px 12px;margin-bottom:2px}
+  .pr-txt{font-size:11.5px;line-height:1.5;color:#22302a;margin:0 0 5px}
+  .pr-pt{display:flex;gap:6px;align-items:flex-start;font-size:10.5px;line-height:1.4;color:#39483f;margin:2px 0}
+  .pr-dot{flex-shrink:0;width:5px;height:5px;border-radius:50%;background:#2f7d54;margin-top:6px}
+  .pr-meta{font-family:'IBM Plex Mono',monospace;font-size:8.5px;color:#7c8a81;margin-top:4px}
+  .pr-preco{display:inline-flex;align-items:baseline;gap:8px;background:#eef3ea;border:1px solid #c5d0ba;border-radius:8px;padding:5px 12px}
+  .pr-preco .v{font-family:'Fraunces',Georgia,serif;font-size:17px;color:#236343}
+  .pr-preco .u{font-size:10px;color:#5d7466}
+  .pr-preco .m{font-family:'IBM Plex Mono',monospace;font-size:9px;color:#7c8a81}
+  .pr-tab{width:100%;border-collapse:collapse;margin:2px 0 4px}
+  .pr-tab th{font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:#5d7466;text-align:left;border-bottom:1.5px solid #b9c7aa;padding:2.5px 6px}
+  .pr-tab td{font-size:10.5px;color:#22302a;border-bottom:1px solid #e3e9dd;padding:3px 6px;vertical-align:middle}
+  .pr-tab thead{display:table-header-group}
+  .pr-tab tr{break-inside:avoid;page-break-inside:avoid}
+  .pr-prog{position:relative;width:74px;height:8px;background:#e3e9dd;border-radius:4px;overflow:hidden;display:inline-block;vertical-align:middle;margin-right:6px}
+  .pr-prog i{position:absolute;left:0;top:0;bottom:0;background:#2f7d54;border-radius:4px}
+  .pr-mun{page-break-inside:avoid;margin-bottom:7px;border:1px solid #dde4d5;border-radius:8px;padding:6px 9px}
+  .pr-mun-h{display:flex;align-items:baseline;gap:8px;font-weight:600;font-size:13px;color:#14241a;margin-bottom:2px}
+  .pr-mun-a{font-weight:400;color:#5d7466;font-size:10px;font-family:'IBM Plex Mono',monospace}
+  .pr-mun-c{font-size:10px;color:#39483f;margin:1px 0 4px}
+  .pr-week{display:flex;gap:4px}
+  .pr-wday{flex:1;text-align:center;background:#f1f5ee;border-radius:6px;padding:4px 2px 5px}
+  .pr-wday .d{font-family:'IBM Plex Mono',monospace;font-size:8px;text-transform:uppercase;letter-spacing:.04em;color:#5d7466}
+  .pr-wday .i{width:19px;height:19px;margin:2px auto 1px}
+  .pr-wday .i svg{width:19px;height:19px}
+  .pr-wday .mx{font-family:'Fraunces',Georgia,serif;font-size:13px;color:#14241a}
+  .pr-wday .mn{font-size:9px;color:#5d7466}
+  .pr-wday .ch{font-family:'IBM Plex Mono',monospace;font-size:8.5px;color:#0b6ea8;margin-top:2px}
+  .pr-mun-x{font-family:'IBM Plex Mono',monospace;font-size:8.5px;color:#7c8a81;margin-top:3px}
+  .pr-foot{border-top:1px solid #c5d0ba;margin-top:9px;padding-top:4px;font-family:'IBM Plex Mono',monospace;font-size:8.5px;color:#7c8a81;line-height:1.4}
+  .pr-esc-data{font-size:11px;color:#39483f;margin:2px 0 8px}
+  .pr-esc-reg{page-break-inside:avoid;margin-top:10px;border-top:1px solid #dde4d5;padding-top:6px}
+  .pr-esc-noia{font-size:11px;color:#7c8a81;font-style:italic;margin-bottom:6px}
+}

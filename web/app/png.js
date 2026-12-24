@@ -1,89 +1,21 @@
-/* Boletim Clima & Colheita — celular: menu inferior + resumo do distrito em PNG.
-   Usado por index.html e colheita.html. Sem dependencias. */
+/* Resumo do distrito em PNG, para encaminhar aos RTVs. O desenho é o mesmo desde 21/12/2026. */
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
-  var PAGINA = 'boletim';            // 'boletim' (index) ou 'satelite' (colheita.html)
-  var estado = { distrito: null, tab: 'clima', visao: null };  // visao: resumo do Brasil aberto ('clima' ou 'colheita')
+  var estado = { distrito: null };
 
   // ---------- icones (traço 2, 24px) ----------
   var I = {
-    inicio: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
-    busca: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
-    clima: '<circle cx="9" cy="9" r="3.4"/><path d="M9 2.5v1.6M3.6 9H2M4.4 4.4l1.1 1.1M13.6 4.4l-1.1 1.1"/><path d="M8 19h9.5a3.5 3.5 0 0 0 .3-7 5 5 0 0 0-9.4 1.3A3 3 0 0 0 8 19z"/>',
-    colheita: '<path d="M12 21V11"/><path d="M12 13c-4 0-6.5-2.5-6.5-6.5 4 0 6.5 2.5 6.5 6.5zM12 11c3.3 0 5.5-2 5.5-5.5-3.3 0-5.5 2-5.5 5.5z"/><path d="M6 21h12"/>',
-    satelite: '<path d="m13.5 6.5 4-4 4 4-4 4zM2.5 17.5l4-4 4 4-4 4z"/><path d="m8.5 11.5 4 4M10.5 9.5l4 4"/><path d="M16 16a3 3 0 0 0 3-3"/><path d="M16 19.5a6.5 6.5 0 0 0 6.5-6.5"/>',
     share: '<path d="M12 3v12"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>',
     x: '<path d="M6 6l12 12M18 6 6 18"/>'
   };
   function ico(k, s) { return '<svg viewBox="0 0 24 24" width="' + (s || 24) + '" height="' + (s || 24) + '" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + I[k] + '</svg>'; }
 
-  // ---------- acoes ----------
-  function noBoletim() { return PAGINA === 'boletim'; }
-  function vaiBoletim(hash, abrir) {
-    if (abrir) { try { sessionStorage.setItem('movel_abrir', abrir); } catch (e) {} }
-    location.href = '/' + (hash || '');
-  }
-  var A = {
-    inicio: function () { if (noBoletim() && window.voltarBrasil) { fechaFolhas(); window.voltarBrasil(); } else vaiBoletim('#/'); },
-    distritos: function () {
-      if (noBoletim() && window.toggleNav) { fechaFolhas(); var s = $('sidebar'); if (s && !s.classList.contains('aberta')) window.toggleNav(); else if (window.fecharNav) window.fecharNav(); sincroniza(); }
-      else vaiBoletim(estado.distrito ? '#/d/' + estado.distrito : '#/', 'distritos');
-    },
-    clima: function () { abaDistrito('clima'); },
-    colheita: function () { abaDistrito('colheita'); },
-    satelite: function () { if (PAGINA === 'satelite') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; } location.href = '/colheita.html' + (estado.distrito ? '#/d/' + estado.distrito : ''); },
-    png: function () { abreExportar(); }
-  };
-  function abaDistrito(tab) {
-    if (!estado.distrito) {   // sem distrito escolhido: resumo do Brasil na aba tocada
-      if (noBoletim() && window.verBrasil) { fechaFolhas(); window.verBrasil(tab); } else vaiBoletim('#/' + tab);
-      return;
-    }
-    if (noBoletim() && window.setTab) { fechaFolhas(); if (window.fecharNav) window.fecharNav(); window.setTab(tab); window.scrollTo(0, 0); }
-    else vaiBoletim('#/d/' + estado.distrito, 'tab:' + tab);
-  }
-
-  // ---------- menu ----------
-  var ITENS = [['inicio', 'Início'], ['distritos', 'Distritos', 'busca'], ['clima', 'Clima'], ['colheita', 'Colheita'], ['satelite', 'Satélite']];
-  function ativo(k) {
-    var aberta = $('sidebar') && $('sidebar').classList.contains('aberta');
-    if (k === 'distritos') return !!aberta;
-    if (aberta) return false;
-    if (PAGINA === 'satelite') return k === 'satelite';
-    var aba = estado.distrito ? estado.tab : estado.visao;
-    if (k === 'inicio') return !estado.distrito && !estado.visao;
-    if (k === 'clima' || k === 'colheita') return aba === k;
-    return false;
-  }
-  function montaMenu() {
-
-    var nav = $('mnav');
-    if (!nav) { nav = document.createElement('nav'); nav.id = 'mnav'; nav.setAttribute('aria-label', 'Menu principal'); document.body.appendChild(nav); }
-    nav.className = 'mnav';
-    var h = '<div class="mnav-bar">';
-    ITENS.forEach(function (it) {
-      var k = it[0], on = ativo(k), icone = it[2] || k;
-      h += '<button type="button" class="mnav-it' + (on ? ' on' : '') + '" data-a="' + k + '"' + (on ? ' aria-current="page"' : '') + '>' + ico(icone, 22) + '<span>' + esc(it[1]) + '</span></button>';
-    });
-    h += '</div>';
-    nav.innerHTML = h;
-  }
-  function sincroniza() { if ($('mnav')) montaMenu(); }
-  function botaoTopo() {
-    if ($('mpng')) return;
-    var alvo = document.querySelector('.head-right > div') || document.querySelector('.head-right');
-    if (!alvo) return;
-    var b = document.createElement('button'); b.type = 'button'; b.id = 'mpng'; b.className = 'theme-btn mpng'; b.setAttribute('data-a', 'png'); b.title = 'Resumo do distrito em PNG';
-    b.innerHTML = ico('share', 16) + '<span>PNG</span>';
-    alvo.insertBefore(b, alvo.firstChild);
-  }
-
   // ---------- folhas (bottom sheets) ----------
   function fundo(on) {
     var f = $('mfundo');
-    if (!f) { f = document.createElement('div'); f.id = 'mfundo'; f.className = 'mfundo'; f.addEventListener('click', function () { fechaFolhas(); if (window.fecharNav) window.fecharNav(); sincroniza(); }); document.body.appendChild(f); }
+    if (!f) { f = document.createElement('div'); f.id = 'mfundo'; f.className = 'mfundo'; f.addEventListener('click', fechaFolhas); document.body.appendChild(f); }
     f.classList.toggle('on', !!on);
   }
   function folha(id, html) {
@@ -93,10 +25,7 @@
     requestAnimationFrame(function () { s.classList.add('on'); fundo(true); });
     return s;
   }
-  function fechaFolhas() {
-    ['mmais', 'mexp'].forEach(function (id) { var s = $(id); if (s) s.classList.remove('on'); });
-    var sb = $('sidebar'); fundo(sb && sb.classList.contains('aberta'));
-  }
+  function fechaFolhas() { var s = $('mexp'); if (s) s.classList.remove('on'); fundo(false); }
 
   // ---------- dados para o PNG ----------
   var cacheJ = {};
@@ -149,9 +78,17 @@
     light: { bg: '#e9eee2', panel: '#ffffff', panel2: '#eef2e8', border: '#d4ddc9', tx: '#13201a', mut: '#39483f', dim: '#53645a', brand: '#2f7d54', brandL: '#236343', amber: '#b3690a', sky: '#0b6ea8', skyBar: '#3a8fc6', max: '#b06b62', min: '#4f897a', track: '#e1e8da' }
   };
   var F = { serif: "Fraunces, Georgia, serif", sans: "'IBM Plex Sans', system-ui, sans-serif", mono: "'IBM Plex Mono', ui-monospace, monospace" };
+  var pedidas = null;   // as letras do PNG e do PDF só são baixadas quando alguém exporta
   function fontes() {
-    if (!document.fonts || !document.fonts.load) return Promise.resolve();
-    return Promise.all(['400 80px Fraunces', '500 80px Fraunces', '400 30px "IBM Plex Sans"', '600 30px "IBM Plex Sans"', '500 24px "IBM Plex Mono"'].map(function (f) { return document.fonts.load(f).catch(function () {}); }));
+    if (pedidas) return pedidas;
+    pedidas = new Promise(function (ok) {
+      var l = document.createElement('link'); l.rel = 'stylesheet'; l.onload = l.onerror = ok; setTimeout(ok, 4000);
+      l.href = 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap'; document.head.appendChild(l);
+    }).then(function () {
+      if (!document.fonts || !document.fonts.load) return;
+      return Promise.all(['400 80px Fraunces', '500 80px Fraunces', '400 30px "IBM Plex Sans"', '600 30px "IBM Plex Sans"', '500 24px "IBM Plex Mono"'].map(function (f) { return document.fonts.load(f).catch(function () {}); }));
+    });
+    return pedidas;
   }
   var ICT = {
     sol: function (c) { return '<circle cx="24" cy="24" r="9" fill="' + c.amber + '"/><g stroke="' + c.amber + '" stroke-width="3" stroke-linecap="round"><path d="M24 4v5M24 39v5M4 24h5M39 24h5M9.9 9.9l3.5 3.5M34.6 34.6l3.5 3.5M9.9 38.1l3.5-3.5M34.6 13.4l3.5-3.5"/></g>'; },
@@ -282,7 +219,6 @@
       return new Promise(function (ok) { cv.toBlob(function (b) { ok({ blob: b, url: URL.createObjectURL(b), D: D, w: L.w, h: H }); }, 'image/png'); });
     });
   }
-  window.MovelPNG = { gera: gera, dados: dadosDistrito, layouts: LAYOUTS };
 
   // ---------- folha de exportação ----------
   var expAtual = null;
@@ -326,35 +262,9 @@
   }
 
   // ---------- eventos ----------
-  document.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-a],[data-fecha]');
-    if (!t) return;
-    if (PAGINA === 'satelite') estado.distrito = leHash();
-    if (t.hasAttribute('data-fecha')) { fechaFolhas(); return; }
-    var a = t.getAttribute('data-a'); if (A[a]) { e.preventDefault(); A[a](); }
-  });
+  document.addEventListener('click', function (e) { if (e.target.closest('[data-fecha]')) fechaFolhas(); });
   document.addEventListener('change', function (e) { if (e.target && e.target.id === 'mexpDist') atualizaExport(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { fechaFolhas(); if (window.fecharNav) { window.fecharNav(); sincroniza(); } } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fechaFolhas(); });
 
-  function leHash() { var m = String(location.hash || '').match(/^#\/d\/([\w-]+)/); return m ? m[1] : null; }
-
-  window.Movel = {
-    init: function (op) {
-      PAGINA = (op && op.pagina) || 'boletim';
-      if (PAGINA === 'satelite') { estado.distrito = leHash(); window.addEventListener('hashchange', function () { estado.distrito = leHash(); sincroniza(); }); }
-      montaMenu(); botaoTopo();
-    },
-    // chamado pelo index.html a cada render
-    rota: function (distrito, tab, visao) {
-      estado.distrito = distrito || null; estado.tab = tab || 'clima'; estado.visao = visao || null;
-      var pend = null; try { pend = sessionStorage.getItem('movel_abrir'); sessionStorage.removeItem('movel_abrir'); } catch (e) {}
-      if (pend === 'distritos' && window.toggleNav) { var s = $('sidebar'); if (s && !s.classList.contains('aberta')) window.toggleNav(); }
-      else if (pend && pend.indexOf('tab:') === 0 && distrito && window.setTab) { setTimeout(function () { window.setTab(pend.slice(4)); }, 0); }
-      var sb = $('sidebar'); fundo(sb && sb.classList.contains('aberta'));
-      sincroniza();
-    },
-    nome: dnome,
-    exportar: function () { abreExportar(); },
-    navMudou: function () { var sb = $('sidebar'); fundo(sb && sb.classList.contains('aberta')); sincroniza(); }
-  };
+  window.PNG = { gera: gera, fontes: fontes, abrir: function (id) { estado.distrito = id || null; abreExportar(); } };
 })();

@@ -307,6 +307,45 @@ def salvar_clima_brasil(distritos):
     })
 
 
+def salvar_clima_municipios(distritos):
+    """clima_municipios.json: 7 dias de cada município em linhas curtas, para o mapa abrir com um arquivo só.
+    municipios: [ibge, nome, uf, posição do distrito, área de soja, dias]; cada dia: [chuva mm, máxima, mínima,
+    chance de chuva %, posição em tempos], na ordem de dias. Sem os 7 dias completos, dias vem null."""
+    tempos, linhas, gerado, vistos = [], [], "", set()
+    lidos, conta = [], {}
+    for k, d in enumerate(distritos):
+        try:
+            with open(os.path.join(OUT_DIR, d["id"], "latest.json"), encoding="utf-8") as fh:
+                p = json.load(fh)
+        except (OSError, ValueError):
+            continue
+        gerado = max(gerado, p.get("gerado_em") or "")
+        for m in p.get("municipios", []):
+            prev = (m.get("clima") or {}).get("previsao_7d") or []
+            lidos.append((k, m, prev))
+            dias = tuple(x.get("data") for x in prev)
+            conta[dias] = conta.get(dias, 0) + (1 if dias else 0)
+    dias = list(max(conta, key=conta.get)) if conta else []
+    for k, m, prev in lidos:
+        chave = str(m.get("ibge"))
+        if chave in vistos:                      # dois municípios estão em dois distritos no cadastro
+            continue
+        vistos.add(chave)
+        serie = None
+        if dias and [x.get("data") for x in prev] == dias:
+            serie = []
+            for x in prev:
+                t = x.get("tempo") or ""
+                if t not in tempos:
+                    tempos.append(t)
+                serie.append([round(x.get("precip_mm") or 0, 1), x.get("tmax"), x.get("tmin"), x.get("prob_chuva"), tempos.index(t)])
+        linhas.append([chave, m.get("nome"), m.get("uf"), k, int(round(m.get("area_soja_ha") or 0)), serie])
+    _gravar_json(os.path.join(OUT_DIR, "clima_municipios.json"), {
+        "gerado_em": gerado or None, "dias": dias, "tempos": tempos,
+        "distritos": [d["id"] for d in distritos], "municipios": linhas,
+    })
+
+
 def selecionar(distritos, arg):
     """Decide quais distritos processar a partir do argumento de linha de comando."""
     if not arg or arg == "todos":
@@ -353,6 +392,10 @@ def main():
         salvar_clima_brasil(catalogo)         # resumo do Brasil; falha aqui não para o boletim
     except Exception as e:
         print("[AVISO] clima_brasil: " + str(e), file=sys.stderr)
+    try:
+        salvar_clima_municipios(catalogo)     # clima do mapa
+    except Exception as e:
+        print("[AVISO] clima_municipios: " + str(e), file=sys.stderr)
     print("[indice] " + str(len(catalogo)) + " distrito(s) catalogado(s)")
     if erros:
         sys.exit(1)

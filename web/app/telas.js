@@ -1,0 +1,207 @@
+// Tela do boletim: o mapa ocupa tudo, as semanas ficam embaixo e a lista sobe num painel. No computador, o painel vira coluna.
+"use strict";
+{
+const CORES = {
+  dark: { fonte: '"Barlow",system-ui,sans-serif', terra: "#15392a", uf: "#26523d", mun: "#3a6b53", dist: "#6f9a83", pe: "#3fa867", perto: "#cfd24c", sai: "#ff7a2b", col: "#efe2bd", pe2: "#2c6a48", perto2: "#6d7a37", sai2: "#9a5a30", col2: "#8f8a72", sem: "#61746a", sel: "#ffffff", texto: "#ffffff", halo: "#0d2419dd", max: "#ffc49c", min: "#a9d4ff", chuva: ["#e2c98a", "#9ccfd0", "#54a9d6", "#2f7fd0", "#8b74e8"] },
+  light: { fonte: '"Barlow",system-ui,sans-serif', terra: "#dfe9dd", uf: "#f6f9f4", mun: "#b3c4b4", dist: "#6c8574", pe: "#3d9556", perto: "#d2bd18", sai: "#e4521b", col: "#bfa673", pe2: "#a6cdb0", perto2: "#e3da93", sai2: "#efb79c", col2: "#d8ccad", sem: "#a3ae9c", sel: "#0f2417", texto: "#0f2417", halo: "#f4f8f2e8", max: "#a83c0c", min: "#0f5296", chuva: ["#d3b45f", "#83c1c3", "#4498c9", "#1f61b0", "#54399f"] },
+};
+const I = (p, t = 20) => `<svg viewBox="0 0 24 24" width="${t}" height="${t}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const NUV = (y, c = "#93a5ad") => `<path d="M7 ${y}h10a3.700 3.700 0 0 0 .3-7.400A5.200 5.200 0 0 0 7.200 ${y - 5.7} 2.900 2.900 0 0 0 7 ${y}z" fill="${c}" stroke="${c}"/>`, GOTA = '<path d="M8.500 17.500 7.500 21M12.500 17.500l-1 3.500M16.500 17.500l-1 3.500" stroke="#3f94e0"/>';
+const IC = { busca: I('<circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/>'), toca: I('<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>'), para: I('<path d="M8 5v14M16 5v14" stroke-width="3.4"/>'), envia: I('<path d="M12 15V4M7.500 8 12 3.500 16.500 8M5 13v6h14v-6"/>', 18), mais: I('<path d="M12 5v14M5 12h14"/>'), menos: I('<path d="M5 12h14"/>') };
+const TEMPO = { sol: I('<circle cx="12" cy="12" r="4.500" fill="#f0a81c" stroke="#f0a81c"/><g stroke="#f0a81c"><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M5 5l1.700 1.700M17.300 17.300 19 19M19 5l-1.700 1.700M6.700 17.300 5 19"/></g>', 26), parcial: I('<circle cx="9" cy="9" r="4" fill="#f0a81c" stroke="#f0a81c"/>' + NUV(19), 26), nuvem: I(NUV(17), 26), neblina: I('<path d="M4 9h16M3 13h18M6 17h12" stroke="#93a5ad"/>', 26), garoa: I(NUV(14) + '<path d="M10 17.500 9 20.500M15 17.500l-1 3" stroke="#3f94e0"/>', 26), chuva: I(NUV(14) + GOTA, 26), trovoada: I(NUV(13, "#7a8b93") + '<path d="m13 14-3 4h3l-1.500 4" stroke="#f0a81c"/>', 26) };
+const NT = { sol: "Sol", parcial: "Sol e nuvens", nuvem: "Nublado", neblina: "Neblina", garoa: "Garoa", chuva: "Chuva", trovoada: "Trovoada" };
+const icT = k => { const t = B.tempos[k]; return `<i class="ict" title="${NT[t] ?? ""}">${TEMPO[t] ?? TEMPO.nuvem}</i>`; };
+
+const S = { cam: "colheita", reg: -1, dis: null, mun: null, t: 0, dia: -1, toc: false, tudo: false };
+let mapa = null, C = null, K = null, tema = "dark"; const extra = {};
+const pc = matchMedia("(min-width:900px)"), calma = matchMedia("(prefers-reduced-motion:reduce)"), R = $("#op");
+
+// ---- recorte atual ----
+const cl = () => S.cam === "clima", gr = () => cl() ? GC.map(g => ({ n: g[1] })) : GR, D = () => S.dis != null ? B.dist[S.dis] : null;
+const doReg = (g, c = cl()) => B.dist.filter(d => c ? d.cl && (g < 0 || d.gc === g) : d.s && (g < 0 || d.g === g));
+const recorte = () => D() ? [D()] : doReg(S.reg);
+const nomeRec = () => D() ? D().n : S.reg >= 0 ? gr()[S.reg].n : cl() ? "Brasil" : "Todas as regionais";
+const FX7 = [5, 20, 50, 100], FX1 = [1, 5, 15, 30], cChuva = (v, sem) => { const i = (sem ? FX7 : FX1).findIndex(x => v < x); return C.chuva[i < 0 ? 4 : i]; };
+const estado = () => { const c = cl(), { reg, dis } = S; return { clima: c, reg, dis, mun: S.mun, t: S.t, dia: S.dia, hj: B.hj, perto: reg >= 0 || dis != null, corChuva: cChuva, dentro: m => dis != null ? m.d === dis : reg < 0 || (c ? B.dist[m.d].gc === reg : B.dist[m.d].s && B.dist[m.d].g === reg),
+  rotulo: c ? `Mapa do clima, ${nomeRec()}: chuva em cor e temperatura junto do nome` : `Mapa da colheita, ${nomeRec()}, semana de ${faixa(Math.min(N() - 1, Math.floor(S.t)))}` }; };
+const alvoMapa = () => { const f = D() ? D().mun.filter(m => m.a > 0 && m.b) : doReg(S.reg).flatMap(d => d.mun).filter(m => m.a > (cl() ? 3000 : 1500)); return f.length ? f : B.mun.filter(m => m.a > 3000); };
+const soma = m => m.cl ? m.cl.reduce((s, x) => s + x[0], 0) : 0, comSoja = ds => ds.flatMap(d => d.mun).filter(m => m.cl && m.a > 0);
+const pesa = (ds, f) => { const v = ds.filter(d => d.cl), A = v.reduce((s, d) => s + d.a, 0) || 1; return v.reduce((s, d) => s + f(d) * d.a, 0) / A; };
+const ordIni = (a, b) => (a.ini ?? "9") < (b.ini ?? "9") ? -1 : 1, porNome = (a, b) => a.n.localeCompare(b.n, "pt");
+const semD = s => { const [y, m, d] = s.split("-").map(Number); return SEMANA[new Date(y, m - 1, d).getDay()]; }, diaN = i => B.temHoje && i === B.hj ? "hoje" : semD(B.dias[i]);
+
+function vai(m, rota = true) {
+  if (m.cam === "colheita" && !B.sat) { location.reload(); return; }
+  const antes = [S.cam, S.reg, S.dis], cam = S.cam; Object.assign(S, m);
+  if (m.cam && m.cam !== cam && !("reg" in m)) { S.dia = -1; S.reg = D() ? (cl() ? D().gc : D().s ? D().g : -1) : cl() ? [0, 1, 4][antes[1]] ?? -1 : { 0: 0, 1: 1, 4: 2 }[antes[1]] ?? -1; }
+  if (m.dis !== undefined && m.dis !== antes[2]) S.tudo = false;
+  const mudou = antes.join() !== [S.cam, S.reg, S.dis].join(); pinta(mudou); if (mudou && rota) grava();
+}
+const irDis = (i, mun = null) => { const d = B.dist[i]; vai({ dis: i, mun, reg: cl() ? d.gc : d.s ? d.g : -1 }); };
+function tocaMapa(m) {
+  if (!m) { if (S.mun != null) vai({ mun: null }); return; } const d = B.dist[m.d];
+  if (S.dis === d.i) { vai({ mun: S.mun === m.i ? null : m.i }); if (S.mun != null) { if (!pc.matches && $(".folha").dataset.h === "0") folha(1); $(".det")?.previousElementSibling.scrollIntoView({ block: "nearest" }); } return; }
+  if (S.reg < 0 && !D() && (cl() || d.s)) return vai({ reg: cl() ? d.gc : d.g, mun: null });
+  irDis(d.i);
+}
+
+// ---- endereços: #/colheita, #/colheita/cero, #/clima/d/<id>. Os antigos (#/d/<id>, #/r/<regional>) continuam valendo ----
+const RC = ["cero", "goias", "rs"], RK = () => GC.map(g => g[0].toLowerCase() + "_soja");
+const rotaAtual = () => "#/" + S.cam + (D() ? "/d/" + D().id : S.reg >= 0 ? "/" + (cl() ? RK() : RC)[S.reg] : "");
+function grava() { const h = rotaAtual(); document.title = (D() || S.reg >= 0 ? nomeRec() + ", " : "") + (cl() ? "clima" : "colheita") + " - Boletim agro"; if (location.hash !== h) try { history.pushState(null, "", h); } catch { } }
+function leRota() {
+  const p = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean), o = { cam: "colheita", reg: -1, dis: null, mun: null }; let v = p;
+  if (p[0] === "clima" || p[0] === "colheita") { o.cam = p[0]; v = p.slice(1); } else if (p.length) o.cam = "clima";
+  if (!B.sat) o.cam = "clima";
+  const k = v[0] === "d" || v[0] === "r" ? v[1] : v[0], d = k && B.dist.find(x => x.id === k);
+  if (d) { o.dis = d.i; o.reg = o.cam === "clima" ? d.gc : d.s ? d.g : -1; } else if (k) { const n = RK().indexOf(k), c = RC.indexOf(k); o.reg = o.cam === "clima" ? n : c >= 0 ? c : { 0: 0, 1: 1, 4: 2 }[n] ?? -1; }
+  return o;
+}
+
+// ---- peças ----
+const fReg = () => `<div class="reg" role="group" aria-label="Regional"><button data-reg="-1" aria-pressed="${S.reg < 0}">Todas</button>${gr().map((g, i) => `<button data-reg="${i}" aria-pressed="${S.reg === i}">${g.n}<small>${doReg(i).length}</small></button>`).join("")}</div>`;
+const fDis = () => `<div class="dis" role="group" aria-label="Distrito">${doReg(S.reg).sort(cl() ? porNome : ordIni).map(d => `<button data-dis="${d.i}" aria-pressed="${S.dis === d.i}">${esc(d.n)}</button>`).join("")}</div>`;
+const seg = () => `<div class="seg" role="group" aria-label="O que o mapa mostra"><button data-cam="colheita" aria-pressed="${!cl()}">Colheita</button><button data-cam="clima" aria-pressed="${cl()}">Clima</button></div>`;
+const legenda = () => { if (cl()) { const f = S.dia < 0 ? FX7 : FX1; return `<div class="leg faixas"><b>Chuva ${S.dia < 0 ? "em 7 dias" : diaN(S.dia)}, mm <span class="tmp">Temperatura <em class="tmx">máx.</em> <em class="tmn">mín.</em></span></b><p>${C.chuva.map((c, i) => `<i style="background:${c}"></i>`).join("")}</p><p class="cortes">${f.map((v, i) => `<u style="left:${20 * (i + 1)}%">${v}</u>`).join("")}</p></div>`; }
+  return `<div class="leg"><span><i style="background:${C.pe}"></i>em pé</span><span><i style="background:${C.perto}"></i>em 4 semanas</span><span><i style="background:${C.sai}"></i>sai na semana</span><span><i style="background:${C.col}"></i>colhido</span>${S.reg < 0 && !D() ? `<span><i class="mi" style="background:${C.pe2}"></i>sem satélite</span>` : ""}</div>`; };
+function tempo(k) {
+  if (cl()) {                                                                                                                              // temperatura e chuva juntas, dia a dia; tocar num dia muda o mapa
+    const ds = recorte(), v = B.dias.map((_, i) => [0, 1, 2].map(j => pesa(ds, d => d.cl[i][j]))), topo = Math.max(8, ...v.map(x => x[0])), i = S.dia < 0 ? B.hj : S.dia, x = v[i], ch = v.reduce((s, z) => s + z[0], 0);
+    const cond = j => { const n = {}; ds.forEach(d => d.cl && (n[d.cl[j][4]] = (n[d.cl[j][4]] ?? 0) + d.a)); return +(Object.entries(n).sort((a, b) => b[1] - a[1])[0]?.[0] ?? 0); };
+    return `<div class="tempo"><div class="tx"><button class="play tot" data-dia="-1" aria-pressed="${S.dia < 0}">7 dias</button><p><b>${S.dia < 0 ? nf(ch) : nf(x[0], x[0] < 10 ? 1 : 0)} mm</b><span>${S.dia < 0 ? `de ${dm(B.dias[0])} a ${dm(B.dias.at(-1))}` : `${diaN(i)}, ${dm(B.dias[i])}`}</span></p><p class="dir"><b><em class="tmx">${nf(x[1])}°</em> <em class="tmn">${nf(x[2])}°</em></b><span>máx. e mín. ${S.dia < 0 ? diaN(i) : "do dia"}</span></p></div>
+    <div class="dias">${v.map((z, j) => `<button data-dia="${j}" aria-pressed="${S.dia === j}" aria-label="${diaN(j)}, ${dm(B.dias[j])}: máxima ${nf(z[1])} graus, mínima ${nf(z[2])} graus, ${nf(z[0], 1)} milímetros"><span>${diaN(j)}</span>${icT(cond(j))}<b class="tmx">${nf(z[1])}°</b><b class="tmn">${nf(z[2])}°</b><u><i style="height:${Math.max(6, 100 * z[0] / topo)}%;background:${cChuva(z[0], false)}"></i></u><small>${nf(z[0], z[0] < 10 ? 1 : 0)} mm</small></button>`).join("")}</div></div>`; }
+  const t = Math.max(...k.ha) || 1, ms = []; B.sem.slice(0, -1).forEach((s, i) => { const m = +s.slice(5, 7); if (ms.at(-1)?.[1] !== m) ms.push([i, m]); });
+  return `<div class="tempo"><div class="tx"><button class="play" data-play aria-label="Tocar a safra">${IC.toca}</button><p><b data-v="ha"></b><span data-v="fx"></span></p><p class="dir"><b data-v="pc"></b><span>colhido</span></p></div>
+  <div class="barras" role="slider" tabindex="0" aria-label="Semana" aria-valuemin="0" aria-valuemax="${N() - 1}" aria-valuenow="0">${k.ha.map(x => `<i style="--v:${(100 * x / t).toFixed(1)}%"></i>`).join("")}<u></u></div><div class="meses">${ms.map(([i, m], j) => i || (ms[1]?.[0] ?? 9) > 2 ? `<span style="left:${100 * i / N()}%">${MES[m - 1]}</span>` : "").join("")}</div></div>`;
+}
+const cel = (a, b, c = "") => `<div><dt>${a}</dt><dd>${b}</dd>${c && `<dd class="on">${c}</dd>`}</div>`;
+function nums(k) {
+  if (cl()) { const ds = recorte(), m = comSoja(ds); if (!m.length) return ""; const h = B.hj, q = m.reduce((a, b) => b.cl[h][1] > a.cl[h][1] ? b : a), f = m.reduce((a, b) => b.cl[h][2] < a.cl[h][2] ? b : a), l = ds.length > 1 ? ds.map(d => [d.n, d.ch7]) : m.map(x => [x.n, soma(x)]); l.sort((a, b) => b[1] - a[1]); const w = B.temHoje ? "hoje" : diaN(h), u = l.at(-1), on = x => esc(x.n) + ", " + x.uf;
+    return `<dl class="nums">${cel("Maior máxima " + w, `<em class="tmx">${nf(q.cl[h][1])}°</em>`, on(q))}${cel("Menor mínima " + w, `<em class="tmn">${nf(f.cl[h][2])}°</em>`, on(f))}${cel("Mais chuva em 7 dias", nf(l[0][1]) + " mm", esc(l[0][0]))}${cel("Menos chuva", nf(u[1]) + " mm", esc(u[0]))}</dl>`; }
+  const l = doReg(S.reg).sort(ordIni)[0];
+  return `<dl class="nums">${cel("Colhido até " + dm(B.img), pct(k.c[B.H]), D() ? "" : ha(k.a * k.c[B.H] / 100))}${cel("Sai em 7 dias", ha(k.ha[B.H]), D() ? "" : "até " + dm(B.sem[B.H + 1]))}${D() ? cel("Começa (5%)", dm(k.ini)) : cel("Primeiro a começar", dm(l.ini), esc(l.n))}${cel("Metade colhida", dm(k.met), D() ? "" : "pela área")}</dl>`;
+}
+const corSem = (d, i) => { const a = d.c[i], r = d.c[i + 1] - a; return a >= 95 ? C.col : r >= 11 ? C.sai : r >= 6 ? (tema === "dark" ? "#f09a3a" : "#dd7f1c") : r >= 1.2 ? C.perto : a >= 80 ? C.col : C.pe; };
+const fita = d => `<span class="fita" style="background:linear-gradient(90deg,${d.c.slice(0, -1).map((_, i) => `${corSem(d, i)} ${(100 * i / N()).toFixed(2)}% ${(100 * (i + 1) / N()).toFixed(2)}%`).join(",")})"></span>`;
+const prova = d => d.s && !d.p ? '<em class="prova">em prova</em>' : "", temp = z => `<span class="tt"><em class="tmx">${nf(z[1])}°</em> <em class="tmn">${nf(z[2])}°</em></span>`;
+function lista() {
+  if (cl()) { const l = doReg(S.reg).sort((a, b) => b.ch7 - a.ch7), t = l[0]?.ch7 || 1; return `<h2>Clima por distrito</h2><div class="lista cli"><div class="lin cab"><span>Distrito</span><span>${B.temHoje ? "Hoje" : diaN(B.hj)}</span><span>Chuva em 7 dias</span><span></span></div>${l.map(d => `<button data-dis="${d.i}" class="lin"><b>${esc(d.n)}</b>${temp(d.cl[B.hj])}<span class="bar"><i style="width:${100 * d.ch7 / t}%;background:${cChuva(d.ch7, true)}"></i></span><span>${nf(d.ch7)} mm</span></button>`).join("")}</div>`; }
+  return `<h2>Quando a soja sai, por distrito</h2><div class="lista"><div class="lin cab"><span>Distrito</span><span>${MES[+B.sem[0].slice(5, 7) - 1]} a ${MES[+B.sem.at(-1).slice(5, 7) - 1]}</span><span>Metade</span></div>${doReg(S.reg).sort(ordIni).map(d => `<button data-dis="${d.i}" class="lin"><b>${esc(d.n)}${prova(d)}</b>${fita(d)}<span>${dm(d.m)}</span></button>`).join("")}</div>`;
+}
+const fila = (v, prob) => `<div class="c7">${v.map((x, i) => `<div><span>${diaN(i)}</span>${icT(x[4])}<b class="tmx">${nf(x[1])}°</b><b class="tmn">${nf(x[2])}°</b><small>${x[0] < .5 ? "0 mm" : nf(x[0]) + " mm"}</small>${prob ? `<small class="pb">${x[3] == null ? "–" : Math.round(x[3]) + "%"}</small>` : ""}</div>`).join("")}</div>`;
+const CONF = { alta: "alta", media: "média", baixa: "baixa", sem: "sem leitura" };
+function detMun(m, d) {
+  let h = ""; if (d.s) h += m.c && m.ha ? `<p>Já saíram <b>${ha(m.ha[0])}</b> e saem mais <b>${ha(m.ha[1] - m.ha[0])}</b> em 7 dias. Começa em <b>${dm(m.ini)}</b> e chega à metade em <b>${dm(m.met)}</b>.</p><p>Última imagem limpa: ${dm(m.ult)}. Confiança ${CONF[m.conf] ?? "–"}${m.nota ? ", " + esc(m.nota) : ""}.</p>` : "<p>Sem leitura de satélite neste município.</p>";
+  return `<div class="det">${m.cl ? fila(m.cl, true) + `<p class="pe">A última linha é a chance de chuva.</p>` : "<p>Sem previsão do tempo agora.</p>"}${h}</div>`;
+}
+function munis(d) {
+  const c = cl() || !d.s, v = d.mun.filter(m => m.a > 0).sort(c ? (a, b) => soma(b) - soma(a) : (a, b) => (a.met ?? "9") < (b.met ?? "9") ? -1 : a.met === b.met ? b.a - a.a : 1); if (!v.length) return "";
+  let L = S.tudo ? v : v.slice(0, 6); const s = v.find(m => m.i === S.mun); if (s && !L.includes(s)) L = [...L, s];
+  return `<h2>${v.length} ${v.length > 1 ? "municípios" : "município"} com soja</h2><div class="lista mu"><div class="lin cab"><span>Município</span><span>Área</span><span>${c ? (B.temHoje ? "Hoje" : diaN(B.hj)) : "Colhido"}</span><span>${c ? "7 dias" : "Metade"}</span></div>${L.map(m => `<button data-mun="${m.i}" class="lin" aria-expanded="${S.mun === m.i}"><b>${esc(m.n)}</b><span>${ha(m.a)}</span>${c ? (m.cl ? temp(m.cl[B.hj]) : "<span>–</span>") : `<span>${m.c ? pct(m.c[B.H]) : "sem leitura"}</span>`}<span>${c ? nf(soma(m)) + " mm" : dm(m.met)}</span></button>${S.mun === m.i ? detMun(m, d) : ""}`).join("")}</div>${v.length > L.length ? `<button class="mais" data-tudo>Ver os ${v.length} municípios</button>` : ""}`;
+}
+const aviso = d => !d.s ? '<p class="aviso">Sem leitura de satélite neste distrito. As cores do mapa seguem o calendário oficial das últimas safras.</p>' : !d.p ? '<p class="aviso">Leitura em prova: neste distrito o satélite ainda não venceu o calendário da Emater.</p>' : "";
+function alertas(d) { const u = d ? d.uf.split(", ") : null, v = B.avisos.filter(a => !u || a.ufs.some(x => u.includes(x))); return v.length ? v.slice(0, 6).map(a => `<p class="aviso al"><b>${esc(a.evento)}</b>${a.severidade ? ", " + esc(a.severidade) : ""}. ${esc(a.ufs.join(", "))}. Fonte: INMET.</p>`).join("") : `<p class="aviso">Nenhum alerta do INMET ativo ${d ? "em " + esc(d.uf) : "nos estados do boletim"}.</p>`; }
+// previsão da safra: faixa, ponto previsto e traço da média das 5 últimas
+const reg90 = v => Math.max(0, Math.min(100, v / 90 * 100)), regua = p => `<span class="regua" role="img" aria-label="${nf(p.sc_ha, 1)} sacas, entre ${p.de} e ${p.ate}"><i style="left:${reg90(p.de)}%;width:${reg90(p.ate) - reg90(p.de)}%"></i>${p.media5 != null ? `<u style="left:${reg90(p.media5)}%"></u>` : ""}<b style="left:${reg90(p.sc_ha)}%"></b></span>`;
+const linP = (p, n, at) => `<${at ? "button" : "div"} class="lin" ${at}><b>${esc(n)}</b>${regua(p)}<span>${nf(p.sc_ha, 1)}</span></${at ? "button" : "div"}>`;
+function previsao(d) {
+  const P = B.prev; if (!P) return ""; const tx = p => `<p class="prod"><b class="g">${nf(p.sc_ha, 1)} sc/ha</b> previstas, entre ${p.de} e ${p.ate}. Média das 5 últimas safras: ${nf(p.media5, 1)}. São ${nf(p.producao_t / 1e6, 1)} mi t em ${ha(p.area_ha)}.</p>`, hist = '<p class="pe">No RS, TO, PA e RO o número junta o clima desta safra com o histórico do IBGE. No RS a margem é larga: trate como indicação.</p>', pe = `<p class="pe">Clima até ${dm(P.clima_ate)}, calculada em ${dm(P.atualizado_em)}. Na régua: faixa, previsto (ponto) e média (traço).</p>`;
+  if (d) { const p = d.prev; return p ? `<h2>Previsão da safra ${esc(P.safra)}</h2>${tx(p)}<div class="soreg">${regua(p)}</div>${p.conta === "com_historico" ? hist : ""}${pe}` : ""; }
+  const l = S.reg < 0 ? P.regionais : doReg(S.reg).map(d => d.prev).filter(Boolean).sort((a, b) => b.sc_ha - a.sc_ha), rr = S.reg < 0 ? P.brasil : cl() ? P.regionais.find(r => r.nome === GC[S.reg][0] + " SOJA") : S.reg === 1 ? null : P.regionais.find(r => r.nome === (S.reg ? "RS SOJA" : "CERO SOJA"));
+  return `<h2>Previsão da safra ${esc(P.safra)}${S.reg < 0 ? ", Brasil" : ""}</h2>${rr ? tx(rr) : ""}<div class="lista"><div class="lin cab"><span>${S.reg < 0 ? "Regional" : "Distrito"}</span><span></span><span>sc/ha</span></div>${l.map(p => S.reg < 0 ? linP(p, GC.find(g => g[0] + " SOJA" === p.nome)?.[1] ?? p.nome, "") : linP(p, B.dist.find(d => d.id === p.id).n, `data-dis="${B.dist.findIndex(d => d.id === p.id)}"`)).join("")}</div>${l.some(p => p.conta === "com_historico") ? hist : ""}${pe}`;
+}
+function fontes() {
+  const m = B.sat?.metodo, e = B.dist.filter(d => d.s && !d.p).map(d => d.n);
+  return `<details><summary>De onde vêm os dados</summary><p><b>Clima:</b> NASA GEOS FP, previsão experimental por município, atualizada em ${esc(new Date(B.gerado).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }))}. No nome do distrito, a temperatura é a média dos municípios. Alertas do INMET.</p>${m ? `<p><b>Colheita:</b> ${esc(m.resumo)} ${esc(B.sat.fonte)}, imagens até ${dm(B.img)}. Não substitui o dado oficial.</p><p><b>Teste:</b> ${esc(m.teste)}</p><p><b>Limites:</b> dessecada e colhida ficam iguais na imagem. No MS e em Goiás ainda há só uma safra de comparação com dado oficial, e a do MS foi usada no ajuste.${e.length ? ` No RS, a leitura ainda não venceu o calendário da Emater em ${esc(e.slice(0, -1).join(", ") + (e.length > 1 ? " e " : "") + e.at(-1))}.` : ""}</p>` : ""}</details>`;
+}
+const acoes = () => { const d = D(), r = d ? (d.s ? d.g : -1) : cl() ? ({ 0: 0, 1: 1, 4: 2 })[S.reg] ?? -1 : S.reg; return `<div class="acoes"><button data-pdf>Imprimir ou PDF</button><a href="reporte.html${r >= 0 ? "#" + ["cero", "go", "rs"][r] : ""}">Reporte 3D</a>${B.sat ? '<a href="data/satelite/colheita_distritos.xlsx" download>Planilha</a><button data-csv>CSV</button>' : ""}<button data-tema>Tema ${tema === "dark" ? "claro" : "escuro"}</button></div>`; };
+function frase() {
+  const k = K, l = doReg(S.reg).sort(cl() ? (a, b) => b.ch7 - a.ch7 : ordIni), d = D(); if (cl()) return d ? `${nf(d.ch7)} mm em 7 dias, com ${nf(d.cl[B.hj][1])}° de máxima e ${nf(d.cl[B.hj][2])}° de mínima ${B.temHoje ? "hoje" : diaN(B.hj)}.` : l.length ? `Chove mais em ${esc(l[0].n)}, com ${nf(l[0].ch7)} mm em 7 dias.` : "";
+  if (d) return d.s ? `Começa em ${dm(k.ini)} e chega à metade em ${dm(k.met)}.` : esc(d.reg.replace(/ SOJA$/, "")) + ", " + esc(d.uf); return S.reg < 0 ? `A colheita começa por ${esc(l[0].n)}, em ${dm(l[0].ini)}.` : `Começa por ${esc(l[0].n)}, em ${dm(l[0].ini)}.`;
+}
+function corpo() {
+  const d = D(); if (d) return (cl() ? alertas(d) : aviso(d)) + (d.s || cl() ? nums(K) : "") + (cl() || !d.cl ? "" : `<h2>Clima em 7 dias</h2>${fila(d.cl)}`) + '<div data-p="extra"></div>' + munis(d) + previsao(d) + acoes() + fontes();
+  return (cl() ? alertas(null) : "") + nums(K) + (cl() ? "" : `<p class="pe">Satélite em ${doReg(S.reg).length} distritos. Os outros aparecem apagados no mapa, pelo calendário oficial.</p>`.replace(/^.*$/s, S.reg < 0 ? "$&" : "")) + '<div data-p="extra"></div>' + lista() + previsao(null) + acoes() + fontes();
+}
+// preço, resumo do analista e dado oficial do distrito: só aparecem quando estão em dia
+function htmlIA(r) { return Imprime.resumoValido(r) ? `<h2>Resumo do analista, gerado por IA</h2><p>${esc(r.texto)}</p>${r.pontos?.length ? `<ul>${r.pontos.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}` : ""; }
+async function carregaExtra() {
+  const d = D(), k = d ? d.id : "_" + (S.reg < 0 ? "nacional" : (cl() ? RK() : ["cero_soja", "cerl_soja", "rs_soja"])[S.reg]);
+  if (!extra[k]) extra[k] = d ? Promise.all([pega(`data/out/${d.id}/latest.json`).catch(() => null), pega(`data/out/${d.id}/resumo.json`).catch(() => null)]) : pega(`data/out/_escopos/${k.slice(1)}.json`).catch(() => null).then(r => [null, r]);
+  const [j, r] = await extra[k], e = $('[data-p="extra"]', R); if (!e || d !== D()) return; let h = htmlIA(r); const p = j?.preco, o = j?.colheita?.itens ?? [];
+  if (d && !cl() && Imprime.precoValido(p)) h += `<h2>Preço da saca</h2><p class="prod"><b class="g">R$ ${nf(p.valor, 2)}</b> em ${esc(p.uf)}, ${dm(p.data)}. ${esc(p.fonte)}</p>`;
+  if (d && !cl() && Imprime.emSafra(o)) h += `<h2>Dado oficial</h2><div class="lista mu"><div class="lin cab"><span>Região</span><span>Plantado</span><span>Colhido</span><span>Média 5 anos</span></div>${o.map(x => `<div class="lin"><b>${esc(x.regiao ?? x.uf)}</b><span>${pct(x.pct_plantado)}</span><span>${pct(x.pct_colhido)}</span><span>${x.vs_media5anos == null ? "–" : (x.vs_media5anos > 0 ? "+" : "") + nf(x.vs_media5anos, 1) + " p.p."}</span></div>`).join("")}</div><p class="pe">${esc(j.colheita.fonte)}, ${dm(j.colheita.data_referencia)}.</p>`;
+  if (e.innerHTML !== h) e.innerHTML = h;
+}
+
+// ---- desenho ----
+function pinta(enquadra) {
+  K = conta(!cl() && D() && !D().c ? [] : recorte().filter(d => d.c)); const E = document.documentElement; R.dataset.cam = S.cam;
+  const p = { seg: seg(), reg: fReg(), dis: fDis(), leg: legenda(), tempo: tempo(K), cab: `<h1>${esc(nomeRec())}</h1><p class="sub">${frase()}</p>`, corpo: corpo() }, rol = $$(".dis,.reg", R).map(e => e.scrollLeft), y = $(".corpo").scrollTop;
+  for (const [n, h] of Object.entries(p)) { const e = $(`[data-p="${n}"]`, R); if (e._h !== h) { const a = $("details", e)?.open; e.innerHTML = h; e._h = h; if (a) $("details", e).open = true; } }
+  $(".corpo").scrollTop = enquadra ? 0 : y;
+  $$(".dis,.reg", R).forEach((e, i) => { e.scrollLeft = enquadra ? 0 : rol[i] ?? 0; const a = $('[aria-pressed="true"]', e); if (a && (a.offsetLeft < e.scrollLeft || a.offsetLeft + a.offsetWidth > e.scrollLeft + e.clientWidth)) e.scrollLeft = a.offsetLeft - e.clientWidth / 2 + a.offsetWidth / 2; });
+  const tp = $(".topo", R); R.style.setProperty("--topo", tp.offsetTop + tp.offsetHeight + "px");
+  if (enquadra) mapa.enquadra(alvoMapa()); else mapa.pinta(true); vivo(); carregaExtra();
+}
+function vivo() {                                                                                                                          // só o que muda com o tempo
+  if (cl()) return; const i = Math.max(0, Math.min(N() - 1, Math.floor(S.t + 1e-6))), p = (n, v) => { const e = $(`[data-v="${n}"]`, R); if (e && e.textContent !== v) e.textContent = v; };
+  p("ha", ha(K.ha[i])); p("fx", (i < B.H ? "saíram de " : "saem de ") + faixa(i) + (K.t[i] ? ", " + ton(K.t[i]) : "")); p("pc", pct(em(K.c, S.t)));
+  const b = $(".barras", R); if (b) { if (b.dataset.i !== String(i)) { b.dataset.i = i; [...b.children].forEach((e, j) => e.className = j === i ? "on" : j < i ? "foi" : ""); b.setAttribute("aria-valuenow", i); b.setAttribute("aria-valuetext", "semana de " + faixa(i)); } b.style.setProperty("--x", 100 * (S.t + .5 * !S.toc) / N() + "%"); }
+  const pl = $("[data-play]", R); if (pl && pl._t !== S.toc) { pl._t = S.toc; pl.innerHTML = S.toc ? IC.para : IC.toca; pl.setAttribute("aria-label", S.toc ? "Parar" : "Tocar a safra"); }
+}
+// um quadro por dia de safra, 12 por segundo; para em segundo plano
+let ult = 0;
+function anda(ts) { if (!S.toc) return; requestAnimationFrame(anda); if (ts - ult < 82 || document.hidden) return; ult = ts; S.t = Math.min(N() - 1, S.t + (calma.matches ? 1 : 1 / 7)); if (calma.matches) ult += 500; if (S.t >= N() - 1) S.toc = false; mapa.pinta(); vivo(); }
+function toca(l = !S.toc) { S.toc = l; if (l) { if (S.t >= N() - 1.01) S.t = B.H; requestAnimationFrame(anda); } else S.t = Math.floor(S.t); mapa.pinta(); vivo(); }
+function poeTema(t) { tema = t; C = CORES[t]; document.documentElement.dataset.theme = t; $('meta[name="theme-color"]').content = t === "dark" ? "#0d2419" : "#ffffff"; try { localStorage.setItem("tema_obs", t); } catch { } if (mapa) { mapa.o.cor = C; pinta(true); } }
+
+// ---- toques ----
+const folha = h => { const f = $(".folha"); f.dataset.h = h; f.style.height = ""; }, arr = { m: false };
+document.addEventListener("click", e => {
+  const b = e.target.closest("button,a"); if (!b || !mapa) return; const d = b.dataset;
+  if (d.reg != null) vai({ reg: +d.reg, dis: null, mun: null }); else if (d.dis != null) { const i = +d.dis; if (S.dis === i) vai({ dis: null, mun: null }); else irDis(i); }
+  else if (d.mun != null) vai({ mun: S.mun === +d.mun ? null : +d.mun }); else if (d.cam) { if (d.cam !== S.cam) { S.toc = false; vai({ cam: d.cam, mun: null }); } } else if (d.dia != null) vai({ dia: +d.dia }); else if ("play" in d) toca(); else if ("tudo" in d) vai({ tudo: true });
+  else if (d.z) mapa.zoom(+d.z, pc.matches ? mapa.w * .6 : mapa.w / 2, pc.matches ? mapa.h / 2 : mapa.h * .42); else if ("busca" in d) { $("#busca").showModal(); $("#q").value = ""; acha(""); $("#q").focus(); }
+  else if ("png" in d) PNG.abrir(D()?.id); else if ("tema" in d) poeTema(tema === "dark" ? "light" : "dark"); else if ("csv" in d) csv(); else if ("pdf" in d) pdf(); else if (d.sel) selPDF(d.sel); else if ("gera" in d) geraPDF(); else if ("fechar" in d) b.closest("dialog").close();
+  else if (b.classList.contains("pega") && !arr.m) folha((+$(".folha").dataset.h + 1) % 3);
+});
+document.addEventListener("pointerdown", e => {
+  const b = e.target.closest(".barras"); if (b) { S.toc = false; const Q = b.getBoundingClientRect(), v = x => { S.t = Math.max(0, Math.min(N() - 1, Math.floor((x - Q.left) / Q.width * N()))); mapa.pinta(); vivo(); }; v(e.clientX); const mv = x => v(x.clientX), up = () => { removeEventListener("pointermove", mv); removeEventListener("pointerup", up); removeEventListener("pointercancel", up); }; addEventListener("pointermove", mv); addEventListener("pointerup", up); addEventListener("pointercancel", up); return; }
+  const p = e.target.closest(".pega"); if (p) { const f = $(".folha"), y0 = e.clientY, h0 = f.offsetHeight; arr.m = false; f.style.transition = "none"; const mv = x => { if (Math.abs(x.clientY - y0) > 6) arr.m = true; f.style.height = Math.max(120, Math.min(innerHeight - 60, h0 + y0 - x.clientY)) + "px"; }, up = x => { removeEventListener("pointermove", mv); removeEventListener("pointerup", up); removeEventListener("pointercancel", up); f.style.transition = ""; if (arr.m) { const r = f.offsetHeight / innerHeight, d = y0 - x.clientY, a = +f.dataset.h; folha(d > 40 ? (r > .68 ? 2 : Math.max(1, a)) : d < -40 ? (r < .45 ? 0 : Math.min(1, a)) : a); setTimeout(() => arr.m = false, 60); } else f.style.height = ""; }; addEventListener("pointermove", mv); addEventListener("pointerup", up); addEventListener("pointercancel", up); }
+});
+document.addEventListener("keydown", e => { if (e.target.closest?.(".barras")) { const p = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (p) { e.preventDefault(); S.toc = false; S.t = Math.max(0, Math.min(N() - 1, Math.round(S.t) + p)); mapa.pinta(); vivo(); } } });
+function acha(q) { q = sem1(q.trim()); const r = [], ini = s => sem1(s).startsWith(q); if (q) { const f = l => l.filter(x => sem1(x.n).includes(q)).sort((a, b) => ini(b.n) - ini(a.n) || b.a - a.a); f(B.dist).slice(0, 6).forEach(d => r.push(`<button data-ir="${d.i}"><b>${esc(d.n)}</b><span>distrito, ${d.s ? GR[d.g].n : GC[d.gc][1]}</span></button>`)); f(B.mun.filter(m => m.a > 0)).slice(0, 10).forEach(m => r.push(`<button data-ir="${m.d}" data-m="${m.i}"><b>${esc(m.n)}, ${m.uf}</b><span>município, ${esc(B.dist[m.d].n)}</span></button>`)); }
+  $("#res").innerHTML = r.join("") || `<p>${q ? "Nada com esse nome." : "Digite um distrito ou um município."}</p>`; }
+$("#q").addEventListener("input", e => acha(e.target.value)); $("#busca").addEventListener("click", e => { const b = e.target.closest("[data-ir]"); if (b) { $("#busca").close(); irDis(+b.dataset.ir, b.dataset.m ? +b.dataset.m : null); if (S.mun != null && !pc.matches) folha(1); } });
+$$("dialog").forEach(x => x.addEventListener("click", e => { if (e.target === x) x.close(); }));
+
+// ---- CSV e PDF ----
+function csv() {
+  const cols = [["Distrito", m => B.dist[m.d].n], ["Município", m => m.n], ["UF", m => m.uf], ["Área de soja (ha)", m => m.a], ["% colhido", m => m.c?.[B.H]], ["Colhido (ha)", m => m.ha?.[0]], ["% colhido em 7 dias", m => m.c?.[B.H + 1]], ["Colhido em 7 dias (ha)", m => m.ha?.[1]], ["Início (5%)", m => m.ini], ["Metade", m => m.met], ["Última imagem", m => m.ult], ["Confiança", m => CONF[m.conf]]], c = v => v == null ? "" : typeof v === "number" ? String(v).replace(".", ",") : '"' + String(v).replace(/"/g, '""') + '"';
+  const ds = D() ? [D()] : cl() ? B.dist.filter(d => d.s) : recorte(), txt = "\ufeff" + [cols.map(x => x[0]).join(";"), ...ds.flatMap(d => d.mun).filter(m => m.conf).map(m => cols.map(x => c(x[1](m))).join(";"))].join("\r\n"), a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([txt], { type: "text/csv;charset=utf-8" })); a.download = `colheita_satelite_${D()?.id ?? (S.reg >= 0 && !cl() ? RC[S.reg] : "todos")}_${B.img}.csv`; document.body.append(a); a.click(); a.remove();
+}
+let jPDF = null;
+async function pdf() {
+  const d = D(); if (!d) {                                                                                                                       // regional ou Brasil: a mesma lista da tela, com clima, colheita e previsão
+    const l = doReg(S.reg).sort(cl() ? (a, b) => b.ch7 - a.ch7 : ordIni), tr = (v, t) => `<tr>${v.map(x => `<${t}>${x}</${t}>`).join("")}</tr>`;
+    const tab = `<div class="pr-sec">${esc(nomeRec())}, por distrito</div><table class="pr-tab"><thead>${tr(["Distrito", "Máx. e mín. " + (B.temHoje ? "hoje" : diaN(B.hj)), "Chuva em 7 dias", "Colhido", "Sai em 7 dias", "Começa", "Metade", "Previsão, sc/ha"], "th")}</thead><tbody>${l.map(d => tr([esc(d.n) + (d.s && !d.p ? " (em prova)" : ""), d.cl ? `${nf(d.cl[B.hj][1])}° e ${nf(d.cl[B.hj][2])}°` : "–", d.cl ? nf(d.ch7) + " mm" : "–", d.s ? pct(d.c[B.H]) : "–", d.h ? ha(d.h[1] - d.h[0]) : "–", d.s ? dm(d.ini) : "–", d.s ? dm(d.m) : "–", d.sc ? nf(d.sc, 1) : "–"], "td")).join("")}</tbody></table>`;
+    Imprime.escopo(B.idx, S.reg < 0 ? null : (cl() ? GC[S.reg][0] : ["CERO", "CERL", "RS"][S.reg]) + " SOJA", tab); return; }
+  const [j, r] = await (extra[d.id] ?? Promise.resolve([null, null])); if (!j) return; jPDF = [j, r]; $("#pdfn").textContent = "PDF de " + d.n; listaPDF(); $("#pdf").showModal();
+}
+function listaPDF() { const j = jPDF[0], s = Imprime.selecao(j), v = j.municipios.filter(m => m.clima); $("#pdfl").innerHTML = v.map(m => `<button data-sel="${esc(m.id)}" aria-pressed="${!!s[m.id]}">${esc(cap(m.nome))}</button>`).join(""); $("#pdfc").textContent = `${v.filter(m => s[m.id]).length} de ${v.length} municípios`; }
+function selPDF(k) { const s = Imprime.selecao(jPDF[0]); if (k === "todos" || k === "nenhum") for (const x in s) s[x] = k === "todos"; else s[k] = !s[k]; Imprime.salva(jPDF[0].distrito.id); listaPDF(); }
+function geraPDF() { $("#pdf").close(); Imprime.distrito(...jPDF); }
+
+// ---- começo ----
+try { tema = localStorage.getItem("tema_obs") === "light" ? "light" : "dark"; } catch { }
+poeTema(tema);
+R.innerHTML = `<div class="mp"></div><div class="topo"><div class="l1"><img src="favicon.svg" alt="" width="30" height="30"><strong class="marca">Boletim agro</strong><div data-p="seg"></div><button class="ico png" data-png aria-label="Resumo do distrito em PNG">${IC.envia}PNG</button><button class="ico" data-busca aria-label="Buscar distrito ou município">${IC.busca}</button></div><div data-p="reg"></div><div data-p="dis"></div></div><div class="zz"><button class="ico" data-z="1.500" aria-label="Aproximar">${IC.mais}</button><button class="ico" data-z=".667" aria-label="Afastar">${IC.menos}</button></div><div class="legf" data-p="leg"></div><div class="folha" data-h="0"><button class="pega" aria-label="Abrir ou fechar o painel"><i></i></button><div data-p="tempo"></div><div class="corpo"><div data-p="cab"></div><div data-p="corpo"></div></div></div><p id="espera">Carregando o mapa…</p>`;
+const margem = () => pc.matches ? [30, 90, cl() ? 318 : 230, 440] : [$(".topo").offsetHeight + 10, 12, parseFloat(getComputedStyle($(".legf")).bottom) + $(".legf").offsetHeight + 10, 12];
+carrega().then(() => {
+  Object.assign(S, leRota(), { t: B.H }); mapa = new Mapa($(".mp"), { cor: C, estado, toca: tocaMapa, livre: true, margem }); $("#espera").remove(); pinta(true); document.fonts?.ready.then(() => mapa.v && mapa.monta());
+  addEventListener("popstate", () => { S.toc = false; vai({ ...leRota(), dia: -1 }, false); document.title = (D() || S.reg >= 0 ? nomeRec() + ", " : "") + S.cam + " - Boletim agro"; });
+}).catch(e => { console.error(e); $("#espera").innerHTML = 'Não consegui carregar os dados. <button onclick="location.reload()">Tentar de novo</button>'; });
+window.Boletim = { S, vai, irDis, toca, get mapa() { return mapa; } };
+}
