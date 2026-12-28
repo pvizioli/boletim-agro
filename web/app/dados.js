@@ -10,11 +10,11 @@ async function carrega() {
   const tenta = u => pega(u).catch(e => { console.warn(u, e.message); return null; });
   const [malha, idx, cm, brasil, sat, prev, cal, hi] = await Promise.all([pega("data/malha.json"), pega("data/out/index.json"), pega("data/out/clima_municipios.json"), tenta("data/out/clima_brasil.json"), tenta("data/satelite/colheita.json"), tenta("api/previsao").then(p => p?.regionais && p.distritos ? p : null), tenta("data/calendario.json"), tenta("data/satelite/historico/index.json")]);
   // semanas já vistas entram antes de hoje, uma por semana, como no reporte
-  let sem = sat?.datas_curva ?? [], hs = [];
+  let sem = sat?.datas_curva ?? [], hs = [], ant = [];
   if (sat) {
-    const ini = sat.safra.slice(0, 4) + "-12-01", hd = []; let prox = Date.parse(sat.data_imagens);
-    for (const d of (hi?.datas ?? []).filter(d => d >= ini && d < sat.data_imagens).sort().reverse()) if (prox - Date.parse(d) >= 5 * 864e5) { hd.unshift(d); prox = Date.parse(d); }
-    hs = (await Promise.all(hd.map(d => tenta("data/satelite/historico/" + d + ".json").then(j => j && { d, j })))).filter(Boolean); sem = hs.map(h => h.d).concat(sem);
+    ant = (await Promise.all((hi?.datas ?? []).filter(d => d >= sat.safra.slice(0, 4) + "-09-01" && d < sat.data_imagens).sort().map(d => tenta("data/satelite/historico/" + d + ".json").then(j => j && { d, j })))).filter(Boolean);
+    let prox = Date.parse(sat.data_imagens); for (const h of ant.slice().reverse()) if (h.d >= sat.safra.slice(0, 4) + "-12-01" && prox - Date.parse(h.d) >= 5 * 864e5) { hs.unshift(h); prox = Date.parse(h.d); }
+    sem = hs.map(h => h.d).concat(sem);
   } else if (cal) sem = Array.from({ length: 24 }, (_, i) => new Date(Date.parse(cal.inicio) + i * 7 * 864e5).toISOString().slice(0, 10));
   const H = hs.length, antes = (k, id) => { let u = 0; return hs.map(h => u = h.j[k]?.[id] ?? u); };                                       // semana sem leitura repete a anterior
   const curva = (x, k, id) => { if (!x?.curva || x.pct_colhido == null) return null; const c = x.curva.map(v => v ?? 0); c[0] = x.pct_colhido; c[1] = x.pct_7d; return antes(k, id).map(v => Math.min(v, c[0])).concat(c); };
@@ -35,5 +35,5 @@ async function carrega() {
     d.ch7 = d.cl ? d.cl.reduce((s, x) => s + x[0], 0) : 0;
   }
   const hj = cm.dias.indexOf(hojeISO());
-  abre({ dist, mun, sem, H, dias: cm.dias, tempos: cm.tempos, hj: Math.max(0, hj), temHoje: hj >= 0, img: sat?.data_imagens, sat, prev, idx, avisos: brasil?.avisos ?? [], gerado: cm.gerado_em }, malha);
+  abre({ dist, mun, sem, H, ant, dias: cm.dias, tempos: cm.tempos, hj: Math.max(0, hj), temHoje: hj >= 0, img: sat?.data_imagens, sat, prev, idx, avisos: brasil?.avisos ?? [], gerado: cm.gerado_em }, malha);
 }

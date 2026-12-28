@@ -36,13 +36,13 @@ function pontos(arcos, r) { const o = []; for (const a of r) { const p = arcos[a
 const N = () => B.sem.length - 1;
 const em = (c, t) => { if (t <= 0) return c[0]; const i = Math.floor(t), n = c.length - 1; return i >= n ? c[n] : c[i] + (c[i + 1] - c[i]) * (t - i); };
 const lidos = g => B.dist.filter(d => d.s && (g < 0 || d.g === g));
+const quando = (c, ds, q) => { const i = c.findIndex(v => v >= q); if (i < 1) return i ? null : ds[0]; const a = Date.parse(ds[i - 1]), b = Date.parse(ds[i]); return new Date(Math.ceil((a + (b - a) * (q - c[i - 1]) / (c[i] - c[i - 1])) / 864e5) * 864e5).toISOString().slice(0, 10); };   // dia em que a curva passa de q%
 function conta(ds) {
   const A = ds.reduce((s, d) => s + d.a, 0) || 1, c = B.sem.map((_, k) => ds.reduce((s, d) => s + d.c[k] * d.a, 0) / A);
   const ha = Array.from({ length: N() }, (_, k) => ds.reduce((s, d) => s + d.a * (d.c[k + 1] - d.c[k]) / 100, 0)), t = Array.from({ length: N() }, (_, k) => ds.reduce((s, d) => s + d.a * d.sc * .06 * (d.c[k + 1] - d.c[k]) / 100, 0));
   if (ds.every(d => d.h)) ha[B.H] = ds.reduce((s, d) => s + d.h[1] - d.h[0], 0);
-  const quando = q => { const i = c.findIndex(v => v >= q); if (i < 1) return i ? null : B.sem[0]; const a = Date.parse(B.sem[i - 1]), b = Date.parse(B.sem[i]); return new Date(Math.ceil((a + (b - a) * (q - c[i - 1]) / (c[i] - c[i - 1])) / 864e5) * 864e5).toISOString().slice(0, 10); };
   const um = ds.length === 1 ? ds[0] : null;
-  return { a: A, c, ha, t, ini: um?.ini ?? quando(5), met: um?.m ?? quando(50), pico: ha.indexOf(Math.max(...ha)) };
+  return { a: A, c, ha, t, ini: um?.ini ?? quando(c, B.sem, 5), met: um?.m ?? quando(c, B.sem, 50), pico: ha.indexOf(Math.max(...ha)) };
 }
 const faixa = k => { const a = B.sem[k], b = B.sem[Math.min(N(), k + 1)]; return (a.slice(5, 7) === b.slice(5, 7) ? +a.slice(8) : dm(a)) + " a " + dm(b); };
 

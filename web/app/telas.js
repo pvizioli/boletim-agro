@@ -72,7 +72,7 @@ function tempo(k) {
     <div class="dias">${v.map((z, j) => `<button data-dia="${j}" aria-pressed="${S.dia === j}" aria-label="${diaN(j)}, ${dm(B.dias[j])}: máxima ${nf(z[1])} graus, mínima ${nf(z[2])} graus, ${nf(z[0], 1)} milímetros"><span>${diaN(j)}</span>${icT(cond(j))}<b class="tmx">${nf(z[1])}°</b><b class="tmn">${nf(z[2])}°</b><u><i style="height:${Math.max(6, 100 * z[0] / topo)}%;background:${cChuva(z[0], false)}"></i></u><small>${nf(z[0], z[0] < 10 ? 1 : 0)} mm</small></button>`).join("")}</div></div>`; }
   const t = Math.max(...k.ha) || 1, ms = []; B.sem.slice(0, -1).forEach((s, i) => { const m = +s.slice(5, 7); if (ms.at(-1)?.[1] !== m) ms.push([i, m]); });
   return `<div class="tempo"><div class="tx"><button class="play" data-play aria-label="Tocar a safra">${IC.toca}</button><p><b data-v="ha"></b><span data-v="fx"></span></p><p class="dir"><b data-v="pc"></b><span>colhido</span></p></div>
-  <div class="barras" role="slider" tabindex="0" aria-label="Semana" aria-valuemin="0" aria-valuemax="${N() - 1}" aria-valuenow="0">${k.ha.map(x => `<i style="--v:${(100 * x / t).toFixed(1)}%"></i>`).join("")}<u></u></div><div class="meses">${ms.map(([i, m], j) => i || (ms[1]?.[0] ?? 9) > 2 ? `<span style="left:${100 * i / N()}%">${MES[m - 1]}</span>` : "").join("")}</div></div>`;
+  <div class="barras" role="slider" tabindex="0" aria-label="Semana" aria-valuemin="0" aria-valuemax="${N() - 1}" aria-valuenow="0">${Mudou.barras(k, recorte())}${k.ha.map(x => `<i style="--v:${(100 * x / t).toFixed(1)}%"></i>`).join("")}<u></u></div><div class="meses">${ms.map(([i, m], j) => i || (ms[1]?.[0] ?? 9) > 2 ? `<span style="left:${100 * i / N()}%">${MES[m - 1]}</span>` : "").join("")}</div></div>`;
 }
 const cel = (a, b, c = "") => `<div><dt>${a}</dt><dd>${b}</dd>${c && `<dd class="on">${c}</dd>`}</div>`;
 function nums(k) {
@@ -86,7 +86,7 @@ const fita = d => `<span class="fita" style="background:linear-gradient(90deg,${
 const prova = d => d.s && !d.p ? '<em class="prova">em prova</em>' : "", temp = z => `<span class="tt"><em class="tmx">${nf(z[1])}°</em> <em class="tmn">${nf(z[2])}°</em></span>`;
 function lista() {
   if (cl()) { const l = doReg(S.reg).sort((a, b) => b.ch7 - a.ch7), t = l[0]?.ch7 || 1; return `<h2>Clima por distrito</h2><div class="lista cli"><div class="lin cab"><span>Distrito</span><span>${B.temHoje ? "Hoje" : diaN(B.hj)}</span><span>Chuva em 7 dias</span><span></span></div>${l.map(d => `<button data-dis="${d.i}" class="lin"><b>${esc(d.n)}</b>${temp(d.cl[B.hj])}<span class="bar"><i style="width:${100 * d.ch7 / t}%;background:${cChuva(d.ch7, true)}"></i></span><span>${nf(d.ch7)} mm</span></button>`).join("")}</div>`; }
-  return `<h2>Quando a soja sai, por distrito</h2><div class="lista"><div class="lin cab"><span>Distrito</span><span>${MES[+B.sem[0].slice(5, 7) - 1]} a ${MES[+B.sem.at(-1).slice(5, 7) - 1]}</span><span>Metade</span></div>${doReg(S.reg).sort(ordIni).map(d => `<button data-dis="${d.i}" class="lin"><b>${esc(d.n)}${prova(d)}</b>${fita(d)}<span>${dm(d.m)}</span></button>`).join("")}</div>`;
+  return `<h2>Quando a soja sai, por distrito</h2><div class="lista col"><div class="lin cab"><span>Distrito</span><span>${MES[+B.sem[0].slice(5, 7) - 1]} a ${MES[+B.sem.at(-1).slice(5, 7) - 1]}</span><span>Metade</span></div>${doReg(S.reg).sort(ordIni).map(d => `<button data-dis="${d.i}" class="lin"><b>${esc(d.n)}${prova(d)}</b>${fita(d)}<span>${dm(d.m)}${Mudou.selo([d])}</span></button>`).join("")}</div>`;
 }
 const fila = (v, prob) => `<div class="c7">${v.map((x, i) => `<div><span>${diaN(i)}</span>${icT(x[4])}<b class="tmx">${nf(x[1])}°</b><b class="tmn">${nf(x[2])}°</b><small>${x[0] < .5 ? "0 mm" : nf(x[0]) + " mm"}</small>${prob ? `<small class="pb">${x[3] == null ? "–" : Math.round(x[3]) + "%"}</small>` : ""}</div>`).join("")}</div>`;
 const CONF = { alta: "alta", media: "média", baixa: "baixa", sem: "sem leitura" };
@@ -112,16 +112,16 @@ function previsao(d) {
 }
 function fontes() {
   const m = B.sat?.metodo, e = B.dist.filter(d => d.s && !d.p).map(d => d.n);
-  return `<details><summary>De onde vêm os dados</summary><p><b>Clima:</b> NASA GEOS FP, previsão experimental por município, atualizada em ${esc(new Date(B.gerado).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }))}. No nome do distrito, a temperatura é a média dos municípios. Alertas do INMET.</p>${m ? `<p><b>Colheita:</b> ${esc(m.resumo)} ${esc(B.sat.fonte)}, imagens até ${dm(B.img)}. Não substitui o dado oficial.</p><p><b>Teste:</b> ${esc(m.teste)}</p><p><b>Limites:</b> dessecada e colhida ficam iguais na imagem. No MS e em Goiás ainda há só uma safra de comparação com dado oficial, e a do MS foi usada no ajuste.${e.length ? ` No RS, a leitura ainda não venceu o calendário da Emater em ${esc(e.slice(0, -1).join(", ") + (e.length > 1 ? " e " : "") + e.at(-1))}.` : ""}</p>` : ""}</details>`;
+  return `<details><summary>De onde vêm os dados</summary><p><b>Clima:</b> NASA GEOS FP, previsão experimental por município, atualizada em ${esc(new Date(B.gerado).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }))}. No nome do distrito, a temperatura é a média dos municípios. Alertas do INMET.</p>${m ? `<p><b>Colheita:</b> ${esc(m.resumo)} ${esc(B.sat.fonte)}, imagens até ${dm(B.img)}. Não substitui o dado oficial.</p><p><b>Teste:</b> ${esc(m.teste)}</p>${Mudou.regra()}<p><b>Limites:</b> dessecada e colhida ficam iguais na imagem. No MS e em Goiás ainda há só uma safra de comparação com dado oficial, e a do MS foi usada no ajuste.${e.length ? ` No RS, a leitura ainda não venceu o calendário da Emater em ${esc(e.slice(0, -1).join(", ") + (e.length > 1 ? " e " : "") + e.at(-1))}.` : ""}</p>` : ""}</details>`;
 }
 const acoes = () => { const d = D(), r = d ? (d.s ? d.g : -1) : rs() ? Resumo.para("colheita", S.reg) : cl() ? ({ 0: 0, 1: 1, 4: 2 })[S.reg] ?? -1 : S.reg; return `<div class="acoes"><button data-exporta>PNG ou PDF</button><a href="reporte.html${r >= 0 ? "#" + ["cero", "go", "rs"][r] : ""}">Reporte 3D</a>${B.sat ? '<a href="data/satelite/colheita_distritos.xlsx" download>Planilha</a><button data-csv>CSV</button>' : ""}<button data-tema>Tema ${tema === "dark" ? "claro" : "escuro"}</button></div>`; };
 function frase() {
   const k = K, l = doReg(S.reg).sort(cl() ? (a, b) => b.ch7 - a.ch7 : ordIni), d = D(); if (cl()) return d ? `${nf(d.ch7)} mm em 7 dias, com ${nf(d.cl[B.hj][1])}° de máxima e ${nf(d.cl[B.hj][2])}° de mínima ${B.temHoje ? "hoje" : diaN(B.hj)}.` : l.length ? `Chove mais em ${esc(l[0].n)}, com ${nf(l[0].ch7)} mm em 7 dias.` : "";
-  if (d) return d.s ? `Começa em ${dm(k.ini)} e chega à metade em ${dm(k.met)}.` : esc(d.reg.replace(/ SOJA$/, "")) + ", " + esc(d.uf); return S.reg < 0 ? `A colheita começa por ${esc(l[0].n)}, em ${dm(l[0].ini)}.` : `Começa por ${esc(l[0].n)}, em ${dm(l[0].ini)}.`;
+  if (d) return d.s ? Mudou.curta([d]) || `Começa em ${dm(k.ini)} e chega à metade em ${dm(k.met)}.` : esc(d.reg.replace(/ SOJA$/, "")) + ", " + esc(d.uf); return `${S.reg < 0 ? "A colheita começa" : "Começa"} por ${esc(l[0].n)}, em ${dm(l[0].ini)}. ${Mudou.conta(l)}`;
 }
 function corpo() {
-  const d = D(); if (d) return (cl() ? alertas(d) : aviso(d)) + (d.s || cl() ? nums(K) : "") + (cl() || !d.cl ? "" : `<h2>Clima em 7 dias</h2>${fila(d.cl)}`) + '<div data-p="extra"></div>' + munis(d) + previsao(d) + acoes() + fontes();
-  return (cl() ? alertas(null) : "") + nums(K) + (cl() ? "" : `<p class="pe">Satélite em ${doReg(S.reg).length} distritos. Os outros aparecem apagados no mapa, pelo calendário oficial.</p>`.replace(/^.*$/s, S.reg < 0 ? "$&" : "")) + '<div data-p="extra"></div>' + lista() + previsao(null) + acoes() + fontes();
+  const d = D(); if (d) return (cl() ? alertas(d) : aviso(d)) + (d.s || cl() ? nums(K) : "") + (d.s && !cl() ? Mudou.html(K, [d]) : "") + (cl() || !d.cl ? "" : `<h2>Clima em 7 dias</h2>${fila(d.cl)}`) + '<div data-p="extra"></div>' + munis(d) + previsao(d) + acoes() + fontes();
+  return (cl() ? alertas(null) : "") + nums(K) + (cl() ? "" : `<p class="pe">Satélite em ${doReg(S.reg).length} distritos. Os outros aparecem apagados no mapa, pelo calendário oficial.</p>`.replace(/^.*$/s, S.reg < 0 ? "$&" : "") + Mudou.html(K, doReg(S.reg))) + '<div data-p="extra"></div>' + lista() + previsao(null) + acoes() + fontes();
 }
 // preço, resumo do analista e dado oficial do distrito: só aparecem quando estão em dia
 const novo = (s, dias) => (Date.now() - Date.parse(s ?? "")) / 864e5 <= dias;
@@ -159,7 +159,7 @@ function pinta(enquadra) {
 function vivo() {                                                                                                                          // só o que muda com o tempo
   if (cl() || rs()) return; const i = Math.max(0, Math.min(N() - 1, Math.floor(S.t + 1e-6))), p = (n, v) => { const e = $(`[data-v="${n}"]`, R); if (e && e.textContent !== v) e.textContent = v; };
   p("ha", ha(K.ha[i])); p("fx", (i < B.H ? "saíram de " : "saem de ") + faixa(i) + (K.t[i] ? ", " + ton(K.t[i]) : "")); p("pc", pct(em(K.c, S.t)));
-  const b = $(".barras", R); if (b) { if (b.dataset.i !== String(i)) { b.dataset.i = i; [...b.children].forEach((e, j) => e.className = j === i ? "on" : j < i ? "foi" : ""); b.setAttribute("aria-valuenow", i); b.setAttribute("aria-valuetext", "semana de " + faixa(i)); } b.style.setProperty("--x", 100 * (S.t + .5 * !S.toc) / N() + "%"); }
+  const b = $(".barras", R); if (b) { if (b.dataset.i !== String(i)) { b.dataset.i = i; $$(":scope>i", b).forEach((e, j) => e.className = j === i ? "on" : j < i ? "foi" : ""); b.setAttribute("aria-valuenow", i); b.setAttribute("aria-valuetext", "semana de " + faixa(i)); } b.style.setProperty("--x", 100 * (S.t + .5 * !S.toc) / N() + "%"); }
   const pl = $("[data-play]", R); if (pl && pl._t !== S.toc) { pl._t = S.toc; pl.innerHTML = S.toc ? IC.para : IC.toca; pl.setAttribute("aria-label", S.toc ? "Parar" : "Tocar a safra"); }
 }
 // um quadro por dia de safra, 12 por segundo; para em segundo plano
@@ -188,6 +188,8 @@ function acha(q) { q = sem1(q.trim()); const r = [], ini = s => sem1(s).startsWi
   $("#res").innerHTML = r.join("") || `<p>${q ? "Nada com esse nome." : "Digite um distrito ou um município."}</p>`; }
 $("#q").addEventListener("input", e => acha(e.target.value)); $("#busca").addEventListener("click", e => { const b = e.target.closest("[data-ir]"); if (b) { $("#busca").close(); if (rs()) { const x = B.dist[+b.dataset.ir]; S.cam = x.s ? "colheita" : "clima"; } irDis(+b.dataset.ir, b.dataset.m ? +b.dataset.m : null); if (S.mun != null && !pc.matches) folha(1); } });
 $$("dialog").forEach(x => x.addEventListener("click", e => { if (e.target === x) x.close(); }));
+
+document.addEventListener("change", e => { if (e.target.matches("[data-antes]")) { Mudou.usa(e.target.value); pinta(false); $("[data-antes]", R)?.focus(); } });
 
 // ---- CSV ----
 function csv() {

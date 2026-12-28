@@ -1,0 +1,14 @@
+/* O que mudou na previsão: linha cheia é a leitura nova, pontilhada é a anterior. */
+:root{--adi:#ff9a5c;--atr:#c9b3ff;--nova:#ff7a2b;--velha:#cfdcd3}
+:root[data-theme=light]{--adi:#b53a0a;--atr:#6338b8;--nova:#e4521b;--velha:#5d6f63}
+.mv{font-weight:700}.mv.adiantou{color:var(--adi)}.mv.atrasou{color:var(--atr)}
+.lin .mv,.cx .mv,.kpi .mv{display:block;font-size:13px;line-height:1.2;white-space:nowrap}
+.lista.col .lin{grid-template-columns:minmax(0,112px) minmax(0,1fr) 92px}
+.mud p{margin-top:4px}.lgm{display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px;margin-top:10px;font-size:14px}.lgm :is(span,label){display:inline-flex;align-items:center;gap:7px}
+.lgm select{font:inherit;font-weight:600;color:var(--ink);background:color-mix(in srgb,var(--ink) 11%,transparent);border:0;border-radius:10px;min-height:44px;padding:0 8px;width:92px}.lgm .lg{width:176px}.lgm option{color:#0f2417;background:#fff}
+.ch,.tr{flex:none;width:22px;height:0;border-top:3px solid var(--nova)}.tr{border-top:2px dashed var(--velha)}
+.cv{display:block;width:100%;height:auto;margin-top:6px;touch-action:pan-y;cursor:crosshair;overflow:visible}.cv text{font-size:12px;fill:var(--mut)}
+.cv path{fill:none}.cv .gr{stroke:var(--li);stroke-width:1}.cv .nova{stroke:var(--nova);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.cv .velha{stroke:var(--velha);stroke-width:2;stroke-dasharray:5 4}.cv .mira{stroke:var(--ink);stroke-width:1}
+.cv circle{stroke:var(--bg);stroke-width:2}.pn{fill:var(--nova)}.pv{fill:var(--velha)}
+.barras{isolation:isolate}.barras .ant{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible}.ant path{fill:none;stroke:var(--velha);stroke-width:1.5;stroke-dasharray:4 3;vector-effect:non-scaling-stroke}
+.la{position:absolute;left:0;top:-4px;display:flex;align-items:center;gap:6px;font-size:13px;line-height:1.2;color:var(--mut);pointer-events:none}.la.dir{left:auto;right:0}.barras .la .tr{flex:none;width:16px;height:0;border-radius:0;background:none}
