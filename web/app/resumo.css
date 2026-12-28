@@ -1,0 +1,30 @@
+/* Aba Resumo: um card de vidro sobre o mapa parado e as regionais em linhas. */
+.rs{display:none;position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--bg)}
+#op[data-cam=resumo] .rs{display:block}#op[data-cam=resumo] :is(.mp,.zz,.legf,.folha,[data-p=dis]){display:none}
+.rs h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.015em}.rs h2{margin-top:26px}.rs .sub{margin-top:4px;max-width:70ch}.rs .pe{max-width:80ch}
+.palco{position:relative;padding:290px 8px 0;background:var(--mar)}.palco canvas{position:absolute;inset:0;width:100%;height:100%}
+.palco::after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.hc{position:relative;z-index:1;border-radius:22px;padding:16px 16px 14px}
+.blocos{display:grid;gap:22px;margin-top:14px}
+.tt2{font-size:15px;font-weight:600;color:var(--mut);margin-bottom:6px}
+.kpi{display:flex;flex-wrap:wrap;gap:4px 26px;align-items:flex-end;line-height:1.2}.kpi b{display:block;font-size:26px;letter-spacing:-.015em;font-variant-numeric:tabular-nums}.kpi .g{font-size:44px;line-height:1}.kpi span{font-size:14px;color:var(--mut)}
+.pg{height:14px;border-radius:7px;overflow:hidden;display:flex;gap:2px;margin-top:12px}.pg i{height:100%;min-width:2px}
+.s7{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:12px;text-align:center;font-size:14px}.s7 div{display:flex;flex-direction:column;align-items:center;line-height:1.25}.s7 span{color:var(--mut)}.s7 .hj{color:var(--ink);font-weight:700}.s7 b{font-size:16px}.s7 b.tmn{font-weight:500}.s7 svg{display:block;margin:1px 0}.s7 u{width:72%;height:30px;display:flex;align-items:flex-end;margin-top:3px}.s7 u i{width:100%;border-radius:3px 3px 0 0}.s7 small{font-size:13px;font-weight:600;white-space:nowrap}
+.cp{max-width:1200px;margin:0 auto;padding:0 16px calc(28px + env(safe-area-inset-bottom))}
+.legr{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13px}.legr span{display:inline-flex;align-items:center;gap:6px}.legr i{width:11px;height:11px;border-radius:50%}
+.pl>button{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;padding:14px 0;border-bottom:1px solid var(--li);width:100%}
+.nm{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:18px;font-weight:700;line-height:1.2}.nm small{font-size:14px;font-weight:500;color:var(--mut);white-space:nowrap}.dn{color:var(--lk)}.nm .prova{display:inline;white-space:nowrap}
+.cx{font-size:14px;line-height:1.3;color:var(--mut)}.cx>*{display:block}.cx>b{font-size:21px;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em}.cx em{font-weight:600}
+.cx .b7{display:flex;align-items:flex-end;gap:2px;height:26px;margin:5px 0}.b7 i{flex:1;border-radius:2px 2px 0 0;min-height:2px}.cx .pg{display:flex;height:10px;margin:13px 0}
+@media(hover:hover){.pl>button:hover{background:var(--sup)}}
+.ico.png{width:44px;justify-content:center;padding:0}.ico.png span{display:none}
+@media(max-width:430px){.l1 img{display:none}}
+@media(min-width:900px){
+ #op[data-cam=resumo] .topo{inset:12px 0 auto;width:min(1200px,100% - 32px);margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 14px;border-radius:20px}
+ #op[data-cam=resumo] .topo :is(.l1,.reg){padding:0}#op[data-cam=resumo] .topo .l1{display:contents}#op[data-cam=resumo] .topo [data-p=seg]{margin:0}#op[data-cam=resumo] .topo [data-p=reg]{order:1;margin-right:auto}#op[data-cam=resumo] .topo .ico{order:2}#op[data-cam=resumo] .reg{flex-wrap:nowrap}
+ #op[data-cam=resumo] .ico.png{width:auto;padding:0 13px 0 11px}#op[data-cam=resumo] .ico.png span{display:inline}
+ .palco{padding:104px 0 28px;min-height:560px}.hc{width:min(620px,100% - 32px);margin-left:max(16px,calc(50% - 600px));padding:22px 24px}.blocos{gap:18px}
+ .pl>button{grid-template-columns:210px 1fr 1fr;gap:0 40px;align-items:center;padding:12px 8px;margin:0 -8px;width:calc(100% + 16px)}.nm{grid-column:1;flex-direction:column;gap:2px;justify-content:center}
+ .cx{display:grid;grid-template-columns:78px minmax(0,1fr) 150px;gap:0 16px;align-items:center;font-size:15px}.cx.so{display:block}.cx .b7{height:34px;margin:0}.cx .pg{margin:0}
+}
+@media(min-width:900px) and (max-width:1120px){#op[data-cam=resumo] .ico.png{width:44px;padding:0}#op[data-cam=resumo] .ico.png span,#op[data-cam=resumo] .l1 img{display:none}#op[data-cam=resumo] .topo{gap:8px}#op[data-cam=resumo] .reg button{padding:0 9px}}

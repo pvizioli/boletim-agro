@@ -1,0 +1,19 @@
+/* Vidro fosco nos cards que ficam sobre o mapa. Vem depois de estilo.css e resumo.css. */
+:root{--vd:#0f2b1ea8;--vb:#ffffff30;--vt:#ffffff2e;--shadow:#0007}
+:root[data-theme=light]{--vd:#ffffffb0;--vb:#ffffffd9;--vt:#fff;--shadow:#0f241730}
+:is(.topo,.folha,.zz .ico,dialog,.legf .leg,.hc){background:linear-gradient(150deg,var(--vb),transparent 32%,transparent 72%,color-mix(in srgb,var(--vb) 55%,transparent)),var(--vd);-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);border:1px solid var(--vb);box-shadow:inset 0 1px 0 var(--vt),0 10px 34px var(--shadow)}
+.topo{inset:calc(6px + env(safe-area-inset-top)) 8px auto;padding:8px 0;border-radius:20px;overflow:hidden}
+.topo .l1,.topo :is(.reg,.dis){padding-left:8px;padding-right:8px}
+.folha{left:8px;right:8px;border-bottom:0;padding:0 10px}
+.corpo{margin:0 -10px;padding-left:12px;padding-right:12px}
+.legf .leg{display:inline-flex;padding:6px 11px;border-radius:12px;text-shadow:none}.legf .faixas{display:block}
+:is(.seg,.ico,.play.tot[aria-pressed=false],.acoes a,.acoes button,.aviso:not(.al),.det){background:color-mix(in srgb,var(--ink) 11%,transparent)}
+dialog{--vd:#0f2b1edb}:root[data-theme=light] dialog{--vd:#ffffffe0}
+@media(min-width:900px){
+ #op:not([data-cam=resumo]) .topo{inset:16px auto auto 16px;border-radius:18px 18px 0 0;border-bottom:0}
+ .folha{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+ :is([data-p=tempo],.corpo){background:linear-gradient(150deg,var(--vb),transparent 32%,transparent 72%,color-mix(in srgb,var(--vb) 55%,transparent)),var(--vd);-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);border:1px solid var(--vb);box-shadow:inset 0 1px 0 var(--vt),0 10px 34px var(--shadow)}
+ .corpo{margin:0;border-top:1px solid var(--li);padding:4px 16px 18px}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:is(.topo,.folha,.zz .ico,dialog,.legf .leg,.hc,[data-p=tempo],.corpo){background:var(--bg)}}
+@media(prefers-reduced-transparency:reduce){:is(.topo,.folha,.zz .ico,dialog,.legf .leg,.hc,[data-p=tempo],.corpo){background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}}
