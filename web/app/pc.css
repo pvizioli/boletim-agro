@@ -5,6 +5,9 @@ body{font-family:"Geist","Barlow",system-ui,sans-serif;font-size:15px}
 /* vidro fosco: sem brilho nos cantos */
 :is(.topo,.folha,.hc,.cp,.zz .ico,.legf .leg,.tema,.amp){background:var(--vd);-webkit-backdrop-filter:blur(22px) saturate(1.15);backdrop-filter:blur(22px) saturate(1.15);border:1px solid var(--vb);box-shadow:0 6px 22px var(--shadow)}
 
+/* barra de rolagem fina, sem o trilho cinza do Windows */
+:is(.folha,.rs,.topo [data-p=dis]){scrollbar-color:var(--barra) transparent}
+
 /* menu */
 .topo{inset:0 auto 0 0;width:var(--lado);border-width:0 1px 0 0;border-radius:0;box-shadow:none;padding:18px 12px 14px;display:grid;grid-template:"i m" auto "b b" auto "s s" auto "r r" auto "d d" minmax(90px,1fr) "e e" auto/30px 1fr;gap:12px 10px;align-items:start;pointer-events:auto;overflow-y:auto;scrollbar-width:none}
 #op[data-cam=resumo] .topo{grid-template-rows:auto auto auto auto 1fr auto}
