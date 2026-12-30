@@ -57,7 +57,7 @@ class Mapa {
   }
   fim() { this.ro.disconnect(); for (const c of [this.fundo, this.cv, this.pc]) c.width = c.height = 0; }                               // devolve a memória dos canvas ao trocar de tela
   enquadra(f) {                                                                                                                          // f: lista de municípios que devem caber
-    this.alvo = f; const w = this.w = this.el.clientWidth, h = this.h = this.el.clientHeight, m = this.o.margem?.() ?? [14, 14, 14, 14]; if (!w || !h) return;
+    this.alvo = f; const w = this.w = this.el.clientWidth, h = this.h = this.el.clientHeight; this.larg = this.o.larg?.() ?? w; const m = this.o.margem?.() ?? [14, 14, 14, 14]; if (!w || !h) return;
     let b = [1e9, 1e9, -1e9, -1e9]; for (const x of f) if (x.b) { b[0] = Math.min(b[0], x.b[0]); b[1] = Math.min(b[1], x.b[1]); b[2] = Math.max(b[2], x.b[2]); b[3] = Math.max(b[3], x.b[3]); }
     const s = Math.min((w - m[1] - m[3]) / (b[2] - b[0]), (h - m[0] - m[2]) / (b[3] - b[1]));
     this.v = { s, x: m[3] + (w - m[1] - m[3] - (b[2] - b[0]) * s) / 2 - b[0] * s, y: m[0] + (h - m[0] - m[2] - (b[3] - b[1]) * s) / 2 - b[1] * s }; this.monta();
@@ -79,7 +79,7 @@ class Mapa {
     if (E.perto) { g.beginPath(); for (const m of dentro) if (meu(m)) this.traca(g, m.r); g.strokeStyle = C.mun; g.lineWidth = .7; g.stroke(); }
     g.beginPath(); this.linha(g, B.lado.filter(([, l]) => { const [a, b] = l.map(m => meu(m) ? (E.perto ? m.d : E.clima ? B.dist[m.d].gc : B.dist[m.d].g) : -1); return l.length < 2 ? a >= 0 : a !== b; }).map(x => x[0])); g.strokeStyle = C.dist; g.lineWidth = E.perto ? 1.4 : .7; g.stroke();
     // grãos numa malha de colmeia, com o mesmo espaço em qualquer aproximação
-    const p = (w > 700 ? 6.6 : 5.4) * (E.perto ? 1 : w > 700 ? .86 : .78), por = new Map(); this.n = 0;
+    const lg = this.larg > 700, p = (lg ? 6.6 : 5.4) * (E.perto ? 1 : lg ? .86 : .78), por = new Map(); this.n = 0;
     for (let l = 0, Y = p / 2; Y < h; Y += p * .866, l++) for (let X = l & 1 ? p : p / 2; X < w; X += p) { const m = this.quem(X, Y); if (m && m.a > 0 && E.dentro(m)) { (por.get(m) ?? por.set(m, []).get(m)).push(X, Y); this.n++; } }
     this.graos = [...por].map(([m, v]) => { const n = v.length / 2, o = Array.from({ length: n }, (_, i) => i).sort((a, b) => sorte(a, m.i) - sorte(b, m.i)), xy = new Float32Array(n * 2); o.forEach((k, i) => { xy[i * 2] = v[k * 2]; xy[i * 2 + 1] = v[k * 2 + 1]; });
       return { m, n, xy, r: p * .47 * (.5 + .5 * Math.sqrt(Math.min(1, m.dens / .45))) }; });
@@ -88,7 +88,7 @@ class Mapa {
   nomes(g, dentro, E) {
     const C = this.o.cor, { s, x, y } = this.v, ocupado = [], meio = ms => { let A = 0, X = 0, Y = 0; for (const m of ms) if (m.b) { const a = m.a + 1; A += a; X += a * (m.b[0] + m.b[2]) / 2; Y += a * (m.b[1] + m.b[3]) / 2; } X /= A; Y /= A; if (ms.length > 1) { const c = m => [(m.b[0] + m.b[2]) / 2, (m.b[1] + m.b[3]) / 2], q = m => (c(m)[0] - X) ** 2 + (c(m)[1] - Y) ** 2, v = ms.filter(m => m.b && m.a > 0); if (v.length) [X, Y] = c(v.reduce((a, b) => q(b) < q(a) ? b : a)); } return [X * s + x, Y * s + y]; };   // o nome cai em cima de um município do distrito
     const L = E.dis != null ? B.dist[E.dis].mun.filter(m => m.a > 0 && m.b).sort((a, b) => b.a - a.a).map(m => [m.n, [m]]) : B.dist.filter(d => d.mun.some(E.dentro) && (E.reg >= 0 || E.clima || d.s)).sort((a, b) => b.a - a.a).map(d => [d.n, d.mun]);
-    this.rot = []; g.font = `600 ${this.w > 700 ? 13 : 12}px ${C.fonte}`; const max = E.reg < 0 && E.dis == null ? (this.w > 700 ? 30 : 12) : 40, alto = E.clima || E.temp ? 34 : 17;
+    this.rot = []; g.font = `600 ${this.larg > 700 ? 13 : 12}px ${C.fonte}`; const max = E.reg < 0 && E.dis == null ? (this.larg > 700 ? 30 : this.w > 700 ? 18 : 12) : 40, alto = E.clima || E.temp ? 34 : 17;
     for (const [n, ms] of L) { if (this.rot.length >= max) break; const [X, Y] = meio(ms), w = g.measureText(n).width / 2 + 4; if (X - w < 2 || X + w > this.w - 2 || Y < 10 || Y > this.h - 8 || ocupado.some(o => Math.abs(o[0] - X) < o[2] + w && Math.abs(o[1] - Y) < alto)) continue; ocupado.push([X, Y, w]); this.rot.push([n, X, Y, ms]); }
   }
   pinta(forca) {                                                                                                                         // um quadro
@@ -105,7 +105,7 @@ class Mapa {
     const T0 = performance.now(), g = this.cv.getContext("2d"), P = 6.2832; g.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); g.clearRect(0, 0, this.w, this.h);
     for (const c in fila) { g.beginPath(); const f = fila[c]; for (let i = 0; i < f.length; i += 3) { const { xy, r, m } = f[i], R = E.clima || B.dist[m.d].s ? r : r * .62; for (let j = f[i + 1]; j < f[i + 2]; j++) { const X = xy[j * 2], Y = xy[j * 2 + 1]; g.moveTo(X + R, Y); g.arc(X, Y, R, 0, P); } } g.fillStyle = c; g.fill(); }
     if (E.mun != null && B.mun[E.mun].r) { g.beginPath(); this.traca(g, B.mun[E.mun].r); g.strokeStyle = C.sel; g.lineWidth = 2.4; g.lineJoin = "round"; g.stroke(); }
-    g.font = `600 ${this.w > 700 ? 13 : 12}px ${C.fonte}`; g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.lineWidth = 3.5; g.strokeStyle = C.halo; g.fillStyle = C.texto; for (const [n, X, Y, ms] of this.rot) {
+    g.font = `600 ${this.larg > 700 ? 13 : 12}px ${C.fonte}`; g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.lineWidth = 3.5; g.strokeStyle = C.halo; g.fillStyle = C.texto; for (const [n, X, Y, ms] of this.rot) {
       g.strokeText(n, X, Y); g.fillText(n, X, Y); if (!E.clima && !E.temp) continue;
       const cl = E.dis != null ? ms[0].cl : B.dist[ms[0].d].cl, j = E.dia < 0 ? E.hj : E.dia; if (!cl) continue; const med = q => Math.round(cl[j][q]), a = med(1) + "°", b = med(2) + "°", la = g.measureText(a).width;   // máxima e mínima junto do nome
       g.strokeText(a, X - la / 2 - 2, Y + 15); g.strokeText(b, X + la / 2 + 2, Y + 15); g.fillStyle = C.max; g.fillText(a, X - la / 2 - 2, Y + 15); g.fillStyle = C.min; g.fillText(b, X + la / 2 + 2, Y + 15); g.fillStyle = C.texto; }
